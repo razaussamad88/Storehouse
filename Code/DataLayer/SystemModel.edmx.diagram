@@ -4,62 +4,62 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="b0fe729562384e9a83aa4943fbc430b7" Name="Diagram1" ZoomLevel="86">
-        <EntityTypeShape EntityType="SystemContextModel.AccountPayable" Width="1.5" PointX="10.75" PointY="0.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="SystemContextModel.AccountReceivable" Width="1.5" PointX="10.75" PointY="7.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="SystemContextModel.BuyingLot" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="SystemContextModel.Enumeration" Width="1.5" PointX="1.5" PointY="12.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="SystemContextModel.EnumerationValue" Width="1.5" PointX="0.75" PointY="3.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="SystemContextModel.GeneralLedgerAccount" Width="1.5" PointX="10.75" PointY="10.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="SystemContextModel.GoodsReceiptNote" Width="1.5" PointX="3" PointY="6.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="SystemContextModel.GoodsReceiptNoteDetail" Width="1.5" PointX="8.25" PointY="7.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="SystemContextModel.Inventory" Width="1.5" PointX="5.25" PointY="11.5" IsExpanded="true" />
-        <EntityTypeShape EntityType="SystemContextModel.MessageTemplate" Width="1.5" PointX="0.75" PointY="14.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="SystemContextModel.Product" Width="1.5" PointX="3" PointY="15.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="SystemContextModel.ProductPricing" Width="1.5" PointX="3" PointY="19.5" IsExpanded="true" />
-        <EntityTypeShape EntityType="SystemContextModel.PurchaseReturn" Width="1.5" PointX="8.25" PointY="3.5" IsExpanded="true" />
-        <EntityTypeShape EntityType="SystemContextModel.PurchaseReturnDetail" Width="1.5" PointX="10.5" PointY="4.5" IsExpanded="true" />
-        <EntityTypeShape EntityType="SystemContextModel.RevisedPrice" Width="1.5" PointX="5.25" PointY="18.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="SystemContextModel.SellingLot" Width="1.5" PointX="7.75" PointY="0.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="SystemContextModel.Supplier" Width="1.5" PointX="0.75" PointY="17.5" IsExpanded="true" />
-        <EntityTypeShape EntityType="SystemContextModel.sysdiagrams" Width="1.5" PointX="12.75" PointY="0.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="SystemContextModel.SysUser" Width="1.5" PointX="0.75" PointY="7.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="SystemContextModel.VendorInvoice" Width="1.5" PointX="6" PointY="7.25" IsExpanded="true" />
-        <EntityTypeShape EntityType="SystemContextModel.VendorInvoiceDetail" Width="1.5" PointX="8.25" PointY="10.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="SystemContextModel.VendorOrder" Width="1.5" PointX="3" PointY="2" IsExpanded="true" />
-        <EntityTypeShape EntityType="SystemContextModel.VendorOrderDetail" Width="1.5" PointX="5.25" PointY="2.875" IsExpanded="true" />
-        <AssociationConnector Association="SystemContextModel.FK_GoodsReceiptNote_BuyingLot" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_Inventory_BuyingLot" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_ProductPricing_BuyingLot" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_EnumerationValue_Enumeration" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_GoodsReceiptNote_EnumerationValue" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_PurchaseReturn_EnumerationValue" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_VendorInvoice_EnumerationValue" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_VendorOrder_EnumerationValue" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_GoodsReceiptNote_MessageTemplate" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_GoodsReceiptNote_SysUser" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_GoodsReceiptNote_VendorOrder" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_GoodsReceiptNoteDetail_GoodsReceiptNote" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_PurchaseReturn_GoodsReceiptNote" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_GoodsReceiptNoteDetail_Product" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_Inventory_Product" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_PurchaseReturn_MessageTemplate" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_VendorOrder_MessageTemplate" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_PurchaseReturnDetail_Product" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_RevisedPrice_Product" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_VendorInvoiceDetail_Product" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_VendorOrderDetail_Product" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_PurchaseReturn_SysUser" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_PurchaseReturn_VendorOrder" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_PurchaseReturnDetail_PurchaseReturn" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_VendorInvoice_Supplier" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_VendorOrder_Supplier" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_VendorInvoice_SysUser" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_VendorOrder_SysUser" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_VendorInvoice_VendorOrder" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_VendorInvoiceDetail_VendorInvoice" ManuallyRouted="false" />
-        <AssociationConnector Association="SystemContextModel.FK_VendorOrderDetail_VendorOrderDetail" ManuallyRouted="false" />
-        <EntityTypeShape EntityType="SystemContextModel.MetaCounter" Width="1.5" PointX="13.375" PointY="3.75" />
+      <Diagram DiagramId="b0fe729562384e9a83aa4943fbc430b7" Name="Diagram1" ZoomLevel="44">
+        <EntityTypeShape EntityType="SystemContextModel.AccountPayable" Width="1.5" PointX="2.75" PointY="0.75" />
+        <EntityTypeShape EntityType="SystemContextModel.AccountReceivable" Width="1.5" PointX="10.75" PointY="0.75" />
+        <EntityTypeShape EntityType="SystemContextModel.BuyingLot" Width="1.5" PointX="6" PointY="1.375" />
+        <EntityTypeShape EntityType="SystemContextModel.Enumeration" Width="1.5" PointX="3.75" PointY="15.75" />
+        <EntityTypeShape EntityType="SystemContextModel.EnumerationValue" Width="1.5" PointX="6" PointY="15.375" />
+        <EntityTypeShape EntityType="SystemContextModel.GeneralLedgerAccount" Width="1.5" PointX="12.75" PointY="0.75" />
+        <EntityTypeShape EntityType="SystemContextModel.GoodsReceiptNote" Width="1.5" PointX="8.25" PointY="7.5" />
+        <EntityTypeShape EntityType="SystemContextModel.GoodsReceiptNoteDetail" Width="1.5" PointX="13.5" PointY="8.625" />
+        <EntityTypeShape EntityType="SystemContextModel.Inventory" Width="1.5" PointX="15.5" PointY="4.625" />
+        <EntityTypeShape EntityType="SystemContextModel.MessageTemplate" Width="1.5" PointX="6" PointY="12.5" />
+        <EntityTypeShape EntityType="SystemContextModel.Product" Width="1.5" PointX="11.25" PointY="12.875" />
+        <EntityTypeShape EntityType="SystemContextModel.ProductPricing" Width="1.5" PointX="8.25" PointY="1.5" />
+        <EntityTypeShape EntityType="SystemContextModel.PurchaseReturn" Width="1.5" PointX="10.5" PointY="7.5" />
+        <EntityTypeShape EntityType="SystemContextModel.PurchaseReturnDetail" Width="1.5" PointX="12.75" PointY="5.625" />
+        <EntityTypeShape EntityType="SystemContextModel.RevisedPrice" Width="1.5" PointX="13.5" PointY="13.375" />
+        <EntityTypeShape EntityType="SystemContextModel.SellingLot" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="SystemContextModel.Supplier" Width="1.5" PointX="0.75" PointY="4" />
+        <EntityTypeShape EntityType="SystemContextModel.SysUser" Width="1.5" PointX="0.75" PointY="8.375" />
+        <EntityTypeShape EntityType="SystemContextModel.VendorInvoice" Width="1.5" PointX="5.25" PointY="7.875" />
+        <EntityTypeShape EntityType="SystemContextModel.VendorInvoiceDetail" Width="1.5" PointX="7.5" PointY="4.625" />
+        <EntityTypeShape EntityType="SystemContextModel.VendorOrder" Width="1.5" PointX="3" PointY="7.5" />
+        <EntityTypeShape EntityType="SystemContextModel.VendorOrderDetail" Width="1.5" PointX="5.25" PointY="4.625" />
+        <AssociationConnector Association="SystemContextModel.FK_GoodsReceiptNote_BuyingLot" />
+        <AssociationConnector Association="SystemContextModel.FK_Inventory_BuyingLot" />
+        <AssociationConnector Association="SystemContextModel.FK_ProductPricing_BuyingLot" />
+        <AssociationConnector Association="SystemContextModel.FK_EnumerationValue_Enumeration" />
+        <AssociationConnector Association="SystemContextModel.FK_GoodsReceiptNote_EnumerationValue" />
+        <AssociationConnector Association="SystemContextModel.FK_PurchaseReturn_EnumerationValue" />
+        <AssociationConnector Association="SystemContextModel.FK_VendorInvoice_EnumerationValue" />
+        <AssociationConnector Association="SystemContextModel.FK_VendorOrder_EnumerationValue" />
+        <AssociationConnector Association="SystemContextModel.FK_GoodsReceiptNote_MessageTemplate" />
+        <AssociationConnector Association="SystemContextModel.FK_GoodsReceiptNote_SysUser" />
+        <AssociationConnector Association="SystemContextModel.FK_GoodsReceiptNote_VendorOrder" />
+        <AssociationConnector Association="SystemContextModel.FK_GoodsReceiptNoteDetail_GoodsReceiptNote" />
+        <AssociationConnector Association="SystemContextModel.FK_PurchaseReturn_GoodsReceiptNote" />
+        <AssociationConnector Association="SystemContextModel.FK_GoodsReceiptNoteDetail_Product" />
+        <AssociationConnector Association="SystemContextModel.FK_Inventory_Product" />
+        <AssociationConnector Association="SystemContextModel.FK_PurchaseReturn_MessageTemplate" />
+        <AssociationConnector Association="SystemContextModel.FK_VendorOrder_MessageTemplate" />
+        <AssociationConnector Association="SystemContextModel.FK_PurchaseReturnDetail_Product" />
+        <AssociationConnector Association="SystemContextModel.FK_RevisedPrice_Product" />
+        <AssociationConnector Association="SystemContextModel.FK_VendorInvoiceDetail_Product" />
+        <AssociationConnector Association="SystemContextModel.FK_VendorOrderDetail_Product" />
+        <AssociationConnector Association="SystemContextModel.FK_PurchaseReturn_SysUser" />
+        <AssociationConnector Association="SystemContextModel.FK_PurchaseReturn_VendorOrder" />
+        <AssociationConnector Association="SystemContextModel.FK_PurchaseReturnDetail_PurchaseReturn" />
+        <AssociationConnector Association="SystemContextModel.FK_SellingLot_SellingLot" />
+        <AssociationConnector Association="SystemContextModel.FK_VendorInvoice_Supplier" />
+        <AssociationConnector Association="SystemContextModel.FK_VendorOrder_Supplier" />
+        <AssociationConnector Association="SystemContextModel.FK_VendorInvoice_SysUser" />
+        <AssociationConnector Association="SystemContextModel.FK_VendorOrder_SysUser" />
+        <AssociationConnector Association="SystemContextModel.FK_VendorInvoice_VendorOrder" />
+        <AssociationConnector Association="SystemContextModel.FK_VendorInvoiceDetail_VendorInvoice" />
+        <AssociationConnector Association="SystemContextModel.FK_VendorOrderDetail_VendorOrderDetail" />
+        <EntityTypeShape EntityType="SystemContextModel.MetaCounter" Width="1.5" PointX="0.75" PointY="12.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

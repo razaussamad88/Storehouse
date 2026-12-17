@@ -18,5 +18,8 @@ namespace DataLayer
         public string LotNumber { get; set; }
         public Nullable<int> FK_CustomerOrderID { get; set; }
         public Nullable<int> FK_RefTradeDocCode { get; set; }
+    
+        public virtual SellingLot SellingLot1 { get; set; }
+        public virtual SellingLot SellingLot2 { get; set; }
     }
 }

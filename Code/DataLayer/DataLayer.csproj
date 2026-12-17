@@ -112,9 +112,6 @@
     <Compile Include="Supplier.cs">
       <DependentUpon>SystemModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="sysdiagrams.cs">
-      <DependentUpon>SystemModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="SystemModel.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>

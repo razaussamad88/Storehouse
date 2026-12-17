@@ -44,7 +44,6 @@ namespace DataLayer
         public virtual DbSet<RevisedPrice> RevisedPrice { get; set; }
         public virtual DbSet<SellingLot> SellingLot { get; set; }
         public virtual DbSet<Supplier> Supplier { get; set; }
-        public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<SysUser> SysUser { get; set; }
         public virtual DbSet<VendorInvoice> VendorInvoice { get; set; }
         public virtual DbSet<VendorInvoiceDetail> VendorInvoiceDetail { get; set; }
