@@ -1,0 +1,1938 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="SystemContextModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2005" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AccountPayable">
+          <Key>
+            <PropertyRef Name="PK_AccountPayableID" />
+          </Key>
+          <Property Name="PK_AccountPayableID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TransactionDate" Type="datetime" Nullable="false" />
+          <Property Name="Description" Type="varchar(max)" Nullable="false" />
+          <Property Name="Debit" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="Credit" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="Balance" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="FK_RefTradeDocCode" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AccountReceivable">
+          <Key>
+            <PropertyRef Name="PK_AccountReceivableID" />
+          </Key>
+          <Property Name="PK_AccountReceivableID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TransactionDate" Type="datetime" Nullable="false" />
+          <Property Name="Description" Type="varchar(max)" Nullable="false" />
+          <Property Name="Debit" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="Credit" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="Balance" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="FK_RefTradeDocCode" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BuyingLot">
+          <Key>
+            <PropertyRef Name="PK_BuyingLotID" />
+          </Key>
+          <Property Name="PK_BuyingLotID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LotNumber" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="FK_VendorOrderID" Type="int" Nullable="false" />
+          <Property Name="FK_RefTradeDocCode" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Enumeration">
+          <Key>
+            <PropertyRef Name="PK_EnumerationID" />
+          </Key>
+          <Property Name="PK_EnumerationID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="varchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="EnumerationValue">
+          <Key>
+            <PropertyRef Name="PK_EnumerationValueID" />
+          </Key>
+          <Property Name="PK_EnumerationValueID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Value" Type="varchar" MaxLength="50" />
+          <Property Name="FK_EnumerationID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="GeneralLedgerAccount">
+          <Key>
+            <PropertyRef Name="PK_GLAccountID" />
+          </Key>
+          <Property Name="PK_GLAccountID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TransactionDate" Type="datetime" Nullable="false" />
+          <Property Name="Description" Type="varchar(max)" Nullable="false" />
+          <Property Name="Debit" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="Credit" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="Balance" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="FK_RefTradeDocCode" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="GoodsReceiptNote">
+          <Key>
+            <PropertyRef Name="PK_GoodsReceiptNoteID" />
+          </Key>
+          <Property Name="PK_GoodsReceiptNoteID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="FK_BuyingLotID" Type="int" Nullable="false" />
+          <Property Name="Amount" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="IssuedDate" Type="datetime" Nullable="false" />
+          <Property Name="FK_IssuedBy" Type="int" Nullable="false" />
+          <Property Name="EnmDocStatus" Type="int" Nullable="false" />
+          <Property Name="FK_VendorOrderID" Type="int" Nullable="false" />
+          <Property Name="MessageText" Type="varchar(max)" />
+          <Property Name="FK_MessageTemplateID" Type="int" />
+        </EntityType>
+        <EntityType Name="GoodsReceiptNoteDetail">
+          <Key>
+            <PropertyRef Name="FK_GoodsReceiptNoteID" />
+            <PropertyRef Name="FK_ProductID" />
+          </Key>
+          <Property Name="FK_GoodsReceiptNoteID" Type="int" Nullable="false" />
+          <Property Name="FK_ProductID" Type="int" Nullable="false" />
+          <Property Name="Price" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Inventory">
+          <Key>
+            <PropertyRef Name="PK_InventoryID" />
+          </Key>
+          <Property Name="PK_InventoryID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FK_ProductID" Type="int" Nullable="false" />
+          <Property Name="Quantity" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="FK_SellingLotID" Type="int" />
+          <Property Name="FK_BuyingLotID" Type="int" />
+        </EntityType>
+        <EntityType Name="MessageTemplate">
+          <Key>
+            <PropertyRef Name="PK_MessageTemplateID" />
+          </Key>
+          <Property Name="PK_MessageTemplateID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="MessageText" Type="varchar(max)" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MetaCounter">
+          <Key>
+            <PropertyRef Name="PK_MetaCounterID" />
+          </Key>
+          <Property Name="PK_MetaCounterID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" />
+          <Property Name="CurrentValue" Type="varchar" MaxLength="10" />
+          <Property Name="NextValue" Type="varchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="Product">
+          <Key>
+            <PropertyRef Name="PK_ProductID" />
+          </Key>
+          <Property Name="PK_ProductID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="CreditSellMargin" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="CashSellMargin" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ProductPricing">
+          <Key>
+            <PropertyRef Name="PK_ProductPricingID" />
+          </Key>
+          <Property Name="PK_ProductPricingID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FK_BuyingLotID" Type="int" Nullable="false" />
+          <Property Name="CashSellPrice" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="CreditSellPrice" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="IsRevised" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PurchaseReturn">
+          <Key>
+            <PropertyRef Name="PK_PurchaseReturnID" />
+          </Key>
+          <Property Name="PK_PurchaseReturnID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="FK_GoodsReceiptNoteID" Type="int" Nullable="false" />
+          <Property Name="FK_VendorOrderID" Type="int" Nullable="false" />
+          <Property Name="Amount" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="IssuedDate" Type="datetime" Nullable="false" />
+          <Property Name="FK_IssuedBy" Type="int" Nullable="false" />
+          <Property Name="EnmDocStatus" Type="int" Nullable="false" />
+          <Property Name="MessageText" Type="varchar(max)" />
+          <Property Name="FK_MessageTemplateID" Type="int" />
+        </EntityType>
+        <EntityType Name="PurchaseReturnDetail">
+          <Key>
+            <PropertyRef Name="FK_PurchaseReturnID" />
+            <PropertyRef Name="FK_ProductID" />
+          </Key>
+          <Property Name="FK_PurchaseReturnID" Type="int" Nullable="false" />
+          <Property Name="FK_ProductID" Type="int" Nullable="false" />
+          <Property Name="Price" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="RevisedPrice">
+          <Key>
+            <PropertyRef Name="PK_RevisedPriceID" />
+          </Key>
+          <Property Name="PK_RevisedPriceID" Type="int" Nullable="false" />
+          <Property Name="FK_ProductID" Type="int" Nullable="false" />
+          <Property Name="AvgCashSellPrice" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="AvgCreditSellPrice" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="RevisedDate" Type="datetime" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SellingLot">
+          <Key>
+            <PropertyRef Name="PK_SellingLotID" />
+          </Key>
+          <Property Name="PK_SellingLotID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LotNumber" Type="varchar" MaxLength="10" />
+          <Property Name="FK_CustomerOrderID" Type="int" />
+          <Property Name="FK_RefTradeDocCode" Type="int" />
+        </EntityType>
+        <EntityType Name="Supplier">
+          <Key>
+            <PropertyRef Name="PK_SupplierID" />
+          </Key>
+          <Property Name="PK_SupplierID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Address" Type="varchar" MaxLength="200" />
+          <Property Name="Contact" Type="numeric" Precision="18" Scale="0" />
+          <Property Name="Description" Type="varchar(max)" />
+          <Property Name="Email" Type="varchar" MaxLength="50" />
+          <Property Name="Weblink" Type="varchar" MaxLength="50" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="SysUser">
+          <Key>
+            <PropertyRef Name="PK_SysUserID" />
+          </Key>
+          <Property Name="PK_SysUserID" Type="int" Nullable="false" />
+          <Property Name="LoginID" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="Password" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="VendorInvoice">
+          <Key>
+            <PropertyRef Name="PK_VendorInvoice" />
+          </Key>
+          <Property Name="PK_VendorInvoice" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="ReceivedDate" Type="datetime" Nullable="false" />
+          <Property Name="FK_ReceivedBy" Type="int" Nullable="false" />
+          <Property Name="FK_SupplierID" Type="int" Nullable="false" />
+          <Property Name="FK_VendorOrderID" Type="int" Nullable="false" />
+          <Property Name="Amount" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="EnmDocStatus" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="VendorInvoiceDetail">
+          <Key>
+            <PropertyRef Name="FK_VendorInvoice" />
+            <PropertyRef Name="FK_ProductID" />
+          </Key>
+          <Property Name="FK_VendorInvoice" Type="int" Nullable="false" />
+          <Property Name="FK_ProductID" Type="int" Nullable="false" />
+          <Property Name="Price" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="VendorOrder">
+          <Key>
+            <PropertyRef Name="PK_VendorOrderID" />
+          </Key>
+          <Property Name="PK_VendorOrderID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="IssueDate" Type="datetime" Nullable="false" />
+          <Property Name="FK_IssueBy" Type="int" Nullable="false" />
+          <Property Name="FK_MessageTemplateID" Type="int" />
+          <Property Name="MessageText" Type="varchar(max)" />
+          <Property Name="FK_SupplierID" Type="int" Nullable="false" />
+          <Property Name="EnmDocStatus" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="VendorOrderDetail">
+          <Key>
+            <PropertyRef Name="FK_VendorOrderID" />
+            <PropertyRef Name="FK_ProductID" />
+          </Key>
+          <Property Name="FK_VendorOrderID" Type="int" Nullable="false" />
+          <Property Name="FK_ProductID" Type="int" Nullable="false" />
+          <Property Name="Quantity" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_EnumerationValue_Enumeration">
+          <End Role="Enumeration" Type="Self.Enumeration" Multiplicity="1" />
+          <End Role="EnumerationValue" Type="Self.EnumerationValue" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Enumeration">
+              <PropertyRef Name="PK_EnumerationID" />
+            </Principal>
+            <Dependent Role="EnumerationValue">
+              <PropertyRef Name="FK_EnumerationID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GoodsReceiptNote_BuyingLot">
+          <End Role="BuyingLot" Type="Self.BuyingLot" Multiplicity="1" />
+          <End Role="GoodsReceiptNote" Type="Self.GoodsReceiptNote" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BuyingLot">
+              <PropertyRef Name="PK_BuyingLotID" />
+            </Principal>
+            <Dependent Role="GoodsReceiptNote">
+              <PropertyRef Name="FK_BuyingLotID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GoodsReceiptNote_EnumerationValue">
+          <End Role="EnumerationValue" Type="Self.EnumerationValue" Multiplicity="1" />
+          <End Role="GoodsReceiptNote" Type="Self.GoodsReceiptNote" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EnumerationValue">
+              <PropertyRef Name="PK_EnumerationValueID" />
+            </Principal>
+            <Dependent Role="GoodsReceiptNote">
+              <PropertyRef Name="EnmDocStatus" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GoodsReceiptNote_MessageTemplate">
+          <End Role="MessageTemplate" Type="Self.MessageTemplate" Multiplicity="0..1" />
+          <End Role="GoodsReceiptNote" Type="Self.GoodsReceiptNote" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MessageTemplate">
+              <PropertyRef Name="PK_MessageTemplateID" />
+            </Principal>
+            <Dependent Role="GoodsReceiptNote">
+              <PropertyRef Name="FK_MessageTemplateID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GoodsReceiptNote_SysUser">
+          <End Role="SysUser" Type="Self.SysUser" Multiplicity="1" />
+          <End Role="GoodsReceiptNote" Type="Self.GoodsReceiptNote" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SysUser">
+              <PropertyRef Name="PK_SysUserID" />
+            </Principal>
+            <Dependent Role="GoodsReceiptNote">
+              <PropertyRef Name="FK_IssuedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GoodsReceiptNote_VendorOrder">
+          <End Role="VendorOrder" Type="Self.VendorOrder" Multiplicity="1" />
+          <End Role="GoodsReceiptNote" Type="Self.GoodsReceiptNote" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VendorOrder">
+              <PropertyRef Name="PK_VendorOrderID" />
+            </Principal>
+            <Dependent Role="GoodsReceiptNote">
+              <PropertyRef Name="FK_VendorOrderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GoodsReceiptNoteDetail_GoodsReceiptNote">
+          <End Role="GoodsReceiptNote" Type="Self.GoodsReceiptNote" Multiplicity="1" />
+          <End Role="GoodsReceiptNoteDetail" Type="Self.GoodsReceiptNoteDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GoodsReceiptNote">
+              <PropertyRef Name="PK_GoodsReceiptNoteID" />
+            </Principal>
+            <Dependent Role="GoodsReceiptNoteDetail">
+              <PropertyRef Name="FK_GoodsReceiptNoteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GoodsReceiptNoteDetail_Product">
+          <End Role="Product" Type="Self.Product" Multiplicity="1" />
+          <End Role="GoodsReceiptNoteDetail" Type="Self.GoodsReceiptNoteDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="PK_ProductID" />
+            </Principal>
+            <Dependent Role="GoodsReceiptNoteDetail">
+              <PropertyRef Name="FK_ProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Inventory_BuyingLot">
+          <End Role="BuyingLot" Type="Self.BuyingLot" Multiplicity="0..1" />
+          <End Role="Inventory" Type="Self.Inventory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BuyingLot">
+              <PropertyRef Name="PK_BuyingLotID" />
+            </Principal>
+            <Dependent Role="Inventory">
+              <PropertyRef Name="FK_BuyingLotID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Inventory_Product">
+          <End Role="Product" Type="Self.Product" Multiplicity="1" />
+          <End Role="Inventory" Type="Self.Inventory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="PK_ProductID" />
+            </Principal>
+            <Dependent Role="Inventory">
+              <PropertyRef Name="FK_ProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductPricing_BuyingLot">
+          <End Role="BuyingLot" Type="Self.BuyingLot" Multiplicity="1" />
+          <End Role="ProductPricing" Type="Self.ProductPricing" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BuyingLot">
+              <PropertyRef Name="PK_BuyingLotID" />
+            </Principal>
+            <Dependent Role="ProductPricing">
+              <PropertyRef Name="FK_BuyingLotID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PurchaseReturn_EnumerationValue">
+          <End Role="EnumerationValue" Type="Self.EnumerationValue" Multiplicity="1" />
+          <End Role="PurchaseReturn" Type="Self.PurchaseReturn" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EnumerationValue">
+              <PropertyRef Name="PK_EnumerationValueID" />
+            </Principal>
+            <Dependent Role="PurchaseReturn">
+              <PropertyRef Name="EnmDocStatus" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PurchaseReturn_GoodsReceiptNote">
+          <End Role="GoodsReceiptNote" Type="Self.GoodsReceiptNote" Multiplicity="1" />
+          <End Role="PurchaseReturn" Type="Self.PurchaseReturn" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GoodsReceiptNote">
+              <PropertyRef Name="PK_GoodsReceiptNoteID" />
+            </Principal>
+            <Dependent Role="PurchaseReturn">
+              <PropertyRef Name="FK_GoodsReceiptNoteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PurchaseReturn_MessageTemplate">
+          <End Role="MessageTemplate" Type="Self.MessageTemplate" Multiplicity="0..1" />
+          <End Role="PurchaseReturn" Type="Self.PurchaseReturn" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MessageTemplate">
+              <PropertyRef Name="PK_MessageTemplateID" />
+            </Principal>
+            <Dependent Role="PurchaseReturn">
+              <PropertyRef Name="FK_MessageTemplateID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PurchaseReturn_SysUser">
+          <End Role="SysUser" Type="Self.SysUser" Multiplicity="1" />
+          <End Role="PurchaseReturn" Type="Self.PurchaseReturn" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SysUser">
+              <PropertyRef Name="PK_SysUserID" />
+            </Principal>
+            <Dependent Role="PurchaseReturn">
+              <PropertyRef Name="FK_IssuedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PurchaseReturn_VendorOrder">
+          <End Role="VendorOrder" Type="Self.VendorOrder" Multiplicity="1" />
+          <End Role="PurchaseReturn" Type="Self.PurchaseReturn" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VendorOrder">
+              <PropertyRef Name="PK_VendorOrderID" />
+            </Principal>
+            <Dependent Role="PurchaseReturn">
+              <PropertyRef Name="FK_VendorOrderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PurchaseReturnDetail_Product">
+          <End Role="Product" Type="Self.Product" Multiplicity="1" />
+          <End Role="PurchaseReturnDetail" Type="Self.PurchaseReturnDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="PK_ProductID" />
+            </Principal>
+            <Dependent Role="PurchaseReturnDetail">
+              <PropertyRef Name="FK_ProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PurchaseReturnDetail_PurchaseReturn">
+          <End Role="PurchaseReturn" Type="Self.PurchaseReturn" Multiplicity="1" />
+          <End Role="PurchaseReturnDetail" Type="Self.PurchaseReturnDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PurchaseReturn">
+              <PropertyRef Name="PK_PurchaseReturnID" />
+            </Principal>
+            <Dependent Role="PurchaseReturnDetail">
+              <PropertyRef Name="FK_PurchaseReturnID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RevisedPrice_Product">
+          <End Role="Product" Type="Self.Product" Multiplicity="1" />
+          <End Role="RevisedPrice" Type="Self.RevisedPrice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="PK_ProductID" />
+            </Principal>
+            <Dependent Role="RevisedPrice">
+              <PropertyRef Name="FK_ProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VendorInvoice_EnumerationValue">
+          <End Role="EnumerationValue" Type="Self.EnumerationValue" Multiplicity="1" />
+          <End Role="VendorInvoice" Type="Self.VendorInvoice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EnumerationValue">
+              <PropertyRef Name="PK_EnumerationValueID" />
+            </Principal>
+            <Dependent Role="VendorInvoice">
+              <PropertyRef Name="EnmDocStatus" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VendorInvoice_Supplier">
+          <End Role="Supplier" Type="Self.Supplier" Multiplicity="1" />
+          <End Role="VendorInvoice" Type="Self.VendorInvoice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Supplier">
+              <PropertyRef Name="PK_SupplierID" />
+            </Principal>
+            <Dependent Role="VendorInvoice">
+              <PropertyRef Name="FK_SupplierID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VendorInvoice_SysUser">
+          <End Role="SysUser" Type="Self.SysUser" Multiplicity="1" />
+          <End Role="VendorInvoice" Type="Self.VendorInvoice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SysUser">
+              <PropertyRef Name="PK_SysUserID" />
+            </Principal>
+            <Dependent Role="VendorInvoice">
+              <PropertyRef Name="FK_ReceivedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VendorInvoice_VendorOrder">
+          <End Role="VendorOrder" Type="Self.VendorOrder" Multiplicity="1" />
+          <End Role="VendorInvoice" Type="Self.VendorInvoice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VendorOrder">
+              <PropertyRef Name="PK_VendorOrderID" />
+            </Principal>
+            <Dependent Role="VendorInvoice">
+              <PropertyRef Name="FK_VendorOrderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VendorInvoiceDetail_Product">
+          <End Role="Product" Type="Self.Product" Multiplicity="1" />
+          <End Role="VendorInvoiceDetail" Type="Self.VendorInvoiceDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="PK_ProductID" />
+            </Principal>
+            <Dependent Role="VendorInvoiceDetail">
+              <PropertyRef Name="FK_ProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VendorInvoiceDetail_VendorInvoice">
+          <End Role="VendorInvoice" Type="Self.VendorInvoice" Multiplicity="1" />
+          <End Role="VendorInvoiceDetail" Type="Self.VendorInvoiceDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VendorInvoice">
+              <PropertyRef Name="PK_VendorInvoice" />
+            </Principal>
+            <Dependent Role="VendorInvoiceDetail">
+              <PropertyRef Name="FK_VendorInvoice" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VendorOrder_EnumerationValue">
+          <End Role="EnumerationValue" Type="Self.EnumerationValue" Multiplicity="1" />
+          <End Role="VendorOrder" Type="Self.VendorOrder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EnumerationValue">
+              <PropertyRef Name="PK_EnumerationValueID" />
+            </Principal>
+            <Dependent Role="VendorOrder">
+              <PropertyRef Name="EnmDocStatus" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VendorOrder_MessageTemplate">
+          <End Role="MessageTemplate" Type="Self.MessageTemplate" Multiplicity="0..1" />
+          <End Role="VendorOrder" Type="Self.VendorOrder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MessageTemplate">
+              <PropertyRef Name="PK_MessageTemplateID" />
+            </Principal>
+            <Dependent Role="VendorOrder">
+              <PropertyRef Name="FK_MessageTemplateID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VendorOrder_Supplier">
+          <End Role="Supplier" Type="Self.Supplier" Multiplicity="1" />
+          <End Role="VendorOrder" Type="Self.VendorOrder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Supplier">
+              <PropertyRef Name="PK_SupplierID" />
+            </Principal>
+            <Dependent Role="VendorOrder">
+              <PropertyRef Name="FK_SupplierID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VendorOrder_SysUser">
+          <End Role="SysUser" Type="Self.SysUser" Multiplicity="1" />
+          <End Role="VendorOrder" Type="Self.VendorOrder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SysUser">
+              <PropertyRef Name="PK_SysUserID" />
+            </Principal>
+            <Dependent Role="VendorOrder">
+              <PropertyRef Name="FK_IssueBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VendorOrderDetail_Product">
+          <End Role="Product" Type="Self.Product" Multiplicity="1" />
+          <End Role="VendorOrderDetail" Type="Self.VendorOrderDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="PK_ProductID" />
+            </Principal>
+            <Dependent Role="VendorOrderDetail">
+              <PropertyRef Name="FK_ProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VendorOrderDetail_VendorOrderDetail">
+          <End Role="VendorOrder" Type="Self.VendorOrder" Multiplicity="1" />
+          <End Role="VendorOrderDetail" Type="Self.VendorOrderDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VendorOrder">
+              <PropertyRef Name="PK_VendorOrderID" />
+            </Principal>
+            <Dependent Role="VendorOrderDetail">
+              <PropertyRef Name="FK_VendorOrderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="usp_GET_NextSequence" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="rName" Type="varchar" Mode="In" />
+          <Parameter Name="rNextVal" Type="int" Mode="InOut" />
+        </Function>
+        <EntityContainer Name="SystemContextModelStoreContainer">
+          <EntitySet Name="AccountPayable" EntityType="Self.AccountPayable" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AccountReceivable" EntityType="Self.AccountReceivable" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BuyingLot" EntityType="Self.BuyingLot" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Enumeration" EntityType="Self.Enumeration" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EnumerationValue" EntityType="Self.EnumerationValue" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="GeneralLedgerAccount" EntityType="Self.GeneralLedgerAccount" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="GoodsReceiptNote" EntityType="Self.GoodsReceiptNote" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="GoodsReceiptNoteDetail" EntityType="Self.GoodsReceiptNoteDetail" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Inventory" EntityType="Self.Inventory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MessageTemplate" EntityType="Self.MessageTemplate" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MetaCounter" EntityType="Self.MetaCounter" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Product" EntityType="Self.Product" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ProductPricing" EntityType="Self.ProductPricing" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PurchaseReturn" EntityType="Self.PurchaseReturn" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PurchaseReturnDetail" EntityType="Self.PurchaseReturnDetail" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RevisedPrice" EntityType="Self.RevisedPrice" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SellingLot" EntityType="Self.SellingLot" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Supplier" EntityType="Self.Supplier" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SysUser" EntityType="Self.SysUser" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="VendorInvoice" EntityType="Self.VendorInvoice" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="VendorInvoiceDetail" EntityType="Self.VendorInvoiceDetail" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="VendorOrder" EntityType="Self.VendorOrder" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="VendorOrderDetail" EntityType="Self.VendorOrderDetail" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_EnumerationValue_Enumeration" Association="Self.FK_EnumerationValue_Enumeration">
+            <End Role="Enumeration" EntitySet="Enumeration" />
+            <End Role="EnumerationValue" EntitySet="EnumerationValue" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GoodsReceiptNote_BuyingLot" Association="Self.FK_GoodsReceiptNote_BuyingLot">
+            <End Role="BuyingLot" EntitySet="BuyingLot" />
+            <End Role="GoodsReceiptNote" EntitySet="GoodsReceiptNote" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GoodsReceiptNote_EnumerationValue" Association="Self.FK_GoodsReceiptNote_EnumerationValue">
+            <End Role="EnumerationValue" EntitySet="EnumerationValue" />
+            <End Role="GoodsReceiptNote" EntitySet="GoodsReceiptNote" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GoodsReceiptNote_MessageTemplate" Association="Self.FK_GoodsReceiptNote_MessageTemplate">
+            <End Role="MessageTemplate" EntitySet="MessageTemplate" />
+            <End Role="GoodsReceiptNote" EntitySet="GoodsReceiptNote" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GoodsReceiptNote_SysUser" Association="Self.FK_GoodsReceiptNote_SysUser">
+            <End Role="SysUser" EntitySet="SysUser" />
+            <End Role="GoodsReceiptNote" EntitySet="GoodsReceiptNote" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GoodsReceiptNote_VendorOrder" Association="Self.FK_GoodsReceiptNote_VendorOrder">
+            <End Role="VendorOrder" EntitySet="VendorOrder" />
+            <End Role="GoodsReceiptNote" EntitySet="GoodsReceiptNote" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GoodsReceiptNoteDetail_GoodsReceiptNote" Association="Self.FK_GoodsReceiptNoteDetail_GoodsReceiptNote">
+            <End Role="GoodsReceiptNote" EntitySet="GoodsReceiptNote" />
+            <End Role="GoodsReceiptNoteDetail" EntitySet="GoodsReceiptNoteDetail" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GoodsReceiptNoteDetail_Product" Association="Self.FK_GoodsReceiptNoteDetail_Product">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="GoodsReceiptNoteDetail" EntitySet="GoodsReceiptNoteDetail" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Inventory_BuyingLot" Association="Self.FK_Inventory_BuyingLot">
+            <End Role="BuyingLot" EntitySet="BuyingLot" />
+            <End Role="Inventory" EntitySet="Inventory" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Inventory_Product" Association="Self.FK_Inventory_Product">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="Inventory" EntitySet="Inventory" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductPricing_BuyingLot" Association="Self.FK_ProductPricing_BuyingLot">
+            <End Role="BuyingLot" EntitySet="BuyingLot" />
+            <End Role="ProductPricing" EntitySet="ProductPricing" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PurchaseReturn_EnumerationValue" Association="Self.FK_PurchaseReturn_EnumerationValue">
+            <End Role="EnumerationValue" EntitySet="EnumerationValue" />
+            <End Role="PurchaseReturn" EntitySet="PurchaseReturn" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PurchaseReturn_GoodsReceiptNote" Association="Self.FK_PurchaseReturn_GoodsReceiptNote">
+            <End Role="GoodsReceiptNote" EntitySet="GoodsReceiptNote" />
+            <End Role="PurchaseReturn" EntitySet="PurchaseReturn" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PurchaseReturn_MessageTemplate" Association="Self.FK_PurchaseReturn_MessageTemplate">
+            <End Role="MessageTemplate" EntitySet="MessageTemplate" />
+            <End Role="PurchaseReturn" EntitySet="PurchaseReturn" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PurchaseReturn_SysUser" Association="Self.FK_PurchaseReturn_SysUser">
+            <End Role="SysUser" EntitySet="SysUser" />
+            <End Role="PurchaseReturn" EntitySet="PurchaseReturn" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PurchaseReturn_VendorOrder" Association="Self.FK_PurchaseReturn_VendorOrder">
+            <End Role="VendorOrder" EntitySet="VendorOrder" />
+            <End Role="PurchaseReturn" EntitySet="PurchaseReturn" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PurchaseReturnDetail_Product" Association="Self.FK_PurchaseReturnDetail_Product">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="PurchaseReturnDetail" EntitySet="PurchaseReturnDetail" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PurchaseReturnDetail_PurchaseReturn" Association="Self.FK_PurchaseReturnDetail_PurchaseReturn">
+            <End Role="PurchaseReturn" EntitySet="PurchaseReturn" />
+            <End Role="PurchaseReturnDetail" EntitySet="PurchaseReturnDetail" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RevisedPrice_Product" Association="Self.FK_RevisedPrice_Product">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="RevisedPrice" EntitySet="RevisedPrice" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VendorInvoice_EnumerationValue" Association="Self.FK_VendorInvoice_EnumerationValue">
+            <End Role="EnumerationValue" EntitySet="EnumerationValue" />
+            <End Role="VendorInvoice" EntitySet="VendorInvoice" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VendorInvoice_Supplier" Association="Self.FK_VendorInvoice_Supplier">
+            <End Role="Supplier" EntitySet="Supplier" />
+            <End Role="VendorInvoice" EntitySet="VendorInvoice" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VendorInvoice_SysUser" Association="Self.FK_VendorInvoice_SysUser">
+            <End Role="SysUser" EntitySet="SysUser" />
+            <End Role="VendorInvoice" EntitySet="VendorInvoice" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VendorInvoice_VendorOrder" Association="Self.FK_VendorInvoice_VendorOrder">
+            <End Role="VendorOrder" EntitySet="VendorOrder" />
+            <End Role="VendorInvoice" EntitySet="VendorInvoice" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VendorInvoiceDetail_Product" Association="Self.FK_VendorInvoiceDetail_Product">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="VendorInvoiceDetail" EntitySet="VendorInvoiceDetail" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VendorInvoiceDetail_VendorInvoice" Association="Self.FK_VendorInvoiceDetail_VendorInvoice">
+            <End Role="VendorInvoice" EntitySet="VendorInvoice" />
+            <End Role="VendorInvoiceDetail" EntitySet="VendorInvoiceDetail" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VendorOrder_EnumerationValue" Association="Self.FK_VendorOrder_EnumerationValue">
+            <End Role="EnumerationValue" EntitySet="EnumerationValue" />
+            <End Role="VendorOrder" EntitySet="VendorOrder" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VendorOrder_MessageTemplate" Association="Self.FK_VendorOrder_MessageTemplate">
+            <End Role="MessageTemplate" EntitySet="MessageTemplate" />
+            <End Role="VendorOrder" EntitySet="VendorOrder" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VendorOrder_Supplier" Association="Self.FK_VendorOrder_Supplier">
+            <End Role="Supplier" EntitySet="Supplier" />
+            <End Role="VendorOrder" EntitySet="VendorOrder" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VendorOrder_SysUser" Association="Self.FK_VendorOrder_SysUser">
+            <End Role="SysUser" EntitySet="SysUser" />
+            <End Role="VendorOrder" EntitySet="VendorOrder" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VendorOrderDetail_Product" Association="Self.FK_VendorOrderDetail_Product">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="VendorOrderDetail" EntitySet="VendorOrderDetail" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VendorOrderDetail_VendorOrderDetail" Association="Self.FK_VendorOrderDetail_VendorOrderDetail">
+            <End Role="VendorOrder" EntitySet="VendorOrder" />
+            <End Role="VendorOrderDetail" EntitySet="VendorOrderDetail" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="SystemContextModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="AccountPayable">
+          <Key>
+            <PropertyRef Name="PK_AccountPayableID" />
+          </Key>
+          <Property Name="PK_AccountPayableID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TransactionDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Debit" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="Credit" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="Balance" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="FK_RefTradeDocCode" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AccountReceivable">
+          <Key>
+            <PropertyRef Name="PK_AccountReceivableID" />
+          </Key>
+          <Property Name="PK_AccountReceivableID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TransactionDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Debit" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="Credit" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="Balance" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="FK_RefTradeDocCode" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BuyingLot">
+          <Key>
+            <PropertyRef Name="PK_BuyingLotID" />
+          </Key>
+          <Property Name="PK_BuyingLotID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LotNumber" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FK_VendorOrderID" Type="Int32" Nullable="false" />
+          <Property Name="FK_RefTradeDocCode" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="GoodsReceiptNote" Relationship="Self.FK_GoodsReceiptNote_BuyingLot" FromRole="BuyingLot" ToRole="GoodsReceiptNote" />
+          <NavigationProperty Name="Inventory" Relationship="Self.FK_Inventory_BuyingLot" FromRole="BuyingLot" ToRole="Inventory" />
+          <NavigationProperty Name="ProductPricing" Relationship="Self.FK_ProductPricing_BuyingLot" FromRole="BuyingLot" ToRole="ProductPricing" />
+        </EntityType>
+        <EntityType Name="Enumeration">
+          <Key>
+            <PropertyRef Name="PK_EnumerationID" />
+          </Key>
+          <Property Name="PK_EnumerationID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="EnumerationValue" Relationship="Self.FK_EnumerationValue_Enumeration" FromRole="Enumeration" ToRole="EnumerationValue" />
+        </EntityType>
+        <EntityType Name="EnumerationValue">
+          <Key>
+            <PropertyRef Name="PK_EnumerationValueID" />
+          </Key>
+          <Property Name="PK_EnumerationValueID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Value" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FK_EnumerationID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Enumeration" Relationship="Self.FK_EnumerationValue_Enumeration" FromRole="EnumerationValue" ToRole="Enumeration" />
+          <NavigationProperty Name="GoodsReceiptNote" Relationship="Self.FK_GoodsReceiptNote_EnumerationValue" FromRole="EnumerationValue" ToRole="GoodsReceiptNote" />
+          <NavigationProperty Name="PurchaseReturn" Relationship="Self.FK_PurchaseReturn_EnumerationValue" FromRole="EnumerationValue" ToRole="PurchaseReturn" />
+          <NavigationProperty Name="VendorInvoice" Relationship="Self.FK_VendorInvoice_EnumerationValue" FromRole="EnumerationValue" ToRole="VendorInvoice" />
+          <NavigationProperty Name="VendorOrder" Relationship="Self.FK_VendorOrder_EnumerationValue" FromRole="EnumerationValue" ToRole="VendorOrder" />
+        </EntityType>
+        <EntityType Name="GeneralLedgerAccount">
+          <Key>
+            <PropertyRef Name="PK_GLAccountID" />
+          </Key>
+          <Property Name="PK_GLAccountID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TransactionDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Debit" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="Credit" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="Balance" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="FK_RefTradeDocCode" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="GoodsReceiptNote">
+          <Key>
+            <PropertyRef Name="PK_GoodsReceiptNoteID" />
+          </Key>
+          <Property Name="PK_GoodsReceiptNoteID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FK_BuyingLotID" Type="Int32" Nullable="false" />
+          <Property Name="Amount" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="IssuedDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="FK_IssuedBy" Type="Int32" Nullable="false" />
+          <Property Name="EnmDocStatus" Type="Int32" Nullable="false" />
+          <Property Name="FK_VendorOrderID" Type="Int32" Nullable="false" />
+          <Property Name="MessageText" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="FK_MessageTemplateID" Type="Int32" />
+          <NavigationProperty Name="BuyingLot" Relationship="Self.FK_GoodsReceiptNote_BuyingLot" FromRole="GoodsReceiptNote" ToRole="BuyingLot" />
+          <NavigationProperty Name="EnumerationValue" Relationship="Self.FK_GoodsReceiptNote_EnumerationValue" FromRole="GoodsReceiptNote" ToRole="EnumerationValue" />
+          <NavigationProperty Name="MessageTemplate" Relationship="Self.FK_GoodsReceiptNote_MessageTemplate" FromRole="GoodsReceiptNote" ToRole="MessageTemplate" />
+          <NavigationProperty Name="SysUser" Relationship="Self.FK_GoodsReceiptNote_SysUser" FromRole="GoodsReceiptNote" ToRole="SysUser" />
+          <NavigationProperty Name="VendorOrder" Relationship="Self.FK_GoodsReceiptNote_VendorOrder" FromRole="GoodsReceiptNote" ToRole="VendorOrder" />
+          <NavigationProperty Name="GoodsReceiptNoteDetail" Relationship="Self.FK_GoodsReceiptNoteDetail_GoodsReceiptNote" FromRole="GoodsReceiptNote" ToRole="GoodsReceiptNoteDetail" />
+          <NavigationProperty Name="PurchaseReturn" Relationship="Self.FK_PurchaseReturn_GoodsReceiptNote" FromRole="GoodsReceiptNote" ToRole="PurchaseReturn" />
+        </EntityType>
+        <EntityType Name="GoodsReceiptNoteDetail">
+          <Key>
+            <PropertyRef Name="FK_GoodsReceiptNoteID" />
+            <PropertyRef Name="FK_ProductID" />
+          </Key>
+          <Property Name="FK_GoodsReceiptNoteID" Type="Int32" Nullable="false" />
+          <Property Name="FK_ProductID" Type="Int32" Nullable="false" />
+          <Property Name="Price" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <NavigationProperty Name="GoodsReceiptNote" Relationship="Self.FK_GoodsReceiptNoteDetail_GoodsReceiptNote" FromRole="GoodsReceiptNoteDetail" ToRole="GoodsReceiptNote" />
+          <NavigationProperty Name="Product" Relationship="Self.FK_GoodsReceiptNoteDetail_Product" FromRole="GoodsReceiptNoteDetail" ToRole="Product" />
+        </EntityType>
+        <EntityType Name="Inventory">
+          <Key>
+            <PropertyRef Name="PK_InventoryID" />
+          </Key>
+          <Property Name="PK_InventoryID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FK_ProductID" Type="Int32" Nullable="false" />
+          <Property Name="Quantity" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="FK_SellingLotID" Type="Int32" />
+          <Property Name="FK_BuyingLotID" Type="Int32" />
+          <NavigationProperty Name="BuyingLot" Relationship="Self.FK_Inventory_BuyingLot" FromRole="Inventory" ToRole="BuyingLot" />
+          <NavigationProperty Name="Product" Relationship="Self.FK_Inventory_Product" FromRole="Inventory" ToRole="Product" />
+        </EntityType>
+        <EntityType Name="MessageTemplate">
+          <Key>
+            <PropertyRef Name="PK_MessageTemplateID" />
+          </Key>
+          <Property Name="PK_MessageTemplateID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="MessageText" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="GoodsReceiptNote" Relationship="Self.FK_GoodsReceiptNote_MessageTemplate" FromRole="MessageTemplate" ToRole="GoodsReceiptNote" />
+          <NavigationProperty Name="PurchaseReturn" Relationship="Self.FK_PurchaseReturn_MessageTemplate" FromRole="MessageTemplate" ToRole="PurchaseReturn" />
+          <NavigationProperty Name="VendorOrder" Relationship="Self.FK_VendorOrder_MessageTemplate" FromRole="MessageTemplate" ToRole="VendorOrder" />
+        </EntityType>
+        <EntityType Name="Product">
+          <Key>
+            <PropertyRef Name="PK_ProductID" />
+          </Key>
+          <Property Name="PK_ProductID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="CreditSellMargin" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="CashSellMargin" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="GoodsReceiptNoteDetail" Relationship="Self.FK_GoodsReceiptNoteDetail_Product" FromRole="Product" ToRole="GoodsReceiptNoteDetail" />
+          <NavigationProperty Name="Inventory" Relationship="Self.FK_Inventory_Product" FromRole="Product" ToRole="Inventory" />
+          <NavigationProperty Name="PurchaseReturnDetail" Relationship="Self.FK_PurchaseReturnDetail_Product" FromRole="Product" ToRole="PurchaseReturnDetail" />
+          <NavigationProperty Name="RevisedPrice" Relationship="Self.FK_RevisedPrice_Product" FromRole="Product" ToRole="RevisedPrice" />
+          <NavigationProperty Name="VendorInvoiceDetail" Relationship="Self.FK_VendorInvoiceDetail_Product" FromRole="Product" ToRole="VendorInvoiceDetail" />
+          <NavigationProperty Name="VendorOrderDetail" Relationship="Self.FK_VendorOrderDetail_Product" FromRole="Product" ToRole="VendorOrderDetail" />
+        </EntityType>
+        <EntityType Name="ProductPricing">
+          <Key>
+            <PropertyRef Name="PK_ProductPricingID" />
+          </Key>
+          <Property Name="PK_ProductPricingID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FK_BuyingLotID" Type="Int32" Nullable="false" />
+          <Property Name="CashSellPrice" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="CreditSellPrice" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="IsRevised" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="BuyingLot" Relationship="Self.FK_ProductPricing_BuyingLot" FromRole="ProductPricing" ToRole="BuyingLot" />
+        </EntityType>
+        <EntityType Name="PurchaseReturn">
+          <Key>
+            <PropertyRef Name="PK_PurchaseReturnID" />
+          </Key>
+          <Property Name="PK_PurchaseReturnID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FK_GoodsReceiptNoteID" Type="Int32" Nullable="false" />
+          <Property Name="FK_VendorOrderID" Type="Int32" Nullable="false" />
+          <Property Name="Amount" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="IssuedDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="FK_IssuedBy" Type="Int32" Nullable="false" />
+          <Property Name="EnmDocStatus" Type="Int32" Nullable="false" />
+          <Property Name="MessageText" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="FK_MessageTemplateID" Type="Int32" />
+          <NavigationProperty Name="EnumerationValue" Relationship="Self.FK_PurchaseReturn_EnumerationValue" FromRole="PurchaseReturn" ToRole="EnumerationValue" />
+          <NavigationProperty Name="GoodsReceiptNote" Relationship="Self.FK_PurchaseReturn_GoodsReceiptNote" FromRole="PurchaseReturn" ToRole="GoodsReceiptNote" />
+          <NavigationProperty Name="MessageTemplate" Relationship="Self.FK_PurchaseReturn_MessageTemplate" FromRole="PurchaseReturn" ToRole="MessageTemplate" />
+          <NavigationProperty Name="SysUser" Relationship="Self.FK_PurchaseReturn_SysUser" FromRole="PurchaseReturn" ToRole="SysUser" />
+          <NavigationProperty Name="VendorOrder" Relationship="Self.FK_PurchaseReturn_VendorOrder" FromRole="PurchaseReturn" ToRole="VendorOrder" />
+          <NavigationProperty Name="PurchaseReturnDetail" Relationship="Self.FK_PurchaseReturnDetail_PurchaseReturn" FromRole="PurchaseReturn" ToRole="PurchaseReturnDetail" />
+        </EntityType>
+        <EntityType Name="PurchaseReturnDetail">
+          <Key>
+            <PropertyRef Name="FK_PurchaseReturnID" />
+            <PropertyRef Name="FK_ProductID" />
+          </Key>
+          <Property Name="FK_PurchaseReturnID" Type="Int32" Nullable="false" />
+          <Property Name="FK_ProductID" Type="Int32" Nullable="false" />
+          <Property Name="Price" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <NavigationProperty Name="Product" Relationship="Self.FK_PurchaseReturnDetail_Product" FromRole="PurchaseReturnDetail" ToRole="Product" />
+          <NavigationProperty Name="PurchaseReturn" Relationship="Self.FK_PurchaseReturnDetail_PurchaseReturn" FromRole="PurchaseReturnDetail" ToRole="PurchaseReturn" />
+        </EntityType>
+        <EntityType Name="RevisedPrice">
+          <Key>
+            <PropertyRef Name="PK_RevisedPriceID" />
+          </Key>
+          <Property Name="PK_RevisedPriceID" Type="Int32" Nullable="false" />
+          <Property Name="FK_ProductID" Type="Int32" Nullable="false" />
+          <Property Name="AvgCashSellPrice" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="AvgCreditSellPrice" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="RevisedDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Product" Relationship="Self.FK_RevisedPrice_Product" FromRole="RevisedPrice" ToRole="Product" />
+        </EntityType>
+        <EntityType Name="SellingLot">
+          <Key>
+            <PropertyRef Name="PK_SellingLotID" />
+          </Key>
+          <Property Name="PK_SellingLotID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LotNumber" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="FK_CustomerOrderID" Type="Int32" />
+          <Property Name="FK_RefTradeDocCode" Type="Int32" />
+        </EntityType>
+        <EntityType Name="Supplier">
+          <Key>
+            <PropertyRef Name="PK_SupplierID" />
+          </Key>
+          <Property Name="PK_SupplierID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Address" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Contact" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Weblink" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="VendorInvoice" Relationship="Self.FK_VendorInvoice_Supplier" FromRole="Supplier" ToRole="VendorInvoice" />
+          <NavigationProperty Name="VendorOrder" Relationship="Self.FK_VendorOrder_Supplier" FromRole="Supplier" ToRole="VendorOrder" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="SysUser">
+          <Key>
+            <PropertyRef Name="PK_SysUserID" />
+          </Key>
+          <Property Name="PK_SysUserID" Type="Int32" Nullable="false" />
+          <Property Name="LoginID" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="GoodsReceiptNote" Relationship="Self.FK_GoodsReceiptNote_SysUser" FromRole="SysUser" ToRole="GoodsReceiptNote" />
+          <NavigationProperty Name="PurchaseReturn" Relationship="Self.FK_PurchaseReturn_SysUser" FromRole="SysUser" ToRole="PurchaseReturn" />
+          <NavigationProperty Name="VendorInvoice" Relationship="Self.FK_VendorInvoice_SysUser" FromRole="SysUser" ToRole="VendorInvoice" />
+          <NavigationProperty Name="VendorOrder" Relationship="Self.FK_VendorOrder_SysUser" FromRole="SysUser" ToRole="VendorOrder" />
+        </EntityType>
+        <EntityType Name="VendorInvoice">
+          <Key>
+            <PropertyRef Name="PK_VendorInvoice" />
+          </Key>
+          <Property Name="PK_VendorInvoice" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ReceivedDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="FK_ReceivedBy" Type="Int32" Nullable="false" />
+          <Property Name="FK_SupplierID" Type="Int32" Nullable="false" />
+          <Property Name="FK_VendorOrderID" Type="Int32" Nullable="false" />
+          <Property Name="Amount" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="EnmDocStatus" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="EnumerationValue" Relationship="Self.FK_VendorInvoice_EnumerationValue" FromRole="VendorInvoice" ToRole="EnumerationValue" />
+          <NavigationProperty Name="Supplier" Relationship="Self.FK_VendorInvoice_Supplier" FromRole="VendorInvoice" ToRole="Supplier" />
+          <NavigationProperty Name="SysUser" Relationship="Self.FK_VendorInvoice_SysUser" FromRole="VendorInvoice" ToRole="SysUser" />
+          <NavigationProperty Name="VendorOrder" Relationship="Self.FK_VendorInvoice_VendorOrder" FromRole="VendorInvoice" ToRole="VendorOrder" />
+          <NavigationProperty Name="VendorInvoiceDetail" Relationship="Self.FK_VendorInvoiceDetail_VendorInvoice" FromRole="VendorInvoice" ToRole="VendorInvoiceDetail" />
+        </EntityType>
+        <EntityType Name="VendorInvoiceDetail">
+          <Key>
+            <PropertyRef Name="FK_VendorInvoice" />
+            <PropertyRef Name="FK_ProductID" />
+          </Key>
+          <Property Name="FK_VendorInvoice" Type="Int32" Nullable="false" />
+          <Property Name="FK_ProductID" Type="Int32" Nullable="false" />
+          <Property Name="Price" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <NavigationProperty Name="Product" Relationship="Self.FK_VendorInvoiceDetail_Product" FromRole="VendorInvoiceDetail" ToRole="Product" />
+          <NavigationProperty Name="VendorInvoice" Relationship="Self.FK_VendorInvoiceDetail_VendorInvoice" FromRole="VendorInvoiceDetail" ToRole="VendorInvoice" />
+        </EntityType>
+        <EntityType Name="VendorOrder">
+          <Key>
+            <PropertyRef Name="PK_VendorOrderID" />
+          </Key>
+          <Property Name="PK_VendorOrderID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="IssueDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="FK_IssueBy" Type="Int32" Nullable="false" />
+          <Property Name="FK_MessageTemplateID" Type="Int32" />
+          <Property Name="MessageText" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="FK_SupplierID" Type="Int32" Nullable="false" />
+          <Property Name="EnmDocStatus" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="EnumerationValue" Relationship="Self.FK_VendorOrder_EnumerationValue" FromRole="VendorOrder" ToRole="EnumerationValue" />
+          <NavigationProperty Name="GoodsReceiptNote" Relationship="Self.FK_GoodsReceiptNote_VendorOrder" FromRole="VendorOrder" ToRole="GoodsReceiptNote" />
+          <NavigationProperty Name="MessageTemplate" Relationship="Self.FK_VendorOrder_MessageTemplate" FromRole="VendorOrder" ToRole="MessageTemplate" />
+          <NavigationProperty Name="PurchaseReturn" Relationship="Self.FK_PurchaseReturn_VendorOrder" FromRole="VendorOrder" ToRole="PurchaseReturn" />
+          <NavigationProperty Name="Supplier" Relationship="Self.FK_VendorOrder_Supplier" FromRole="VendorOrder" ToRole="Supplier" />
+          <NavigationProperty Name="SysUser" Relationship="Self.FK_VendorOrder_SysUser" FromRole="VendorOrder" ToRole="SysUser" />
+          <NavigationProperty Name="VendorInvoice" Relationship="Self.FK_VendorInvoice_VendorOrder" FromRole="VendorOrder" ToRole="VendorInvoice" />
+          <NavigationProperty Name="VendorOrderDetail" Relationship="Self.FK_VendorOrderDetail_VendorOrderDetail" FromRole="VendorOrder" ToRole="VendorOrderDetail" />
+        </EntityType>
+        <EntityType Name="VendorOrderDetail">
+          <Key>
+            <PropertyRef Name="FK_VendorOrderID" />
+            <PropertyRef Name="FK_ProductID" />
+          </Key>
+          <Property Name="FK_VendorOrderID" Type="Int32" Nullable="false" />
+          <Property Name="FK_ProductID" Type="Int32" Nullable="false" />
+          <Property Name="Quantity" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <NavigationProperty Name="Product" Relationship="Self.FK_VendorOrderDetail_Product" FromRole="VendorOrderDetail" ToRole="Product" />
+          <NavigationProperty Name="VendorOrder" Relationship="Self.FK_VendorOrderDetail_VendorOrderDetail" FromRole="VendorOrderDetail" ToRole="VendorOrder" />
+        </EntityType>
+        <Association Name="FK_GoodsReceiptNote_BuyingLot">
+          <End Role="BuyingLot" Type="Self.BuyingLot" Multiplicity="1" />
+          <End Role="GoodsReceiptNote" Type="Self.GoodsReceiptNote" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BuyingLot">
+              <PropertyRef Name="PK_BuyingLotID" />
+            </Principal>
+            <Dependent Role="GoodsReceiptNote">
+              <PropertyRef Name="FK_BuyingLotID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Inventory_BuyingLot">
+          <End Role="BuyingLot" Type="Self.BuyingLot" Multiplicity="0..1" />
+          <End Role="Inventory" Type="Self.Inventory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BuyingLot">
+              <PropertyRef Name="PK_BuyingLotID" />
+            </Principal>
+            <Dependent Role="Inventory">
+              <PropertyRef Name="FK_BuyingLotID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductPricing_BuyingLot">
+          <End Role="BuyingLot" Type="Self.BuyingLot" Multiplicity="1" />
+          <End Role="ProductPricing" Type="Self.ProductPricing" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BuyingLot">
+              <PropertyRef Name="PK_BuyingLotID" />
+            </Principal>
+            <Dependent Role="ProductPricing">
+              <PropertyRef Name="FK_BuyingLotID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EnumerationValue_Enumeration">
+          <End Role="Enumeration" Type="Self.Enumeration" Multiplicity="1" />
+          <End Role="EnumerationValue" Type="Self.EnumerationValue" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Enumeration">
+              <PropertyRef Name="PK_EnumerationID" />
+            </Principal>
+            <Dependent Role="EnumerationValue">
+              <PropertyRef Name="FK_EnumerationID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GoodsReceiptNote_EnumerationValue">
+          <End Role="EnumerationValue" Type="Self.EnumerationValue" Multiplicity="1" />
+          <End Role="GoodsReceiptNote" Type="Self.GoodsReceiptNote" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EnumerationValue">
+              <PropertyRef Name="PK_EnumerationValueID" />
+            </Principal>
+            <Dependent Role="GoodsReceiptNote">
+              <PropertyRef Name="EnmDocStatus" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PurchaseReturn_EnumerationValue">
+          <End Role="EnumerationValue" Type="Self.EnumerationValue" Multiplicity="1" />
+          <End Role="PurchaseReturn" Type="Self.PurchaseReturn" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EnumerationValue">
+              <PropertyRef Name="PK_EnumerationValueID" />
+            </Principal>
+            <Dependent Role="PurchaseReturn">
+              <PropertyRef Name="EnmDocStatus" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VendorInvoice_EnumerationValue">
+          <End Role="EnumerationValue" Type="Self.EnumerationValue" Multiplicity="1" />
+          <End Role="VendorInvoice" Type="Self.VendorInvoice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EnumerationValue">
+              <PropertyRef Name="PK_EnumerationValueID" />
+            </Principal>
+            <Dependent Role="VendorInvoice">
+              <PropertyRef Name="EnmDocStatus" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VendorOrder_EnumerationValue">
+          <End Role="EnumerationValue" Type="Self.EnumerationValue" Multiplicity="1" />
+          <End Role="VendorOrder" Type="Self.VendorOrder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EnumerationValue">
+              <PropertyRef Name="PK_EnumerationValueID" />
+            </Principal>
+            <Dependent Role="VendorOrder">
+              <PropertyRef Name="EnmDocStatus" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GoodsReceiptNote_MessageTemplate">
+          <End Role="MessageTemplate" Type="Self.MessageTemplate" Multiplicity="0..1" />
+          <End Role="GoodsReceiptNote" Type="Self.GoodsReceiptNote" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MessageTemplate">
+              <PropertyRef Name="PK_MessageTemplateID" />
+            </Principal>
+            <Dependent Role="GoodsReceiptNote">
+              <PropertyRef Name="FK_MessageTemplateID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GoodsReceiptNote_SysUser">
+          <End Role="SysUser" Type="Self.SysUser" Multiplicity="1" />
+          <End Role="GoodsReceiptNote" Type="Self.GoodsReceiptNote" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SysUser">
+              <PropertyRef Name="PK_SysUserID" />
+            </Principal>
+            <Dependent Role="GoodsReceiptNote">
+              <PropertyRef Name="FK_IssuedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GoodsReceiptNote_VendorOrder">
+          <End Role="VendorOrder" Type="Self.VendorOrder" Multiplicity="1" />
+          <End Role="GoodsReceiptNote" Type="Self.GoodsReceiptNote" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VendorOrder">
+              <PropertyRef Name="PK_VendorOrderID" />
+            </Principal>
+            <Dependent Role="GoodsReceiptNote">
+              <PropertyRef Name="FK_VendorOrderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GoodsReceiptNoteDetail_GoodsReceiptNote">
+          <End Role="GoodsReceiptNote" Type="Self.GoodsReceiptNote" Multiplicity="1" />
+          <End Role="GoodsReceiptNoteDetail" Type="Self.GoodsReceiptNoteDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GoodsReceiptNote">
+              <PropertyRef Name="PK_GoodsReceiptNoteID" />
+            </Principal>
+            <Dependent Role="GoodsReceiptNoteDetail">
+              <PropertyRef Name="FK_GoodsReceiptNoteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PurchaseReturn_GoodsReceiptNote">
+          <End Role="GoodsReceiptNote" Type="Self.GoodsReceiptNote" Multiplicity="1" />
+          <End Role="PurchaseReturn" Type="Self.PurchaseReturn" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GoodsReceiptNote">
+              <PropertyRef Name="PK_GoodsReceiptNoteID" />
+            </Principal>
+            <Dependent Role="PurchaseReturn">
+              <PropertyRef Name="FK_GoodsReceiptNoteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GoodsReceiptNoteDetail_Product">
+          <End Role="Product" Type="Self.Product" Multiplicity="1" />
+          <End Role="GoodsReceiptNoteDetail" Type="Self.GoodsReceiptNoteDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="PK_ProductID" />
+            </Principal>
+            <Dependent Role="GoodsReceiptNoteDetail">
+              <PropertyRef Name="FK_ProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Inventory_Product">
+          <End Role="Product" Type="Self.Product" Multiplicity="1" />
+          <End Role="Inventory" Type="Self.Inventory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="PK_ProductID" />
+            </Principal>
+            <Dependent Role="Inventory">
+              <PropertyRef Name="FK_ProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PurchaseReturn_MessageTemplate">
+          <End Role="MessageTemplate" Type="Self.MessageTemplate" Multiplicity="0..1" />
+          <End Role="PurchaseReturn" Type="Self.PurchaseReturn" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MessageTemplate">
+              <PropertyRef Name="PK_MessageTemplateID" />
+            </Principal>
+            <Dependent Role="PurchaseReturn">
+              <PropertyRef Name="FK_MessageTemplateID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VendorOrder_MessageTemplate">
+          <End Role="MessageTemplate" Type="Self.MessageTemplate" Multiplicity="0..1" />
+          <End Role="VendorOrder" Type="Self.VendorOrder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MessageTemplate">
+              <PropertyRef Name="PK_MessageTemplateID" />
+            </Principal>
+            <Dependent Role="VendorOrder">
+              <PropertyRef Name="FK_MessageTemplateID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PurchaseReturnDetail_Product">
+          <End Role="Product" Type="Self.Product" Multiplicity="1" />
+          <End Role="PurchaseReturnDetail" Type="Self.PurchaseReturnDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="PK_ProductID" />
+            </Principal>
+            <Dependent Role="PurchaseReturnDetail">
+              <PropertyRef Name="FK_ProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RevisedPrice_Product">
+          <End Role="Product" Type="Self.Product" Multiplicity="1" />
+          <End Role="RevisedPrice" Type="Self.RevisedPrice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="PK_ProductID" />
+            </Principal>
+            <Dependent Role="RevisedPrice">
+              <PropertyRef Name="FK_ProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VendorInvoiceDetail_Product">
+          <End Role="Product" Type="Self.Product" Multiplicity="1" />
+          <End Role="VendorInvoiceDetail" Type="Self.VendorInvoiceDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="PK_ProductID" />
+            </Principal>
+            <Dependent Role="VendorInvoiceDetail">
+              <PropertyRef Name="FK_ProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VendorOrderDetail_Product">
+          <End Role="Product" Type="Self.Product" Multiplicity="1" />
+          <End Role="VendorOrderDetail" Type="Self.VendorOrderDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="PK_ProductID" />
+            </Principal>
+            <Dependent Role="VendorOrderDetail">
+              <PropertyRef Name="FK_ProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PurchaseReturn_SysUser">
+          <End Role="SysUser" Type="Self.SysUser" Multiplicity="1" />
+          <End Role="PurchaseReturn" Type="Self.PurchaseReturn" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SysUser">
+              <PropertyRef Name="PK_SysUserID" />
+            </Principal>
+            <Dependent Role="PurchaseReturn">
+              <PropertyRef Name="FK_IssuedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PurchaseReturn_VendorOrder">
+          <End Role="VendorOrder" Type="Self.VendorOrder" Multiplicity="1" />
+          <End Role="PurchaseReturn" Type="Self.PurchaseReturn" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VendorOrder">
+              <PropertyRef Name="PK_VendorOrderID" />
+            </Principal>
+            <Dependent Role="PurchaseReturn">
+              <PropertyRef Name="FK_VendorOrderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PurchaseReturnDetail_PurchaseReturn">
+          <End Role="PurchaseReturn" Type="Self.PurchaseReturn" Multiplicity="1" />
+          <End Role="PurchaseReturnDetail" Type="Self.PurchaseReturnDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PurchaseReturn">
+              <PropertyRef Name="PK_PurchaseReturnID" />
+            </Principal>
+            <Dependent Role="PurchaseReturnDetail">
+              <PropertyRef Name="FK_PurchaseReturnID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VendorInvoice_Supplier">
+          <End Role="Supplier" Type="Self.Supplier" Multiplicity="1" />
+          <End Role="VendorInvoice" Type="Self.VendorInvoice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Supplier">
+              <PropertyRef Name="PK_SupplierID" />
+            </Principal>
+            <Dependent Role="VendorInvoice">
+              <PropertyRef Name="FK_SupplierID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VendorOrder_Supplier">
+          <End Role="Supplier" Type="Self.Supplier" Multiplicity="1" />
+          <End Role="VendorOrder" Type="Self.VendorOrder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Supplier">
+              <PropertyRef Name="PK_SupplierID" />
+            </Principal>
+            <Dependent Role="VendorOrder">
+              <PropertyRef Name="FK_SupplierID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VendorInvoice_SysUser">
+          <End Role="SysUser" Type="Self.SysUser" Multiplicity="1" />
+          <End Role="VendorInvoice" Type="Self.VendorInvoice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SysUser">
+              <PropertyRef Name="PK_SysUserID" />
+            </Principal>
+            <Dependent Role="VendorInvoice">
+              <PropertyRef Name="FK_ReceivedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VendorOrder_SysUser">
+          <End Role="SysUser" Type="Self.SysUser" Multiplicity="1" />
+          <End Role="VendorOrder" Type="Self.VendorOrder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SysUser">
+              <PropertyRef Name="PK_SysUserID" />
+            </Principal>
+            <Dependent Role="VendorOrder">
+              <PropertyRef Name="FK_IssueBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VendorInvoice_VendorOrder">
+          <End Role="VendorOrder" Type="Self.VendorOrder" Multiplicity="1" />
+          <End Role="VendorInvoice" Type="Self.VendorInvoice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VendorOrder">
+              <PropertyRef Name="PK_VendorOrderID" />
+            </Principal>
+            <Dependent Role="VendorInvoice">
+              <PropertyRef Name="FK_VendorOrderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VendorInvoiceDetail_VendorInvoice">
+          <End Role="VendorInvoice" Type="Self.VendorInvoice" Multiplicity="1" />
+          <End Role="VendorInvoiceDetail" Type="Self.VendorInvoiceDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VendorInvoice">
+              <PropertyRef Name="PK_VendorInvoice" />
+            </Principal>
+            <Dependent Role="VendorInvoiceDetail">
+              <PropertyRef Name="FK_VendorInvoice" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VendorOrderDetail_VendorOrderDetail">
+          <End Role="VendorOrder" Type="Self.VendorOrder" Multiplicity="1" />
+          <End Role="VendorOrderDetail" Type="Self.VendorOrderDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VendorOrder">
+              <PropertyRef Name="PK_VendorOrderID" />
+            </Principal>
+            <Dependent Role="VendorOrderDetail">
+              <PropertyRef Name="FK_VendorOrderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="SystemContext" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="AccountPayable" EntityType="Self.AccountPayable" />
+          <EntitySet Name="AccountReceivable" EntityType="Self.AccountReceivable" />
+          <EntitySet Name="BuyingLot" EntityType="Self.BuyingLot" />
+          <EntitySet Name="Enumeration" EntityType="Self.Enumeration" />
+          <EntitySet Name="EnumerationValue" EntityType="Self.EnumerationValue" />
+          <EntitySet Name="GeneralLedgerAccount" EntityType="Self.GeneralLedgerAccount" />
+          <EntitySet Name="GoodsReceiptNote" EntityType="Self.GoodsReceiptNote" />
+          <EntitySet Name="GoodsReceiptNoteDetail" EntityType="Self.GoodsReceiptNoteDetail" />
+          <EntitySet Name="Inventory" EntityType="Self.Inventory" />
+          <EntitySet Name="MessageTemplate" EntityType="Self.MessageTemplate" />
+          <EntitySet Name="Product" EntityType="Self.Product" />
+          <EntitySet Name="ProductPricing" EntityType="Self.ProductPricing" />
+          <EntitySet Name="PurchaseReturn" EntityType="Self.PurchaseReturn" />
+          <EntitySet Name="PurchaseReturnDetail" EntityType="Self.PurchaseReturnDetail" />
+          <EntitySet Name="RevisedPrice" EntityType="Self.RevisedPrice" />
+          <EntitySet Name="SellingLot" EntityType="Self.SellingLot" />
+          <EntitySet Name="Supplier" EntityType="Self.Supplier" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="SysUser" EntityType="Self.SysUser" />
+          <EntitySet Name="VendorInvoice" EntityType="Self.VendorInvoice" />
+          <EntitySet Name="VendorInvoiceDetail" EntityType="Self.VendorInvoiceDetail" />
+          <EntitySet Name="VendorOrder" EntityType="Self.VendorOrder" />
+          <EntitySet Name="VendorOrderDetail" EntityType="Self.VendorOrderDetail" />
+          <AssociationSet Name="FK_GoodsReceiptNote_BuyingLot" Association="Self.FK_GoodsReceiptNote_BuyingLot">
+            <End Role="BuyingLot" EntitySet="BuyingLot" />
+            <End Role="GoodsReceiptNote" EntitySet="GoodsReceiptNote" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Inventory_BuyingLot" Association="Self.FK_Inventory_BuyingLot">
+            <End Role="BuyingLot" EntitySet="BuyingLot" />
+            <End Role="Inventory" EntitySet="Inventory" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductPricing_BuyingLot" Association="Self.FK_ProductPricing_BuyingLot">
+            <End Role="BuyingLot" EntitySet="BuyingLot" />
+            <End Role="ProductPricing" EntitySet="ProductPricing" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EnumerationValue_Enumeration" Association="Self.FK_EnumerationValue_Enumeration">
+            <End Role="Enumeration" EntitySet="Enumeration" />
+            <End Role="EnumerationValue" EntitySet="EnumerationValue" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GoodsReceiptNote_EnumerationValue" Association="Self.FK_GoodsReceiptNote_EnumerationValue">
+            <End Role="EnumerationValue" EntitySet="EnumerationValue" />
+            <End Role="GoodsReceiptNote" EntitySet="GoodsReceiptNote" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PurchaseReturn_EnumerationValue" Association="Self.FK_PurchaseReturn_EnumerationValue">
+            <End Role="EnumerationValue" EntitySet="EnumerationValue" />
+            <End Role="PurchaseReturn" EntitySet="PurchaseReturn" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VendorInvoice_EnumerationValue" Association="Self.FK_VendorInvoice_EnumerationValue">
+            <End Role="EnumerationValue" EntitySet="EnumerationValue" />
+            <End Role="VendorInvoice" EntitySet="VendorInvoice" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VendorOrder_EnumerationValue" Association="Self.FK_VendorOrder_EnumerationValue">
+            <End Role="EnumerationValue" EntitySet="EnumerationValue" />
+            <End Role="VendorOrder" EntitySet="VendorOrder" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GoodsReceiptNote_MessageTemplate" Association="Self.FK_GoodsReceiptNote_MessageTemplate">
+            <End Role="MessageTemplate" EntitySet="MessageTemplate" />
+            <End Role="GoodsReceiptNote" EntitySet="GoodsReceiptNote" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GoodsReceiptNote_SysUser" Association="Self.FK_GoodsReceiptNote_SysUser">
+            <End Role="SysUser" EntitySet="SysUser" />
+            <End Role="GoodsReceiptNote" EntitySet="GoodsReceiptNote" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GoodsReceiptNote_VendorOrder" Association="Self.FK_GoodsReceiptNote_VendorOrder">
+            <End Role="VendorOrder" EntitySet="VendorOrder" />
+            <End Role="GoodsReceiptNote" EntitySet="GoodsReceiptNote" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GoodsReceiptNoteDetail_GoodsReceiptNote" Association="Self.FK_GoodsReceiptNoteDetail_GoodsReceiptNote">
+            <End Role="GoodsReceiptNote" EntitySet="GoodsReceiptNote" />
+            <End Role="GoodsReceiptNoteDetail" EntitySet="GoodsReceiptNoteDetail" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PurchaseReturn_GoodsReceiptNote" Association="Self.FK_PurchaseReturn_GoodsReceiptNote">
+            <End Role="GoodsReceiptNote" EntitySet="GoodsReceiptNote" />
+            <End Role="PurchaseReturn" EntitySet="PurchaseReturn" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GoodsReceiptNoteDetail_Product" Association="Self.FK_GoodsReceiptNoteDetail_Product">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="GoodsReceiptNoteDetail" EntitySet="GoodsReceiptNoteDetail" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Inventory_Product" Association="Self.FK_Inventory_Product">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="Inventory" EntitySet="Inventory" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PurchaseReturn_MessageTemplate" Association="Self.FK_PurchaseReturn_MessageTemplate">
+            <End Role="MessageTemplate" EntitySet="MessageTemplate" />
+            <End Role="PurchaseReturn" EntitySet="PurchaseReturn" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VendorOrder_MessageTemplate" Association="Self.FK_VendorOrder_MessageTemplate">
+            <End Role="MessageTemplate" EntitySet="MessageTemplate" />
+            <End Role="VendorOrder" EntitySet="VendorOrder" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PurchaseReturnDetail_Product" Association="Self.FK_PurchaseReturnDetail_Product">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="PurchaseReturnDetail" EntitySet="PurchaseReturnDetail" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RevisedPrice_Product" Association="Self.FK_RevisedPrice_Product">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="RevisedPrice" EntitySet="RevisedPrice" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VendorInvoiceDetail_Product" Association="Self.FK_VendorInvoiceDetail_Product">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="VendorInvoiceDetail" EntitySet="VendorInvoiceDetail" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VendorOrderDetail_Product" Association="Self.FK_VendorOrderDetail_Product">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="VendorOrderDetail" EntitySet="VendorOrderDetail" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PurchaseReturn_SysUser" Association="Self.FK_PurchaseReturn_SysUser">
+            <End Role="SysUser" EntitySet="SysUser" />
+            <End Role="PurchaseReturn" EntitySet="PurchaseReturn" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PurchaseReturn_VendorOrder" Association="Self.FK_PurchaseReturn_VendorOrder">
+            <End Role="VendorOrder" EntitySet="VendorOrder" />
+            <End Role="PurchaseReturn" EntitySet="PurchaseReturn" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PurchaseReturnDetail_PurchaseReturn" Association="Self.FK_PurchaseReturnDetail_PurchaseReturn">
+            <End Role="PurchaseReturn" EntitySet="PurchaseReturn" />
+            <End Role="PurchaseReturnDetail" EntitySet="PurchaseReturnDetail" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VendorInvoice_Supplier" Association="Self.FK_VendorInvoice_Supplier">
+            <End Role="Supplier" EntitySet="Supplier" />
+            <End Role="VendorInvoice" EntitySet="VendorInvoice" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VendorOrder_Supplier" Association="Self.FK_VendorOrder_Supplier">
+            <End Role="Supplier" EntitySet="Supplier" />
+            <End Role="VendorOrder" EntitySet="VendorOrder" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VendorInvoice_SysUser" Association="Self.FK_VendorInvoice_SysUser">
+            <End Role="SysUser" EntitySet="SysUser" />
+            <End Role="VendorInvoice" EntitySet="VendorInvoice" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VendorOrder_SysUser" Association="Self.FK_VendorOrder_SysUser">
+            <End Role="SysUser" EntitySet="SysUser" />
+            <End Role="VendorOrder" EntitySet="VendorOrder" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VendorInvoice_VendorOrder" Association="Self.FK_VendorInvoice_VendorOrder">
+            <End Role="VendorOrder" EntitySet="VendorOrder" />
+            <End Role="VendorInvoice" EntitySet="VendorInvoice" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VendorInvoiceDetail_VendorInvoice" Association="Self.FK_VendorInvoiceDetail_VendorInvoice">
+            <End Role="VendorInvoice" EntitySet="VendorInvoice" />
+            <End Role="VendorInvoiceDetail" EntitySet="VendorInvoiceDetail" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VendorOrderDetail_VendorOrderDetail" Association="Self.FK_VendorOrderDetail_VendorOrderDetail">
+            <End Role="VendorOrder" EntitySet="VendorOrder" />
+            <End Role="VendorOrderDetail" EntitySet="VendorOrderDetail" />
+          </AssociationSet>
+          <EntitySet Name="MetaCounter" EntityType="SystemContextModel.MetaCounter" />
+          <FunctionImport Name="usp_GET_NextSequence">
+          <Parameter Name="rName" Mode="In" Type="String" />
+            <Parameter Name="rNextVal" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+        </EntityContainer>
+        <EntityType Name="MetaCounter">
+          <Key>
+            <PropertyRef Name="PK_MetaCounterID" />
+          </Key>
+          <Property Name="PK_MetaCounterID" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CurrentValue" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="NextValue" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="SystemContextModelStoreContainer" CdmEntityContainer="SystemContext">
+          <EntitySetMapping Name="AccountPayable">
+            <EntityTypeMapping TypeName="SystemContextModel.AccountPayable">
+              <MappingFragment StoreEntitySet="AccountPayable">
+                <ScalarProperty Name="PK_AccountPayableID" ColumnName="PK_AccountPayableID" />
+                <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Debit" ColumnName="Debit" />
+                <ScalarProperty Name="Credit" ColumnName="Credit" />
+                <ScalarProperty Name="Balance" ColumnName="Balance" />
+                <ScalarProperty Name="FK_RefTradeDocCode" ColumnName="FK_RefTradeDocCode" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AccountReceivable">
+            <EntityTypeMapping TypeName="SystemContextModel.AccountReceivable">
+              <MappingFragment StoreEntitySet="AccountReceivable">
+                <ScalarProperty Name="PK_AccountReceivableID" ColumnName="PK_AccountReceivableID" />
+                <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Debit" ColumnName="Debit" />
+                <ScalarProperty Name="Credit" ColumnName="Credit" />
+                <ScalarProperty Name="Balance" ColumnName="Balance" />
+                <ScalarProperty Name="FK_RefTradeDocCode" ColumnName="FK_RefTradeDocCode" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BuyingLot">
+            <EntityTypeMapping TypeName="SystemContextModel.BuyingLot">
+              <MappingFragment StoreEntitySet="BuyingLot">
+                <ScalarProperty Name="PK_BuyingLotID" ColumnName="PK_BuyingLotID" />
+                <ScalarProperty Name="LotNumber" ColumnName="LotNumber" />
+                <ScalarProperty Name="FK_VendorOrderID" ColumnName="FK_VendorOrderID" />
+                <ScalarProperty Name="FK_RefTradeDocCode" ColumnName="FK_RefTradeDocCode" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Enumeration">
+            <EntityTypeMapping TypeName="SystemContextModel.Enumeration">
+              <MappingFragment StoreEntitySet="Enumeration">
+                <ScalarProperty Name="PK_EnumerationID" ColumnName="PK_EnumerationID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EnumerationValue">
+            <EntityTypeMapping TypeName="SystemContextModel.EnumerationValue">
+              <MappingFragment StoreEntitySet="EnumerationValue">
+                <ScalarProperty Name="PK_EnumerationValueID" ColumnName="PK_EnumerationValueID" />
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="FK_EnumerationID" ColumnName="FK_EnumerationID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GeneralLedgerAccount">
+            <EntityTypeMapping TypeName="SystemContextModel.GeneralLedgerAccount">
+              <MappingFragment StoreEntitySet="GeneralLedgerAccount">
+                <ScalarProperty Name="PK_GLAccountID" ColumnName="PK_GLAccountID" />
+                <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Debit" ColumnName="Debit" />
+                <ScalarProperty Name="Credit" ColumnName="Credit" />
+                <ScalarProperty Name="Balance" ColumnName="Balance" />
+                <ScalarProperty Name="FK_RefTradeDocCode" ColumnName="FK_RefTradeDocCode" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GoodsReceiptNote">
+            <EntityTypeMapping TypeName="SystemContextModel.GoodsReceiptNote">
+              <MappingFragment StoreEntitySet="GoodsReceiptNote">
+                <ScalarProperty Name="PK_GoodsReceiptNoteID" ColumnName="PK_GoodsReceiptNoteID" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="FK_BuyingLotID" ColumnName="FK_BuyingLotID" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="IssuedDate" ColumnName="IssuedDate" />
+                <ScalarProperty Name="FK_IssuedBy" ColumnName="FK_IssuedBy" />
+                <ScalarProperty Name="EnmDocStatus" ColumnName="EnmDocStatus" />
+                <ScalarProperty Name="FK_VendorOrderID" ColumnName="FK_VendorOrderID" />
+                <ScalarProperty Name="MessageText" ColumnName="MessageText" />
+                <ScalarProperty Name="FK_MessageTemplateID" ColumnName="FK_MessageTemplateID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GoodsReceiptNoteDetail">
+            <EntityTypeMapping TypeName="SystemContextModel.GoodsReceiptNoteDetail">
+              <MappingFragment StoreEntitySet="GoodsReceiptNoteDetail">
+                <ScalarProperty Name="FK_GoodsReceiptNoteID" ColumnName="FK_GoodsReceiptNoteID" />
+                <ScalarProperty Name="FK_ProductID" ColumnName="FK_ProductID" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Inventory">
+            <EntityTypeMapping TypeName="SystemContextModel.Inventory">
+              <MappingFragment StoreEntitySet="Inventory">
+                <ScalarProperty Name="PK_InventoryID" ColumnName="PK_InventoryID" />
+                <ScalarProperty Name="FK_ProductID" ColumnName="FK_ProductID" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="FK_SellingLotID" ColumnName="FK_SellingLotID" />
+                <ScalarProperty Name="FK_BuyingLotID" ColumnName="FK_BuyingLotID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MessageTemplate">
+            <EntityTypeMapping TypeName="SystemContextModel.MessageTemplate">
+              <MappingFragment StoreEntitySet="MessageTemplate">
+                <ScalarProperty Name="PK_MessageTemplateID" ColumnName="PK_MessageTemplateID" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="MessageText" ColumnName="MessageText" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Product">
+            <EntityTypeMapping TypeName="SystemContextModel.Product">
+              <MappingFragment StoreEntitySet="Product">
+                <ScalarProperty Name="PK_ProductID" ColumnName="PK_ProductID" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="CreditSellMargin" ColumnName="CreditSellMargin" />
+                <ScalarProperty Name="CashSellMargin" ColumnName="CashSellMargin" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ProductPricing">
+            <EntityTypeMapping TypeName="SystemContextModel.ProductPricing">
+              <MappingFragment StoreEntitySet="ProductPricing">
+                <ScalarProperty Name="PK_ProductPricingID" ColumnName="PK_ProductPricingID" />
+                <ScalarProperty Name="FK_BuyingLotID" ColumnName="FK_BuyingLotID" />
+                <ScalarProperty Name="CashSellPrice" ColumnName="CashSellPrice" />
+                <ScalarProperty Name="CreditSellPrice" ColumnName="CreditSellPrice" />
+                <ScalarProperty Name="IsRevised" ColumnName="IsRevised" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PurchaseReturn">
+            <EntityTypeMapping TypeName="SystemContextModel.PurchaseReturn">
+              <MappingFragment StoreEntitySet="PurchaseReturn">
+                <ScalarProperty Name="PK_PurchaseReturnID" ColumnName="PK_PurchaseReturnID" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="FK_GoodsReceiptNoteID" ColumnName="FK_GoodsReceiptNoteID" />
+                <ScalarProperty Name="FK_VendorOrderID" ColumnName="FK_VendorOrderID" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="IssuedDate" ColumnName="IssuedDate" />
+                <ScalarProperty Name="FK_IssuedBy" ColumnName="FK_IssuedBy" />
+                <ScalarProperty Name="EnmDocStatus" ColumnName="EnmDocStatus" />
+                <ScalarProperty Name="MessageText" ColumnName="MessageText" />
+                <ScalarProperty Name="FK_MessageTemplateID" ColumnName="FK_MessageTemplateID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PurchaseReturnDetail">
+            <EntityTypeMapping TypeName="SystemContextModel.PurchaseReturnDetail">
+              <MappingFragment StoreEntitySet="PurchaseReturnDetail">
+                <ScalarProperty Name="FK_PurchaseReturnID" ColumnName="FK_PurchaseReturnID" />
+                <ScalarProperty Name="FK_ProductID" ColumnName="FK_ProductID" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RevisedPrice">
+            <EntityTypeMapping TypeName="SystemContextModel.RevisedPrice">
+              <MappingFragment StoreEntitySet="RevisedPrice">
+                <ScalarProperty Name="PK_RevisedPriceID" ColumnName="PK_RevisedPriceID" />
+                <ScalarProperty Name="FK_ProductID" ColumnName="FK_ProductID" />
+                <ScalarProperty Name="AvgCashSellPrice" ColumnName="AvgCashSellPrice" />
+                <ScalarProperty Name="AvgCreditSellPrice" ColumnName="AvgCreditSellPrice" />
+                <ScalarProperty Name="RevisedDate" ColumnName="RevisedDate" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SellingLot">
+            <EntityTypeMapping TypeName="SystemContextModel.SellingLot">
+              <MappingFragment StoreEntitySet="SellingLot">
+                <ScalarProperty Name="PK_SellingLotID" ColumnName="PK_SellingLotID" />
+                <ScalarProperty Name="LotNumber" ColumnName="LotNumber" />
+                <ScalarProperty Name="FK_CustomerOrderID" ColumnName="FK_CustomerOrderID" />
+                <ScalarProperty Name="FK_RefTradeDocCode" ColumnName="FK_RefTradeDocCode" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Supplier">
+            <EntityTypeMapping TypeName="SystemContextModel.Supplier">
+              <MappingFragment StoreEntitySet="Supplier">
+                <ScalarProperty Name="PK_SupplierID" ColumnName="PK_SupplierID" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="Contact" ColumnName="Contact" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Weblink" ColumnName="Weblink" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="SystemContextModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SysUser">
+            <EntityTypeMapping TypeName="SystemContextModel.SysUser">
+              <MappingFragment StoreEntitySet="SysUser">
+                <ScalarProperty Name="PK_SysUserID" ColumnName="PK_SysUserID" />
+                <ScalarProperty Name="LoginID" ColumnName="LoginID" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VendorInvoice">
+            <EntityTypeMapping TypeName="SystemContextModel.VendorInvoice">
+              <MappingFragment StoreEntitySet="VendorInvoice">
+                <ScalarProperty Name="PK_VendorInvoice" ColumnName="PK_VendorInvoice" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="ReceivedDate" ColumnName="ReceivedDate" />
+                <ScalarProperty Name="FK_ReceivedBy" ColumnName="FK_ReceivedBy" />
+                <ScalarProperty Name="FK_SupplierID" ColumnName="FK_SupplierID" />
+                <ScalarProperty Name="FK_VendorOrderID" ColumnName="FK_VendorOrderID" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="EnmDocStatus" ColumnName="EnmDocStatus" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VendorInvoiceDetail">
+            <EntityTypeMapping TypeName="SystemContextModel.VendorInvoiceDetail">
+              <MappingFragment StoreEntitySet="VendorInvoiceDetail">
+                <ScalarProperty Name="FK_VendorInvoice" ColumnName="FK_VendorInvoice" />
+                <ScalarProperty Name="FK_ProductID" ColumnName="FK_ProductID" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VendorOrder">
+            <EntityTypeMapping TypeName="SystemContextModel.VendorOrder">
+              <MappingFragment StoreEntitySet="VendorOrder">
+                <ScalarProperty Name="PK_VendorOrderID" ColumnName="PK_VendorOrderID" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="IssueDate" ColumnName="IssueDate" />
+                <ScalarProperty Name="FK_IssueBy" ColumnName="FK_IssueBy" />
+                <ScalarProperty Name="FK_MessageTemplateID" ColumnName="FK_MessageTemplateID" />
+                <ScalarProperty Name="MessageText" ColumnName="MessageText" />
+                <ScalarProperty Name="FK_SupplierID" ColumnName="FK_SupplierID" />
+                <ScalarProperty Name="EnmDocStatus" ColumnName="EnmDocStatus" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VendorOrderDetail">
+            <EntityTypeMapping TypeName="SystemContextModel.VendorOrderDetail">
+              <MappingFragment StoreEntitySet="VendorOrderDetail">
+                <ScalarProperty Name="FK_VendorOrderID" ColumnName="FK_VendorOrderID" />
+                <ScalarProperty Name="FK_ProductID" ColumnName="FK_ProductID" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MetaCounter">
+            <EntityTypeMapping TypeName="SystemContextModel.MetaCounter">
+              <MappingFragment StoreEntitySet="MetaCounter">
+                <ScalarProperty Name="NextValue" ColumnName="NextValue" />
+                <ScalarProperty Name="CurrentValue" ColumnName="CurrentValue" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="PK_MetaCounterID" ColumnName="PK_MetaCounterID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="usp_GET_NextSequence" FunctionName="SystemContextModel.Store.usp_GET_NextSequence" />
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
