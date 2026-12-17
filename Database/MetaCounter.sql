@@ -1,0 +1,55 @@
+USE [Storehouse]
+GO
+/****** Object:  StoredProcedure [dbo].[usp_GET_NextSequence]    Script Date: 09/12/2016 03:54:00 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[MetaCounter]
+(
+    [PK_MetaCounterID] INT IDENTITY(1,1) NOT NULL,
+    [Name]             VARCHAR(100) NOT NULL,
+    [CurrentValue]     VARCHAR(50) NULL,
+    [NextValue]        VARCHAR(50) NULL,
+
+    CONSTRAINT [PK_MetaCounter]
+        PRIMARY KEY CLUSTERED ([PK_MetaCounterID] ASC),
+
+    CONSTRAINT [UK_MetaCounter_Name]
+        UNIQUE ([Name])
+);
+GO
+
+/*
+CREATE TABLE META_COUNTER
+  (
+    Counter_Name VARCHAR(100) NOT NULL,
+    Start_Value  NUMERIC(19, 0) DEFAULT((1)) NULL,
+    MAX_VALUE    NUMERIC(19, 0) DEFAULT((999999999)) NULL,
+    PREFIX_VALUE VARCHAR(30) NULL,
+    Increment_By VARCHAR(30) NOT NULL,
+    IS_CYCLIC    NUMERIC(1, 0) DEFAULT((0)) NOT NULL,
+    IMPL_CLASS   VARCHAR(100) NULL,
+    FORMAT_EXP   VARCHAR(1024) NULL,
+    RESET_TYPE   VARCHAR(30) NULL,
+    Created_On   DATE DEFAULT getdate() NOT NULL,
+    CREATED_BY   VARCHAR(50) NOT NULL,
+    Updated_On   DATE DEFAULT getdate() NOT NULL,
+    UPDATED_BY   VARCHAR(50) NOT NULL,
+    CONSTRAINT Pk_META_COUNTER PRIMARY KEY(COUNTER_NAME)
+  ) ;
+
+CREATE TABLE COUNTER_VALUE
+  (
+    COUNTER_NAME VARCHAR(100) NOT NULL,
+    Unique_Id    VARCHAR(30) NOT NULL,
+    Next_Value   NUMERIC(20, 0) DEFAULT(0) NOT NULL,
+    Created_On   DATE DEFAULT getdate() NOT NULL,
+    CREATED_BY   VARCHAR(50) NOT NULL,
+    Updated_On   DATE DEFAULT getdate() NOT NULL,
+    UPDATED_BY   VARCHAR(50) NOT NULL,
+    CONSTRAINT Pk_Counter_Value PRIMARY KEY(Counter_Name, Unique_Id),
+    CONSTRAINT RefMETA_COUNTER1215 FOREIGN KEY(COUNTER_NAME) REFERENCES META_COUNTER(COUNTER_NAME)
+  ) ;
+*/

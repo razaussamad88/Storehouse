@@ -1,0 +1,41 @@
+﻿@using GridMvc.Html
+@model IEnumerable<DataLayer.Supplier>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    int pageNum = 5;
+}
+
+@{
+    var grid = new WebGrid(Model, canPage: true, rowsPerPage: 5,
+    selectionFieldName: "selectedRow", ajaxUpdateContainerId: "gridContent");
+    grid.Pager(WebGridPagerModes.NextPrevious);
+}
+
+
+
+@grid.GetHtml(tableStyle: "webGrid",
+            headerStyle: "header",
+            alternatingRowStyle: "alt",
+            selectedRowStyle: "select",
+            columns:
+            grid.Columns(
+            grid.Column("PK_SupplierID", format: (item) => item.GetSelectLink(item.PK_SupplierID.ToString())),
+            grid.Column("Name", " Name"),
+            grid.Column("Code", "Code"),
+            grid.Column("Address", "Address"),
+            grid.Column("Contact", "Contact"),
+            grid.Column("Description", "Description", style: "description"),
+            grid.Column("Email", "Email"),
+            grid.Column("Weblink", "URL"),
+            grid.Column("IsActive", "IsActive")
+     ))
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

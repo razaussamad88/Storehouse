@@ -1,16 +1,16 @@
 ﻿using BusinessLayer;
-using Microsoft.AspNet.Identity;
-using System.Web.Mvc;
-using DataLayer;
 using System;
+using System.Collections.Generic;
+using System.Web.Mvc;
 
 namespace DejaVu.Controllers
 {
-    public class SupplierController : Controller
+    //[BusinessModule("Supplier")]
+    public class SupplierController : BaseViewController<SupplierManager>, IBaseViewController
     {
         public ActionResult Index()
         {
-            ViewBag.Title = "Supplier";
+            ViewBag.Title = "Landing Page";
 
             SupplierManager mgr = new SupplierManager();
 
@@ -30,6 +30,25 @@ namespace DejaVu.Controllers
             }
 
             return View();
+        }
+
+        public ActionResult Add()
+        {
+            return base.Add();
+        }
+
+        public ActionResult Edit()
+        {
+            return base.Edit();
+        }
+
+        public ActionResult List()
+        {
+            IEnumerable<object> suppliers = ModuleManager.GetPageRecords();
+
+            base.List();
+
+            return View(suppliers);
         }
 
         protected override void Dispose(bool disposing)

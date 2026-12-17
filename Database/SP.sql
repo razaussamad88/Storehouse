@@ -1,4 +1,4 @@
-USE [ProjectDejaVu]
+USE [Storehouse]
 GO
 /****** Object:  StoredProcedure [dbo].[usp_GET_NextSequence]    Script Date: 09/12/2016 03:54:00 ******/
 SET ANSI_NULLS ON

@@ -54,6 +54,10 @@
       <HintPath>..\packages\dotless.1.5.2\lib\dotless.Core.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="GridMvc, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Grid.Mvc.3.0.0\lib\net40\GridMvc.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
       <Private>True</Private>
@@ -66,7 +70,11 @@
     <Reference Include="System.Web.Entity" />
     <Reference Include="System.Web.ApplicationServices" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Web.Abstractions" />
     <Reference Include="System.Web.Routing" />
     <Reference Include="System.Xml" />
@@ -168,13 +176,11 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="..\DataLayer\ExtendedBusinessObject\Supplier.cs">
-      <Link>ReferencedObject\Supplier.cs</Link>
-    </Compile>
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\BaseViewController.cs" />
     <Compile Include="Controllers\SupplierController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -183,22 +189,30 @@
     <Compile Include="Startup.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Styles\Gridmvc.css" />
     <Content Include="favicon.ico" />
     <Content Include="fonts\fontawesome-webfont.svg" />
     <Content Include="fonts\glyphicons-halflings-regular.svg" />
     <Content Include="Global.asax" />
     <Content Include="gulpfile.js" />
     <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\gridmvc.js" />
+    <Content Include="Scripts\gridmvc.lang.ru.js" />
+    <Content Include="Scripts\gridmvc.min.js" />
     <Content Include="Scripts\jquery.min.js" />
     <Content Include="Scripts\metisMenu.min.js" />
     <Content Include="Scripts\morris-data.js" />
     <Content Include="Scripts\morris.min.js" />
     <Content Include="Scripts\raphael.min.js" />
     <Content Include="Scripts\sb-admin-2.min.js" />
+    <Content Include="Styles\bootstrap.css" />
     <Content Include="Styles\bootstrap.min.css" />
+    <Content Include="Styles\font-awesome.css" />
     <Content Include="Styles\font-awesome.min.css" />
+    <Content Include="Styles\metisMenu.css" />
     <Content Include="Styles\metisMenu.min.css" />
     <Content Include="Styles\morris.css" />
+    <Content Include="Styles\sb-admin-2.css" />
     <Content Include="Styles\sb-admin-2.min.css" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
@@ -213,7 +227,23 @@
     <Content Include="Views\Supplier\Index.cshtml" />
     <Content Include="Views\Shared\_Layout.cshtml" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="Views\General-Ledger\" />
+    <Folder Include="Views\GRN\" />
+    <Folder Include="Views\Housekeeping\" />
+    <Folder Include="Views\Inventory\" />
+    <Folder Include="Views\Invoice\" />
+    <Folder Include="Views\Lot-Info\" />
+    <Folder Include="Views\Message-Temp\" />
+    <Folder Include="Views\Order\" />
+    <Folder Include="Views\Payables\" />
+    <Folder Include="Views\Payment-Slip\" />
+    <Folder Include="Views\Price\" />
+    <Folder Include="Views\Product\" />
+    <Folder Include="Views\Receivables\" />
+    <Folder Include="Views\Return-Note\" />
+    <Folder Include="Views\Return-Slip\" />
+  </ItemGroup>
   <ItemGroup>
     <Content Include="fonts\glyphicons-halflings-regular.woff" />
     <Content Include="fonts\glyphicons-halflings-regular.ttf" />
@@ -230,6 +260,7 @@
     <Content Include="fonts\fontawesome-webfont.woff" />
     <Content Include="fonts\fontawesome-webfont.woff2" />
     <Content Include="fonts\FontAwesome.otf" />
+    <Content Include="Grid.mvc.readme" />
     <None Include="Project_Readme.html" />
     <Content Include="Views\Shared\_Tasks.cshtml" />
     <Content Include="Views\Shared\_User.cshtml" />
@@ -237,6 +268,13 @@
     <Content Include="Views\Shared\_LeftNavigation.cshtml" />
     <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Views\Shared\_Messages.cshtml" />
+    <Content Include="Views\Supplier\Add.cshtml" />
+    <Content Include="Styles\font-awesome.css.map" />
+    <Content Include="Views\Supplier\Edit.cshtml" />
+    <Content Include="Views\Supplier\WebGrid_List.cshtml" />
+    <Content Include="Views\Shared\_GridPager.cshtml" />
+    <Content Include="Views\Shared\_Grid.cshtml" />
+    <Content Include="Views\Supplier\List.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\BusinessLayer\BusinessLayer.csproj">
