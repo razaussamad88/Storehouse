@@ -1,0 +1,233 @@
+﻿@using Common;
+@using DejaVu.Common;
+@using GridMvc.Html;
+@model DataLayer.VendorInvoice
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    @Html.Hidden("selectedRows");
+}
+
+@using (Html.BeginForm("Save", "GRN", FormMethod.Post, new { id = "myForm" }))
+{
+    Html.AntiForgeryToken();
+
+    <div class="form">
+
+        <!-- ===========================================================
+             ***** FORM CONTROLS ****************************************  -->
+        <div class="row height100">
+
+            <!-- Column # 1 /.col-lg-3 (nested) -->
+            <div class="col-lg-3">
+
+                @Html.HiddenFor(Model => Model.PK_VendorInvoiceID)
+                @Html.HiddenFor(Model => Model.Code)
+                @Html.HiddenFor(Model => Model.FK_ReceivedBy)
+                @Html.HiddenFor(Model => Model.FK_VendorOrderID)
+
+
+                <div class="form-group input-group">
+                    <span class="input-group-addon">Vendor Invoice</span>
+                    @Html.DropDownListFor(
+                        Model => Model.PK_VendorInvoiceID,
+                        WebAppHelper.GetDataCombo(typeof(DataLayer.VendorInvoice), Enumerations.EDocumentStatus.Received),
+                        (Model != null) ? new { @class = "form-control", } : new { @class = "form-control" })
+                </div>
+
+                @{
+                    if (Model != null && Model.EnmDocStatus == (int)Enumerations.EDocumentStatus.Received)
+                    {
+                        <div class="form-group input-group">
+                            <span class="input-group-addon">Received Date</span>
+                            @Html.EditorFor(Model => Model.ReceivedDate, new { htmlAttributes = new { disabled = "disabled", @class = "form-control custom-datetime", @placeholder = "DD/MM/YYYY" } })
+                        </div>
+                    }
+                }
+                <!-- </form> -->
+            </div>
+
+            <!-- Column # 2 /.col-lg-3 (nested) -->
+            <div class="col-lg-3">
+                @{
+                    if (Model != null && Model.EnmDocStatus == (int)Enumerations.EDocumentStatus.Received)
+                    {
+                        <div class="form-group input-group">
+                            <span class="input-group-addon">Order Code</span>
+                            @Html.TextBoxFor(Model => Model.Code, new { @class = "form-control", @placeholder = "Auto Generate", @disabled = "disabled" })
+                        </div>
+
+                        <div class="form-group input-group">
+                            <span class="input-group-addon">Received By</span>
+                            @Html.DropDownListFor(
+                                Model => Model.FK_ReceivedBy, WebAppHelper.GetDataCombo(typeof(DataLayer.SysUser)),
+                                (Model != null) ? (object)new { disabled = "disabled", @class = "form-control", } : new { @class = "form-control" })
+                        </div>
+                    }
+                }
+            </div>
+
+            <!-- Column # 3 /.col-lg-3 (nested) -->
+            <div class="col-lg-3">
+                @{
+                    if (Model != null && Model.EnmDocStatus == (int)Enumerations.EDocumentStatus.Received)
+                    {
+                        <div class="form-group input-group">
+                            <span class="input-group-addon">Document Status</span>
+                            @Html.DropDownListFor(
+                                      Model => Model.EnmDocStatus, WebAppHelper.GetEnumCombo(EnumerationComboList.DocumentStatus),
+                                      new { @class = "form-control", @disabled = "disabled" })
+                        </div>
+                    }
+                }
+            </div>
+
+            <!-- Column # 4 /.col-lg-3 (nested) -->
+            <div class="col-lg-3">
+                @{
+                    if (Model != null && Model.EnmDocStatus == (int)Enumerations.EDocumentStatus.Received)
+                    {
+                        <div class="form-group input-group">
+                            <span class="input-group-addon">Supplier</span>
+                            @Html.DropDownListFor(
+                                Model => Model.FK_SupplierID, WebAppHelper.GetDataCombo(typeof(DataLayer.Supplier)),
+                                new { disabled = "disabled", @class = "form-control", })
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+        <!-- /.row -->
+        <!-- ===========================================================
+             ***** MVC GRID ********************************************  -->
+        <div class="row">
+            @{
+                if (Model == null || Model.vwVendorInvoiceDetail == null)
+                {
+                    <div class="grid-mvc" data-lang="en" data-gridname="grnGrid" data-selectable="true" data-multiplefilters="false">
+                        <div class="grid-wrap">
+                            <table class="table table-striped grid-table">
+                                <thead>
+                                    <tr>
+                                        <th class="grid-header ops-column"></th>
+                                        <th class="grid-header ops-column"></th>
+                                        <th class="grid-header" title="Product"><div class="grid-header-title"><span>Product</span></div></th>
+                                        <th class="grid-header" title="Quantity"><div class="grid-header-title"><span>Price</span></div></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr id="nullRow" class="grid-row">
+                                        <td colspan="10">No record found.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="grid-footer">
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    @Html.Grid(Model.vwVendorInvoiceDetail).Named("grnGrid").Columns(
+                    columns =>
+                    {
+                        // Select
+                        columns.Add().Encoded(false).Sanitized(false).SetWidth(30).RenderValueAs(o => Html.CheckBox("chbxSelectRow", false));
+
+                        columns.Add(c => c.FK_VendorInvoiceID, true);
+                        columns.Add(c => c.FK_ProductID, true);
+                        columns.Add(c => c.ProductCode, true);
+                        columns.Add(c => c.ProductFullName).Titled("Product");
+                        columns.Add(c => c.Price).Titled("Price");
+                    }).WithPaging(Global.DEFAULT_PAGE_SIZE);
+                }
+            }
+        </div>
+    </div>
+    <!-- FORM ENDS -->
+
+                <div style="clear: both;"></div>
+                <hr style="margin: 0 0 10px 0" />
+
+                <div class="bottom-button-list">
+                    @Html.ActionLink("Back", "List")
+                    &nbsp;&nbsp;&nbsp;
+
+                    @{
+                        //if (Model == null || Model != null && Model.EnmDocStatus == (int)Enumerations.EDocumentStatus.Saved)
+                        {
+                            <button type="submit" class="btn btn-default" onclick="submitHandler(this, false); return false;">Save</button>
+                            <button type="submit" class="btn btn-default" onclick="submitHandler(this, true); return false;">Issue</button>
+                        }
+                    }
+                </div>
+
+    <!-- DIALOG BOX -->
+                        @Html.Partial("_PageDialogBox")
+                        }
+
+
+@section Scripts {
+    <link rel="stylesheet" href="~/Styles/base.jquery-ui.1.12.1.css" />
+
+    <script src="~/Scripts/gridmvc.min.js"></script>
+    <script src="~/Scripts/Custom/HelperFormPage.js"></script>
+    <script src="~/Scripts/jquery-ui.1.12.1.js"></script>
+
+    <script type="text/javascript">
+        var PROCESS_POST_URL = '@Url.Action("DoProcess")';
+        var EDIT_POST_URL = '@Url.Action("Save")';
+        var ADD_FORM_URL = '@Url.Action("AddForm")';
+
+        function createParentJSON() {
+
+            var PK_GoodsReceiptNoteID = 0;
+
+            parentRecord = {
+                "PK_GoodsReceiptNoteID": PK_GoodsReceiptNoteID,
+                //"Code": "",
+                "Amount": 0,
+                //"FK_IssuedBy": 1,
+                "FK_VendorOrderID": parseInt($('#FK_VendorOrderID').val()),
+                "FK_VendorInvoiceID": parseInt($('#PK_VendorInvoiceID').val()),
+                //"EnmDocStatus": 1,
+                "GoodsReceiptNoteDetail": []
+            };
+
+            return parentRecord;
+        }
+
+        var totalAmount = 0.00;
+        function createChildJSON(sender, parent) {
+
+            var FK_ProductID = $(sender).find("td[data-name='FK_ProductID']").text();
+            //var Price = parseInt($(sender).find("td[data-name='RESERVED_1']").text());
+
+            item = {}
+            item["FK_GoodsReceiptNoteID"] = parent.PK_GoodsReceiptNoteID
+            item["FK_ProductID"] = parseInt(FK_ProductID)
+
+            //totalAmount += Price;
+            //parent["Amount"] = totalAmount;
+
+            parent.GoodsReceiptNoteDetail.push(item);
+
+            return parent;
+        }
+
+        $(function () {
+
+            $('select#PK_VendorInvoiceID').change(function () {
+                var orderId = $(this).val();
+                var postBack = 'http://' + window.location.host + ADD_FORM_URL + '?key=' + orderId;
+                window.open(postBack, '_self');
+                return false;
+            });
+
+            $('.grid-mvc').addClass('col-lg-6');
+        });
+    </script>
+    
+    <script src="~/Scripts/Custom/Common.js"></script>
+}

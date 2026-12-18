@@ -11,6 +11,18 @@ namespace DejaVu.Common
 {
     public abstract class WebAppHelper
     {
+        public static int GetPageIndex(object gridPage)
+        {
+            int index = 0;
+
+            if (gridPage != null)
+            {
+                index = Convert.ToInt32(gridPage) - 1;
+            }
+
+            return index;
+        }
+
         public static string GetLinkColumn(string code, string jsMethod)
         {
             string tmp = MvcHtmlString.Create(String.Format("<a href='javascript:{0}'>{1}</a>", jsMethod, code)).ToHtmlString();
@@ -51,7 +63,7 @@ namespace DejaVu.Common
             switch (column.FieldType)
             {
                 case MvcGridColumnType.ComboField:
-                    dynamic items = BusinessLayer.DirectAccess.GetComboList(obj);
+                    dynamic items = BusinessLayer.DirectAccess.GetDataCombo(obj);
 
                     StringBuilder sb = new StringBuilder();
                     sb.AppendFormat("<select name='{0}' class='form-control'>", column.FieldName);
@@ -98,9 +110,9 @@ namespace DejaVu.Common
             return htmlCtrl;
         }
 
-        public static IEnumerable<SelectListItem> GetCombo(Type columnDataEntityType, Enumerations.EDocumentStatus docStatus = Enumerations.EDocumentStatus.None)
+        public static IEnumerable<SelectListItem> GetDataCombo(Type columnDataEntityType, Enumerations.EDocumentStatus docStatus = Enumerations.EDocumentStatus.None)
         {
-            dynamic items = BusinessLayer.DirectAccess.GetComboList(columnDataEntityType, docStatus);
+            dynamic items = BusinessLayer.DirectAccess.GetDataCombo(columnDataEntityType, docStatus);
             List<SelectListItem> list = new List<SelectListItem>();
 
             list.Add(new SelectListItem() { Value = "-1", Text = "- Select -", Disabled = true, Selected = true });

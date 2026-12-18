@@ -90,6 +90,24 @@
           <Property Name="FK_ProductID" Type="int" Nullable="false" />
           <Property Name="Price" Type="numeric" Precision="18" Scale="0" Nullable="false" />
         </EntityType>
+        <EntityType Name="GoodsReceivedPaymentSlip">
+          <Key>
+            <PropertyRef Name="PK_GoodsReceivedPaymentSlipID" />
+          </Key>
+          <Property Name="PK_GoodsReceivedPaymentSlipID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="FK_GoodsReceiptNoteID" Type="int" Nullable="false" />
+          <Property Name="FK_IssuedBy" Type="int" />
+          <Property Name="IssuedDate" Type="datetime" />
+          <Property Name="ReceivedAmount" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="EnmDocStatus" Type="int" Nullable="false" />
+          <Property Name="MessageText" Type="varchar(max)" />
+          <Property Name="UpdatedOn" Type="datetime" Nullable="false" />
+          <Property Name="UpdatedBy" Type="int" Nullable="false" />
+          <Property Name="CreatedOn" Type="datetime" Nullable="false" />
+          <Property Name="CreatedBy" Type="int" Nullable="false" />
+          <Property Name="InProcess" Type="bit" Nullable="false" />
+        </EntityType>
         <EntityType Name="Inventory">
           <Key>
             <PropertyRef Name="PK_InventoryID" />
@@ -161,6 +179,23 @@
           <Property Name="FK_PurchaseReturnID" Type="int" Nullable="false" />
           <Property Name="FK_ProductID" Type="int" Nullable="false" />
           <Property Name="Price" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PurchaseReturnPaymentSlip">
+          <Key>
+            <PropertyRef Name="PK_PurchaseReturnPaymentSlipID" />
+          </Key>
+          <Property Name="PK_PurchaseReturnPaymentSlipID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="FK_PurchaseReturnID" Type="int" Nullable="false" />
+          <Property Name="FK_IssuedBy" Type="int" />
+          <Property Name="IssuedDate" Type="datetime" />
+          <Property Name="PaymentAmount" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="EnmDocStatus" Type="int" Nullable="false" />
+          <Property Name="MessageText" Type="varchar(max)" />
+          <Property Name="UpdatedOn" Type="datetime" Nullable="false" />
+          <Property Name="UpdatedBy" Type="int" Nullable="false" />
+          <Property Name="CreatedOn" Type="datetime" Nullable="false" />
+          <Property Name="CreatedBy" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="RevisedPrice">
           <Key>
@@ -311,6 +346,79 @@ warning 6002: The table/view 'Storehouse.dbo.vwGoodsReceiptNoteDetail' does not 
             <PropertyRef Name="ProductCode" />
             <PropertyRef Name="GRNCode" />
           </Key>
+          <Property Name="Price" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="FK_GoodsReceiptNoteID" Type="int" Nullable="false" />
+          <Property Name="FK_ProductID" Type="int" Nullable="false" />
+          <Property Name="ProductName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="ProductCode" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="GRNCode" Type="varchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'Storehouse.dbo.vwGoodsReceivedPaymentSlip' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwGoodsReceivedPaymentSlip">
+          <Key>
+            <PropertyRef Name="PK_GoodsReceivedPaymentSlipID" />
+            <PropertyRef Name="Code" />
+            <PropertyRef Name="ReceivedAmount" />
+            <PropertyRef Name="UpdatedOn" />
+            <PropertyRef Name="UpdatedBy" />
+            <PropertyRef Name="CreatedOn" />
+            <PropertyRef Name="CreatedBy" />
+            <PropertyRef Name="InProcess" />
+            <PropertyRef Name="FK_GoodsReceiptNoteID" />
+            <PropertyRef Name="EnmDocStatus" />
+            <PropertyRef Name="SupplierName" />
+            <PropertyRef Name="SupplierCode" />
+            <PropertyRef Name="VOCode" />
+            <PropertyRef Name="VOIssueDate" />
+            <PropertyRef Name="GRNCode" />
+            <PropertyRef Name="GRNIssuedDate" />
+          </Key>
+          <Property Name="PK_GoodsReceivedPaymentSlipID" Type="int" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="IssuedDate" Type="datetime" />
+          <Property Name="ReceivedAmount" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="MessageText" Type="varchar(max)" />
+          <Property Name="UpdatedOn" Type="datetime" Nullable="false" />
+          <Property Name="UpdatedBy" Type="int" Nullable="false" />
+          <Property Name="CreatedOn" Type="datetime" Nullable="false" />
+          <Property Name="CreatedBy" Type="int" Nullable="false" />
+          <Property Name="InProcess" Type="bit" Nullable="false" />
+          <Property Name="FK_GoodsReceiptNoteID" Type="int" Nullable="false" />
+          <Property Name="FK_IssuedBy" Type="int" />
+          <Property Name="EnmDocStatus" Type="int" Nullable="false" />
+          <Property Name="Issuer" Type="varchar" MaxLength="50" />
+          <Property Name="DocStatus" Type="varchar" MaxLength="50" />
+          <Property Name="SupplierName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="SupplierCode" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="VOCode" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="VOIssueDate" Type="datetime" Nullable="false" />
+          <Property Name="GRNCode" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="GRNIssuedDate" Type="datetime" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'Storehouse.dbo.vwGoodsReceivedPaymentSlipDetail' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwGoodsReceivedPaymentSlipDetail">
+          <Key>
+            <PropertyRef Name="PK_GoodsReceivedPaymentSlipID" />
+            <PropertyRef Name="Code" />
+            <PropertyRef Name="UpdatedOn" />
+            <PropertyRef Name="UpdatedBy" />
+            <PropertyRef Name="CreatedOn" />
+            <PropertyRef Name="CreatedBy" />
+            <PropertyRef Name="Price" />
+            <PropertyRef Name="FK_GoodsReceiptNoteID" />
+            <PropertyRef Name="FK_ProductID" />
+            <PropertyRef Name="ProductName" />
+            <PropertyRef Name="ProductCode" />
+            <PropertyRef Name="GRNCode" />
+          </Key>
+          <Property Name="PK_GoodsReceivedPaymentSlipID" Type="int" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="UpdatedOn" Type="datetime" Nullable="false" />
+          <Property Name="UpdatedBy" Type="int" Nullable="false" />
+          <Property Name="CreatedOn" Type="datetime" Nullable="false" />
+          <Property Name="CreatedBy" Type="int" Nullable="false" />
           <Property Name="Price" Type="numeric" Precision="18" Scale="0" Nullable="false" />
           <Property Name="FK_GoodsReceiptNoteID" Type="int" Nullable="false" />
           <Property Name="FK_ProductID" Type="int" Nullable="false" />
@@ -511,6 +619,42 @@ warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_GoodsReceivedPaymentSlip_EnumerationValue">
+          <End Role="EnumerationValue" Type="Self.EnumerationValue" Multiplicity="1" />
+          <End Role="GoodsReceivedPaymentSlip" Type="Self.GoodsReceivedPaymentSlip" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EnumerationValue">
+              <PropertyRef Name="PK_EnumerationValueID" />
+            </Principal>
+            <Dependent Role="GoodsReceivedPaymentSlip">
+              <PropertyRef Name="EnmDocStatus" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GoodsReceivedPaymentSlip_GoodsReceivedPaymentSlip">
+          <End Role="GoodsReceiptNote" Type="Self.GoodsReceiptNote" Multiplicity="1" />
+          <End Role="GoodsReceivedPaymentSlip" Type="Self.GoodsReceivedPaymentSlip" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GoodsReceiptNote">
+              <PropertyRef Name="PK_GoodsReceiptNoteID" />
+            </Principal>
+            <Dependent Role="GoodsReceivedPaymentSlip">
+              <PropertyRef Name="FK_GoodsReceiptNoteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GoodsReceivedPaymentSlip_SysUser">
+          <End Role="SysUser" Type="Self.SysUser" Multiplicity="0..1" />
+          <End Role="GoodsReceivedPaymentSlip" Type="Self.GoodsReceivedPaymentSlip" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SysUser">
+              <PropertyRef Name="PK_SysUserID" />
+            </Principal>
+            <Dependent Role="GoodsReceivedPaymentSlip">
+              <PropertyRef Name="FK_IssuedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Inventory_BuyingLot">
           <End Role="BuyingLot" Type="Self.BuyingLot" Multiplicity="0..1" />
           <End Role="Inventory" Type="Self.Inventory" Multiplicity="*" />
@@ -628,6 +772,42 @@ warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have 
             </Principal>
             <Dependent Role="PurchaseReturnDetail">
               <PropertyRef Name="FK_PurchaseReturnID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PurchaseReturnPaymentSlip_EnumerationValue">
+          <End Role="EnumerationValue" Type="Self.EnumerationValue" Multiplicity="1" />
+          <End Role="PurchaseReturnPaymentSlip" Type="Self.PurchaseReturnPaymentSlip" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EnumerationValue">
+              <PropertyRef Name="PK_EnumerationValueID" />
+            </Principal>
+            <Dependent Role="PurchaseReturnPaymentSlip">
+              <PropertyRef Name="EnmDocStatus" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PurchaseReturnPaymentSlip_PurchaseReturn">
+          <End Role="PurchaseReturn" Type="Self.PurchaseReturn" Multiplicity="1" />
+          <End Role="PurchaseReturnPaymentSlip" Type="Self.PurchaseReturnPaymentSlip" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PurchaseReturn">
+              <PropertyRef Name="PK_PurchaseReturnID" />
+            </Principal>
+            <Dependent Role="PurchaseReturnPaymentSlip">
+              <PropertyRef Name="FK_PurchaseReturnID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PurchaseReturnPaymentSlip_SysUser">
+          <End Role="SysUser" Type="Self.SysUser" Multiplicity="0..1" />
+          <End Role="PurchaseReturnPaymentSlip" Type="Self.PurchaseReturnPaymentSlip" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SysUser">
+              <PropertyRef Name="PK_SysUserID" />
+            </Principal>
+            <Dependent Role="PurchaseReturnPaymentSlip">
+              <PropertyRef Name="FK_IssuedBy" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -812,6 +992,7 @@ warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have 
           <EntitySet Name="GeneralLedgerAccount" EntityType="Self.GeneralLedgerAccount" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="GoodsReceiptNote" EntityType="Self.GoodsReceiptNote" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="GoodsReceiptNoteDetail" EntityType="Self.GoodsReceiptNoteDetail" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="GoodsReceivedPaymentSlip" EntityType="Self.GoodsReceivedPaymentSlip" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Inventory" EntityType="Self.Inventory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MessageTemplate" EntityType="Self.MessageTemplate" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MetaCounter" EntityType="Self.MetaCounter" Schema="dbo" store:Type="Tables" />
@@ -819,6 +1000,7 @@ warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have 
           <EntitySet Name="ProductPricing" EntityType="Self.ProductPricing" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PurchaseReturn" EntityType="Self.PurchaseReturn" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PurchaseReturnDetail" EntityType="Self.PurchaseReturnDetail" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PurchaseReturnPaymentSlip" EntityType="Self.PurchaseReturnPaymentSlip" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="RevisedPrice" EntityType="Self.RevisedPrice" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SellingLot" EntityType="Self.SellingLot" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Supplier" EntityType="Self.Supplier" Schema="dbo" store:Type="Tables" />
@@ -866,6 +1048,47 @@ warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have 
     [vwGoodsReceiptNoteDetail].[ProductCode] AS [ProductCode], 
     [vwGoodsReceiptNoteDetail].[GRNCode] AS [GRNCode]
     FROM [dbo].[vwGoodsReceiptNoteDetail] AS [vwGoodsReceiptNoteDetail]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vwGoodsReceivedPaymentSlip" EntityType="Self.vwGoodsReceivedPaymentSlip" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwGoodsReceivedPaymentSlip].[PK_GoodsReceivedPaymentSlipID] AS [PK_GoodsReceivedPaymentSlipID], 
+    [vwGoodsReceivedPaymentSlip].[Code] AS [Code], 
+    [vwGoodsReceivedPaymentSlip].[IssuedDate] AS [IssuedDate], 
+    [vwGoodsReceivedPaymentSlip].[ReceivedAmount] AS [ReceivedAmount], 
+    [vwGoodsReceivedPaymentSlip].[MessageText] AS [MessageText], 
+    [vwGoodsReceivedPaymentSlip].[UpdatedOn] AS [UpdatedOn], 
+    [vwGoodsReceivedPaymentSlip].[UpdatedBy] AS [UpdatedBy], 
+    [vwGoodsReceivedPaymentSlip].[CreatedOn] AS [CreatedOn], 
+    [vwGoodsReceivedPaymentSlip].[CreatedBy] AS [CreatedBy], 
+    [vwGoodsReceivedPaymentSlip].[InProcess] AS [InProcess], 
+    [vwGoodsReceivedPaymentSlip].[FK_GoodsReceiptNoteID] AS [FK_GoodsReceiptNoteID], 
+    [vwGoodsReceivedPaymentSlip].[FK_IssuedBy] AS [FK_IssuedBy], 
+    [vwGoodsReceivedPaymentSlip].[EnmDocStatus] AS [EnmDocStatus], 
+    [vwGoodsReceivedPaymentSlip].[Issuer] AS [Issuer], 
+    [vwGoodsReceivedPaymentSlip].[DocStatus] AS [DocStatus], 
+    [vwGoodsReceivedPaymentSlip].[SupplierName] AS [SupplierName], 
+    [vwGoodsReceivedPaymentSlip].[SupplierCode] AS [SupplierCode], 
+    [vwGoodsReceivedPaymentSlip].[VOCode] AS [VOCode], 
+    [vwGoodsReceivedPaymentSlip].[VOIssueDate] AS [VOIssueDate], 
+    [vwGoodsReceivedPaymentSlip].[GRNCode] AS [GRNCode], 
+    [vwGoodsReceivedPaymentSlip].[GRNIssuedDate] AS [GRNIssuedDate]
+    FROM [dbo].[vwGoodsReceivedPaymentSlip] AS [vwGoodsReceivedPaymentSlip]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vwGoodsReceivedPaymentSlipDetail" EntityType="Self.vwGoodsReceivedPaymentSlipDetail" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwGoodsReceivedPaymentSlipDetail].[PK_GoodsReceivedPaymentSlipID] AS [PK_GoodsReceivedPaymentSlipID], 
+    [vwGoodsReceivedPaymentSlipDetail].[Code] AS [Code], 
+    [vwGoodsReceivedPaymentSlipDetail].[UpdatedOn] AS [UpdatedOn], 
+    [vwGoodsReceivedPaymentSlipDetail].[UpdatedBy] AS [UpdatedBy], 
+    [vwGoodsReceivedPaymentSlipDetail].[CreatedOn] AS [CreatedOn], 
+    [vwGoodsReceivedPaymentSlipDetail].[CreatedBy] AS [CreatedBy], 
+    [vwGoodsReceivedPaymentSlipDetail].[Price] AS [Price], 
+    [vwGoodsReceivedPaymentSlipDetail].[FK_GoodsReceiptNoteID] AS [FK_GoodsReceiptNoteID], 
+    [vwGoodsReceivedPaymentSlipDetail].[FK_ProductID] AS [FK_ProductID], 
+    [vwGoodsReceivedPaymentSlipDetail].[ProductName] AS [ProductName], 
+    [vwGoodsReceivedPaymentSlipDetail].[ProductCode] AS [ProductCode], 
+    [vwGoodsReceivedPaymentSlipDetail].[GRNCode] AS [GRNCode]
+    FROM [dbo].[vwGoodsReceivedPaymentSlipDetail] AS [vwGoodsReceivedPaymentSlipDetail]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="vwVendorInvoice" EntityType="Self.vwVendorInvoice" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -955,6 +1178,18 @@ warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have 
             <End Role="Product" EntitySet="Product" />
             <End Role="GoodsReceiptNoteDetail" EntitySet="GoodsReceiptNoteDetail" />
           </AssociationSet>
+          <AssociationSet Name="FK_GoodsReceivedPaymentSlip_EnumerationValue" Association="Self.FK_GoodsReceivedPaymentSlip_EnumerationValue">
+            <End Role="EnumerationValue" EntitySet="EnumerationValue" />
+            <End Role="GoodsReceivedPaymentSlip" EntitySet="GoodsReceivedPaymentSlip" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GoodsReceivedPaymentSlip_GoodsReceivedPaymentSlip" Association="Self.FK_GoodsReceivedPaymentSlip_GoodsReceivedPaymentSlip">
+            <End Role="GoodsReceiptNote" EntitySet="GoodsReceiptNote" />
+            <End Role="GoodsReceivedPaymentSlip" EntitySet="GoodsReceivedPaymentSlip" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GoodsReceivedPaymentSlip_SysUser" Association="Self.FK_GoodsReceivedPaymentSlip_SysUser">
+            <End Role="SysUser" EntitySet="SysUser" />
+            <End Role="GoodsReceivedPaymentSlip" EntitySet="GoodsReceivedPaymentSlip" />
+          </AssociationSet>
           <AssociationSet Name="FK_Inventory_BuyingLot" Association="Self.FK_Inventory_BuyingLot">
             <End Role="BuyingLot" EntitySet="BuyingLot" />
             <End Role="Inventory" EntitySet="Inventory" />
@@ -994,6 +1229,18 @@ warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have 
           <AssociationSet Name="FK_PurchaseReturnDetail_PurchaseReturn" Association="Self.FK_PurchaseReturnDetail_PurchaseReturn">
             <End Role="PurchaseReturn" EntitySet="PurchaseReturn" />
             <End Role="PurchaseReturnDetail" EntitySet="PurchaseReturnDetail" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PurchaseReturnPaymentSlip_EnumerationValue" Association="Self.FK_PurchaseReturnPaymentSlip_EnumerationValue">
+            <End Role="EnumerationValue" EntitySet="EnumerationValue" />
+            <End Role="PurchaseReturnPaymentSlip" EntitySet="PurchaseReturnPaymentSlip" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PurchaseReturnPaymentSlip_PurchaseReturn" Association="Self.FK_PurchaseReturnPaymentSlip_PurchaseReturn">
+            <End Role="PurchaseReturn" EntitySet="PurchaseReturn" />
+            <End Role="PurchaseReturnPaymentSlip" EntitySet="PurchaseReturnPaymentSlip" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PurchaseReturnPaymentSlip_SysUser" Association="Self.FK_PurchaseReturnPaymentSlip_SysUser">
+            <End Role="SysUser" EntitySet="SysUser" />
+            <End Role="PurchaseReturnPaymentSlip" EntitySet="PurchaseReturnPaymentSlip" />
           </AssociationSet>
           <AssociationSet Name="FK_RevisedPrice_Product" Association="Self.FK_RevisedPrice_Product">
             <End Role="Product" EntitySet="Product" />
@@ -1113,6 +1360,8 @@ warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have 
           <NavigationProperty Name="PurchaseReturn" Relationship="Self.FK_PurchaseReturn_EnumerationValue" FromRole="EnumerationValue" ToRole="PurchaseReturn" />
           <NavigationProperty Name="VendorInvoice" Relationship="Self.FK_VendorInvoice_EnumerationValue" FromRole="EnumerationValue" ToRole="VendorInvoice" />
           <NavigationProperty Name="VendorOrder" Relationship="Self.FK_VendorOrder_EnumerationValue" FromRole="EnumerationValue" ToRole="VendorOrder" />
+          <NavigationProperty Name="GoodsReceivedPaymentSlip" Relationship="SystemContextModel.FK_GoodsReceivedPaymentSlip_EnumerationValue" FromRole="EnumerationValue" ToRole="GoodsReceivedPaymentSlip" />
+          <NavigationProperty Name="PurchaseReturnPaymentSlip" Relationship="SystemContextModel.FK_PurchaseReturnPaymentSlip_EnumerationValue" FromRole="EnumerationValue" ToRole="PurchaseReturnPaymentSlip" />
         </EntityType>
         <EntityType Name="GeneralLedgerAccount">
           <Key>
@@ -1147,6 +1396,7 @@ warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have 
           <NavigationProperty Name="VendorOrder" Relationship="Self.FK_GoodsReceiptNote_VendorOrder" FromRole="GoodsReceiptNote" ToRole="VendorOrder" />
           <NavigationProperty Name="GoodsReceiptNoteDetail" Relationship="Self.FK_GoodsReceiptNoteDetail_GoodsReceiptNote" FromRole="GoodsReceiptNote" ToRole="GoodsReceiptNoteDetail" />
           <NavigationProperty Name="PurchaseReturn" Relationship="Self.FK_PurchaseReturn_GoodsReceiptNote" FromRole="GoodsReceiptNote" ToRole="PurchaseReturn" />
+          <NavigationProperty Name="GoodsReceivedPaymentSlip" Relationship="SystemContextModel.FK_GoodsReceivedPaymentSlip_GoodsReceivedPaymentSlip" FromRole="GoodsReceiptNote" ToRole="GoodsReceivedPaymentSlip" />
         </EntityType>
         <EntityType Name="GoodsReceiptNoteDetail">
           <Key>
@@ -1239,6 +1489,7 @@ warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have 
           <NavigationProperty Name="SysUser" Relationship="Self.FK_PurchaseReturn_SysUser" FromRole="PurchaseReturn" ToRole="SysUser" />
           <NavigationProperty Name="VendorOrder" Relationship="Self.FK_PurchaseReturn_VendorOrder" FromRole="PurchaseReturn" ToRole="VendorOrder" />
           <NavigationProperty Name="PurchaseReturnDetail" Relationship="Self.FK_PurchaseReturnDetail_PurchaseReturn" FromRole="PurchaseReturn" ToRole="PurchaseReturnDetail" />
+          <NavigationProperty Name="PurchaseReturnPaymentSlip" Relationship="SystemContextModel.FK_PurchaseReturnPaymentSlip_PurchaseReturn" FromRole="PurchaseReturn" ToRole="PurchaseReturnPaymentSlip" />
         </EntityType>
         <EntityType Name="PurchaseReturnDetail">
           <Key>
@@ -1302,6 +1553,8 @@ warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have 
           <NavigationProperty Name="PurchaseReturn" Relationship="Self.FK_PurchaseReturn_SysUser" FromRole="SysUser" ToRole="PurchaseReturn" />
           <NavigationProperty Name="VendorInvoice" Relationship="Self.FK_VendorInvoice_SysUser" FromRole="SysUser" ToRole="VendorInvoice" />
           <NavigationProperty Name="VendorOrder" Relationship="Self.FK_VendorOrder_SysUser" FromRole="SysUser" ToRole="VendorOrder" />
+          <NavigationProperty Name="GoodsReceivedPaymentSlip" Relationship="SystemContextModel.FK_GoodsReceivedPaymentSlip_SysUser" FromRole="SysUser" ToRole="GoodsReceivedPaymentSlip" />
+          <NavigationProperty Name="PurchaseReturnPaymentSlip" Relationship="SystemContextModel.FK_PurchaseReturnPaymentSlip_SysUser" FromRole="SysUser" ToRole="PurchaseReturnPaymentSlip" />
         </EntityType>
         <EntityType Name="VendorInvoice">
           <Key>
@@ -1917,11 +2170,39 @@ warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have 
           <Parameter Name="rName" Mode="In" Type="String" />
           </FunctionImport>
           <EntitySet Name="vwGoodsReceiptNote" EntityType="SystemContextModel.vwGoodsReceiptNote" />
-          <EntitySet Name="vwGoodsReceiptNoteDetail" EntityType="SystemContextModel.vwGoodsReceiptNoteDetail" />
           <EntitySet Name="vwVendorInvoice" EntityType="SystemContextModel.vwVendorInvoice" />
           <EntitySet Name="vwVendorInvoiceDetail" EntityType="SystemContextModel.vwVendorInvoiceDetail" />
           <EntitySet Name="vwVendorOrder" EntityType="SystemContextModel.vwVendorOrder" />
           <EntitySet Name="vwVendorOrderDetail" EntityType="SystemContextModel.vwVendorOrderDetail" />
+          <EntitySet Name="GoodsReceivedPaymentSlip" EntityType="SystemContextModel.GoodsReceivedPaymentSlip" />
+          <EntitySet Name="PurchaseReturnPaymentSlip" EntityType="SystemContextModel.PurchaseReturnPaymentSlip" />
+          <AssociationSet Name="FK_GoodsReceivedPaymentSlip_EnumerationValue" Association="SystemContextModel.FK_GoodsReceivedPaymentSlip_EnumerationValue">
+            <End Role="EnumerationValue" EntitySet="EnumerationValue" />
+            <End Role="GoodsReceivedPaymentSlip" EntitySet="GoodsReceivedPaymentSlip" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PurchaseReturnPaymentSlip_EnumerationValue" Association="SystemContextModel.FK_PurchaseReturnPaymentSlip_EnumerationValue">
+            <End Role="EnumerationValue" EntitySet="EnumerationValue" />
+            <End Role="PurchaseReturnPaymentSlip" EntitySet="PurchaseReturnPaymentSlip" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GoodsReceivedPaymentSlip_GoodsReceivedPaymentSlip" Association="SystemContextModel.FK_GoodsReceivedPaymentSlip_GoodsReceivedPaymentSlip">
+            <End Role="GoodsReceiptNote" EntitySet="GoodsReceiptNote" />
+            <End Role="GoodsReceivedPaymentSlip" EntitySet="GoodsReceivedPaymentSlip" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GoodsReceivedPaymentSlip_SysUser" Association="SystemContextModel.FK_GoodsReceivedPaymentSlip_SysUser">
+            <End Role="SysUser" EntitySet="SysUser" />
+            <End Role="GoodsReceivedPaymentSlip" EntitySet="GoodsReceivedPaymentSlip" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PurchaseReturnPaymentSlip_PurchaseReturn" Association="SystemContextModel.FK_PurchaseReturnPaymentSlip_PurchaseReturn">
+            <End Role="PurchaseReturn" EntitySet="PurchaseReturn" />
+            <End Role="PurchaseReturnPaymentSlip" EntitySet="PurchaseReturnPaymentSlip" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PurchaseReturnPaymentSlip_SysUser" Association="SystemContextModel.FK_PurchaseReturnPaymentSlip_SysUser">
+            <End Role="SysUser" EntitySet="SysUser" />
+            <End Role="PurchaseReturnPaymentSlip" EntitySet="PurchaseReturnPaymentSlip" />
+          </AssociationSet>
+          <EntitySet Name="vwGoodsReceiptNoteDetail" EntityType="SystemContextModel.vwGoodsReceiptNoteDetail" />
+          <EntitySet Name="vwGoodsReceivedPaymentSlip" EntityType="SystemContextModel.vwGoodsReceivedPaymentSlip" />
+          <EntitySet Name="vwGoodsReceivedPaymentSlipDetail" EntityType="SystemContextModel.vwGoodsReceivedPaymentSlipDetail" />
         </EntityContainer>
         <EntityType Name="vwGoodsReceiptNote">
           <Key>
@@ -1957,22 +2238,6 @@ warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have 
           <Property Name="VendorOrderCode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
           <Property Name="VendorOrderIssueDate" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="LotNumber" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="vwGoodsReceiptNoteDetail">
-          <Key>
-            <PropertyRef Name="Price" />
-            <PropertyRef Name="FK_GoodsReceiptNoteID" />
-            <PropertyRef Name="FK_ProductID" />
-            <PropertyRef Name="ProductName" />
-            <PropertyRef Name="ProductCode" />
-            <PropertyRef Name="GRNCode" />
-          </Key>
-          <Property Name="Price" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
-          <Property Name="FK_GoodsReceiptNoteID" Type="Int32" Nullable="false" />
-          <Property Name="FK_ProductID" Type="Int32" Nullable="false" />
-          <Property Name="ProductName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="ProductCode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
-          <Property Name="GRNCode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="vwVendorInvoice">
           <Key>
@@ -2062,6 +2327,204 @@ warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have 
           <Property Name="ProductFullName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="ProductCode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
           <Property Name="RESERVED_1" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="GoodsReceivedPaymentSlip">
+          <Key>
+            <PropertyRef Name="PK_GoodsReceivedPaymentSlipID" />
+          </Key>
+          <Property Name="PK_GoodsReceivedPaymentSlipID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="FK_GoodsReceiptNoteID" Type="Int32" Nullable="false" />
+          <Property Name="FK_IssuedBy" Type="Int32" />
+          <Property Name="IssuedDate" Type="DateTime" Precision="3" />
+          <Property Name="ReceivedAmount" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="EnmDocStatus" Type="Int32" Nullable="false" />
+          <Property Name="MessageText" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedOn" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UpdatedBy" Type="Int32" Nullable="false" />
+          <Property Name="CreatedOn" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CreatedBy" Type="Int32" Nullable="false" />
+          <Property Name="InProcess" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="EnumerationValue" Relationship="SystemContextModel.FK_GoodsReceivedPaymentSlip_EnumerationValue" FromRole="GoodsReceivedPaymentSlip" ToRole="EnumerationValue" />
+          <NavigationProperty Name="GoodsReceiptNote" Relationship="SystemContextModel.FK_GoodsReceivedPaymentSlip_GoodsReceivedPaymentSlip" FromRole="GoodsReceivedPaymentSlip" ToRole="GoodsReceiptNote" />
+          <NavigationProperty Name="SysUser" Relationship="SystemContextModel.FK_GoodsReceivedPaymentSlip_SysUser" FromRole="GoodsReceivedPaymentSlip" ToRole="SysUser" />
+        </EntityType>
+        <EntityType Name="PurchaseReturnPaymentSlip">
+          <Key>
+            <PropertyRef Name="PK_PurchaseReturnPaymentSlipID" />
+          </Key>
+          <Property Name="PK_PurchaseReturnPaymentSlipID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="FK_PurchaseReturnID" Type="Int32" Nullable="false" />
+          <Property Name="FK_IssuedBy" Type="Int32" />
+          <Property Name="IssuedDate" Type="DateTime" Precision="3" />
+          <Property Name="PaymentAmount" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="EnmDocStatus" Type="Int32" Nullable="false" />
+          <Property Name="MessageText" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedOn" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UpdatedBy" Type="Int32" Nullable="false" />
+          <Property Name="CreatedOn" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CreatedBy" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="EnumerationValue" Relationship="SystemContextModel.FK_PurchaseReturnPaymentSlip_EnumerationValue" FromRole="PurchaseReturnPaymentSlip" ToRole="EnumerationValue" />
+          <NavigationProperty Name="PurchaseReturn" Relationship="SystemContextModel.FK_PurchaseReturnPaymentSlip_PurchaseReturn" FromRole="PurchaseReturnPaymentSlip" ToRole="PurchaseReturn" />
+          <NavigationProperty Name="SysUser" Relationship="SystemContextModel.FK_PurchaseReturnPaymentSlip_SysUser" FromRole="PurchaseReturnPaymentSlip" ToRole="SysUser" />
+        </EntityType>
+        <Association Name="FK_GoodsReceivedPaymentSlip_EnumerationValue">
+          <End Type="SystemContextModel.EnumerationValue" Role="EnumerationValue" Multiplicity="1" />
+          <End Type="SystemContextModel.GoodsReceivedPaymentSlip" Role="GoodsReceivedPaymentSlip" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EnumerationValue">
+              <PropertyRef Name="PK_EnumerationValueID" />
+            </Principal>
+            <Dependent Role="GoodsReceivedPaymentSlip">
+              <PropertyRef Name="EnmDocStatus" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PurchaseReturnPaymentSlip_EnumerationValue">
+          <End Type="SystemContextModel.EnumerationValue" Role="EnumerationValue" Multiplicity="1" />
+          <End Type="SystemContextModel.PurchaseReturnPaymentSlip" Role="PurchaseReturnPaymentSlip" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EnumerationValue">
+              <PropertyRef Name="PK_EnumerationValueID" />
+            </Principal>
+            <Dependent Role="PurchaseReturnPaymentSlip">
+              <PropertyRef Name="EnmDocStatus" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GoodsReceivedPaymentSlip_GoodsReceivedPaymentSlip">
+          <End Type="SystemContextModel.GoodsReceiptNote" Role="GoodsReceiptNote" Multiplicity="1" />
+          <End Type="SystemContextModel.GoodsReceivedPaymentSlip" Role="GoodsReceivedPaymentSlip" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GoodsReceiptNote">
+              <PropertyRef Name="PK_GoodsReceiptNoteID" />
+            </Principal>
+            <Dependent Role="GoodsReceivedPaymentSlip">
+              <PropertyRef Name="FK_GoodsReceiptNoteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GoodsReceivedPaymentSlip_SysUser">
+          <End Type="SystemContextModel.SysUser" Role="SysUser" Multiplicity="0..1" />
+          <End Type="SystemContextModel.GoodsReceivedPaymentSlip" Role="GoodsReceivedPaymentSlip" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SysUser">
+              <PropertyRef Name="PK_SysUserID" />
+            </Principal>
+            <Dependent Role="GoodsReceivedPaymentSlip">
+              <PropertyRef Name="FK_IssuedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PurchaseReturnPaymentSlip_PurchaseReturn">
+          <End Type="SystemContextModel.PurchaseReturn" Role="PurchaseReturn" Multiplicity="1" />
+          <End Type="SystemContextModel.PurchaseReturnPaymentSlip" Role="PurchaseReturnPaymentSlip" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PurchaseReturn">
+              <PropertyRef Name="PK_PurchaseReturnID" />
+            </Principal>
+            <Dependent Role="PurchaseReturnPaymentSlip">
+              <PropertyRef Name="FK_PurchaseReturnID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PurchaseReturnPaymentSlip_SysUser">
+          <End Type="SystemContextModel.SysUser" Role="SysUser" Multiplicity="0..1" />
+          <End Type="SystemContextModel.PurchaseReturnPaymentSlip" Role="PurchaseReturnPaymentSlip" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SysUser">
+              <PropertyRef Name="PK_SysUserID" />
+            </Principal>
+            <Dependent Role="PurchaseReturnPaymentSlip">
+              <PropertyRef Name="FK_IssuedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="vwGoodsReceiptNoteDetail">
+          <Key>
+            <PropertyRef Name="Price" />
+            <PropertyRef Name="FK_GoodsReceiptNoteID" />
+            <PropertyRef Name="FK_ProductID" />
+            <PropertyRef Name="ProductName" />
+            <PropertyRef Name="ProductCode" />
+            <PropertyRef Name="GRNCode" />
+          </Key>
+          <Property Name="Price" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="FK_GoodsReceiptNoteID" Type="Int32" Nullable="false" />
+          <Property Name="FK_ProductID" Type="Int32" Nullable="false" />
+          <Property Name="ProductName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ProductCode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="GRNCode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="vwGoodsReceivedPaymentSlip">
+          <Key>
+            <PropertyRef Name="PK_GoodsReceivedPaymentSlipID" />
+            <PropertyRef Name="Code" />
+            <PropertyRef Name="ReceivedAmount" />
+            <PropertyRef Name="UpdatedOn" />
+            <PropertyRef Name="UpdatedBy" />
+            <PropertyRef Name="CreatedOn" />
+            <PropertyRef Name="CreatedBy" />
+            <PropertyRef Name="InProcess" />
+            <PropertyRef Name="FK_GoodsReceiptNoteID" />
+            <PropertyRef Name="EnmDocStatus" />
+            <PropertyRef Name="SupplierName" />
+            <PropertyRef Name="SupplierCode" />
+            <PropertyRef Name="VOCode" />
+            <PropertyRef Name="VOIssueDate" />
+            <PropertyRef Name="GRNCode" />
+            <PropertyRef Name="GRNIssuedDate" />
+          </Key>
+          <Property Name="PK_GoodsReceivedPaymentSlipID" Type="Int32" Nullable="false" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="IssuedDate" Type="DateTime" Precision="3" />
+          <Property Name="ReceivedAmount" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="MessageText" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedOn" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UpdatedBy" Type="Int32" Nullable="false" />
+          <Property Name="CreatedOn" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CreatedBy" Type="Int32" Nullable="false" />
+          <Property Name="InProcess" Type="Boolean" Nullable="false" />
+          <Property Name="FK_GoodsReceiptNoteID" Type="Int32" Nullable="false" />
+          <Property Name="FK_IssuedBy" Type="Int32" />
+          <Property Name="EnmDocStatus" Type="Int32" Nullable="false" />
+          <Property Name="Issuer" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DocStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SupplierName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SupplierCode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="VOCode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="VOIssueDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="GRNCode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="GRNIssuedDate" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="vwGoodsReceivedPaymentSlipDetail">
+          <Key>
+            <PropertyRef Name="PK_GoodsReceivedPaymentSlipID" />
+            <PropertyRef Name="Code" />
+            <PropertyRef Name="UpdatedOn" />
+            <PropertyRef Name="UpdatedBy" />
+            <PropertyRef Name="CreatedOn" />
+            <PropertyRef Name="CreatedBy" />
+            <PropertyRef Name="Price" />
+            <PropertyRef Name="FK_GoodsReceiptNoteID" />
+            <PropertyRef Name="FK_ProductID" />
+            <PropertyRef Name="ProductName" />
+            <PropertyRef Name="ProductCode" />
+            <PropertyRef Name="GRNCode" />
+          </Key>
+          <Property Name="PK_GoodsReceivedPaymentSlipID" Type="Int32" Nullable="false" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedOn" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UpdatedBy" Type="Int32" Nullable="false" />
+          <Property Name="CreatedOn" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CreatedBy" Type="Int32" Nullable="false" />
+          <Property Name="Price" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="FK_GoodsReceiptNoteID" Type="Int32" Nullable="false" />
+          <Property Name="FK_ProductID" Type="Int32" Nullable="false" />
+          <Property Name="ProductName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ProductCode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="GRNCode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -2367,18 +2830,6 @@ warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="vwGoodsReceiptNoteDetail">
-            <EntityTypeMapping TypeName="SystemContextModel.vwGoodsReceiptNoteDetail">
-              <MappingFragment StoreEntitySet="vwGoodsReceiptNoteDetail">
-                <ScalarProperty Name="GRNCode" ColumnName="GRNCode" />
-                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
-                <ScalarProperty Name="ProductName" ColumnName="ProductName" />
-                <ScalarProperty Name="FK_ProductID" ColumnName="FK_ProductID" />
-                <ScalarProperty Name="FK_GoodsReceiptNoteID" ColumnName="FK_GoodsReceiptNoteID" />
-                <ScalarProperty Name="Price" ColumnName="Price" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="vwVendorInvoice">
             <EntityTypeMapping TypeName="SystemContextModel.vwVendorInvoice">
               <MappingFragment StoreEntitySet="vwVendorInvoice">
@@ -2440,6 +2891,100 @@ warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have 
                 <ScalarProperty Name="FK_ProductID" ColumnName="FK_ProductID" />
                 <ScalarProperty Name="FK_VendorOrderID" ColumnName="FK_VendorOrderID" />
                 <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GoodsReceivedPaymentSlip">
+            <EntityTypeMapping TypeName="SystemContextModel.GoodsReceivedPaymentSlip">
+              <MappingFragment StoreEntitySet="GoodsReceivedPaymentSlip">
+                <ScalarProperty Name="InProcess" ColumnName="InProcess" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+                <ScalarProperty Name="MessageText" ColumnName="MessageText" />
+                <ScalarProperty Name="EnmDocStatus" ColumnName="EnmDocStatus" />
+                <ScalarProperty Name="ReceivedAmount" ColumnName="ReceivedAmount" />
+                <ScalarProperty Name="IssuedDate" ColumnName="IssuedDate" />
+                <ScalarProperty Name="FK_IssuedBy" ColumnName="FK_IssuedBy" />
+                <ScalarProperty Name="FK_GoodsReceiptNoteID" ColumnName="FK_GoodsReceiptNoteID" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="PK_GoodsReceivedPaymentSlipID" ColumnName="PK_GoodsReceivedPaymentSlipID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PurchaseReturnPaymentSlip">
+            <EntityTypeMapping TypeName="SystemContextModel.PurchaseReturnPaymentSlip">
+              <MappingFragment StoreEntitySet="PurchaseReturnPaymentSlip">
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+                <ScalarProperty Name="MessageText" ColumnName="MessageText" />
+                <ScalarProperty Name="EnmDocStatus" ColumnName="EnmDocStatus" />
+                <ScalarProperty Name="PaymentAmount" ColumnName="PaymentAmount" />
+                <ScalarProperty Name="IssuedDate" ColumnName="IssuedDate" />
+                <ScalarProperty Name="FK_IssuedBy" ColumnName="FK_IssuedBy" />
+                <ScalarProperty Name="FK_PurchaseReturnID" ColumnName="FK_PurchaseReturnID" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="PK_PurchaseReturnPaymentSlipID" ColumnName="PK_PurchaseReturnPaymentSlipID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwGoodsReceiptNoteDetail">
+            <EntityTypeMapping TypeName="SystemContextModel.vwGoodsReceiptNoteDetail">
+              <MappingFragment StoreEntitySet="vwGoodsReceiptNoteDetail">
+                <ScalarProperty Name="GRNCode" ColumnName="GRNCode" />
+                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+                <ScalarProperty Name="ProductName" ColumnName="ProductName" />
+                <ScalarProperty Name="FK_ProductID" ColumnName="FK_ProductID" />
+                <ScalarProperty Name="FK_GoodsReceiptNoteID" ColumnName="FK_GoodsReceiptNoteID" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwGoodsReceivedPaymentSlip">
+            <EntityTypeMapping TypeName="SystemContextModel.vwGoodsReceivedPaymentSlip">
+              <MappingFragment StoreEntitySet="vwGoodsReceivedPaymentSlip">
+                <ScalarProperty Name="GRNIssuedDate" ColumnName="GRNIssuedDate" />
+                <ScalarProperty Name="GRNCode" ColumnName="GRNCode" />
+                <ScalarProperty Name="VOIssueDate" ColumnName="VOIssueDate" />
+                <ScalarProperty Name="VOCode" ColumnName="VOCode" />
+                <ScalarProperty Name="SupplierCode" ColumnName="SupplierCode" />
+                <ScalarProperty Name="SupplierName" ColumnName="SupplierName" />
+                <ScalarProperty Name="DocStatus" ColumnName="DocStatus" />
+                <ScalarProperty Name="Issuer" ColumnName="Issuer" />
+                <ScalarProperty Name="EnmDocStatus" ColumnName="EnmDocStatus" />
+                <ScalarProperty Name="FK_IssuedBy" ColumnName="FK_IssuedBy" />
+                <ScalarProperty Name="FK_GoodsReceiptNoteID" ColumnName="FK_GoodsReceiptNoteID" />
+                <ScalarProperty Name="InProcess" ColumnName="InProcess" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+                <ScalarProperty Name="MessageText" ColumnName="MessageText" />
+                <ScalarProperty Name="ReceivedAmount" ColumnName="ReceivedAmount" />
+                <ScalarProperty Name="IssuedDate" ColumnName="IssuedDate" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="PK_GoodsReceivedPaymentSlipID" ColumnName="PK_GoodsReceivedPaymentSlipID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwGoodsReceivedPaymentSlipDetail">
+            <EntityTypeMapping TypeName="SystemContextModel.vwGoodsReceivedPaymentSlipDetail">
+              <MappingFragment StoreEntitySet="vwGoodsReceivedPaymentSlipDetail">
+                <ScalarProperty Name="GRNCode" ColumnName="GRNCode" />
+                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+                <ScalarProperty Name="ProductName" ColumnName="ProductName" />
+                <ScalarProperty Name="FK_ProductID" ColumnName="FK_ProductID" />
+                <ScalarProperty Name="FK_GoodsReceiptNoteID" ColumnName="FK_GoodsReceiptNoteID" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="PK_GoodsReceivedPaymentSlipID" ColumnName="PK_GoodsReceivedPaymentSlipID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

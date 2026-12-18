@@ -38,6 +38,7 @@ function createCell(dataName, value, type) {
 
 function submitHandler(sender, doProcessed) {
 
+    // to handle multiple submits
     $(sender).attr('disabled', true);
 
     var dataObject = JSON.stringify(createJSON());
@@ -51,9 +52,10 @@ function submitHandler(sender, doProcessed) {
         success: function (response) {
             if (response != null && response.success) {
 
-                //EditModalBox(response.responseText);    // Populate modal
-                //$("#myModal").modal('show');            // Show modal
                 alert("Success : " + response.responseText);
+
+                if (response.redirect != null)
+                    window.location = response.redirect;
             }
             else {
                 alert("Failed : " + response.responseText);
@@ -63,13 +65,15 @@ function submitHandler(sender, doProcessed) {
         },
         error: function (response) {
             alert(response + "error!");
+            $(sender).attr('disabled', false);
         }
     });
 }
 
-function quickProcessHandler() {
+function quickProcessHandler(sender) {
 
-    //$(sender).attr('disabled', true);
+    // to handle multiple submits
+    $(sender).attr('disabled', true);
 
     var dataObject = JSON.stringify(createDocStatusJSON());
 
@@ -82,9 +86,10 @@ function quickProcessHandler() {
         success: function (response) {
             if (response != null && response.success) {
 
-                //EditModalBox(response.responseText);    // Populate modal
-                //$("#myModal").modal('show');            // Show modal
                 alert("Success : " + response.responseText);
+
+                if (response.redirect != null)
+                    window.location = response.redirect;
             }
             else {
                 alert("Failed : " + response.responseText);
@@ -94,6 +99,7 @@ function quickProcessHandler() {
         },
         error: function (response) {
             alert(response + "error!");
+            $(sender).attr('disabled', false);
         }
     });
 }
@@ -240,5 +246,4 @@ function AddNewRowToGridMvc() {
         $('.grid-mvc table > tbody').append(createRow());
 }
 
-$('.grid-table').wrap("<div class='content-wrapper'></div>");
 // ------- FORM PAGE - Library Methods : Ends

@@ -1,4 +1,4 @@
-﻿
+﻿                                                                                                                                           
 /* Darker text on medium background */
 .modern-engraved-style1 {
     color: #333 !important;
@@ -75,6 +75,7 @@ span.fa.arrow.active:before {
 .navbar-default.sidebar {
     width: 230px !important;
     margin-top: 10px;
+    background-color: transparent;
 }
 
 #page-wrapper {
@@ -106,27 +107,36 @@ body,
     padding-bottom: 5px !important;
 }
 
-.page-btn-panel button,
-.bottom-button-list button {
-    margin: 0 6px;
-    width: 75px;
-    font: bold 12px arial !important;
-    color: #948b8b !important;
-    background-color: white;
-    border-width: 2px 0px !important;
-    border-bottom: 2px gray solid;
+.bottom-button-list {
+    min-height: 28px;
 }
 
-    .page-btn-panel button:first-child {
-        margin: 0px 6px 0 0;
+    .page-btn-panel button,
+    .bottom-button-list button {
+        margin: 0 6px;
+        width: 75px;
+        font: bold 12px arial !important;
+        color: #948b8b !important;
+        background-color: white;
+        border-width: 2px 0px !important;
+        border-bottom: 2px gray solid;
     }
 
-    .bottom-button-list button:hover,
-    .page-btn-panel button:hover {
-        border-color: #337ab7;
-        color: orange !important;
-        background-color: white;
-    }
+        .page-btn-panel button:first-child {
+            margin: 0px 6px 0 0;
+        }
+
+        .bottom-button-list button:enabled:hover,
+        .page-btn-panel button:enabled:hover {
+            border-color: #337ab7;
+            color: orange !important;
+            background-color: white;
+        }
+
+        .bottom-button-list button:disabled:hover,
+        .page-btn-panel button:disabled:hover {
+            border-color: #ccc !important;
+        }
 
 .container-fluid {
     padding-left: 8px !important;
@@ -196,7 +206,8 @@ a.navbar-brand {
 
 .grid-mvc .grid-row .grid-cell {
     /*padding: 4px 10px !important;*/
-    padding: 9px 10px 3px 10px !important;
+    /*padding: 9px 10px 3px 10px !important;*/
+    padding: 10px 0 0 10px !important;
     height: 34px;
 }
 
@@ -224,7 +235,7 @@ table.grid-table td {
 }
 
 table.grid-table > tbody > tr:first-child .grid-cell {
-    padding-top: 12px !important;
+    /*padding-top: 12px !important;*/
 }
 
 .form .grid-mvc,
@@ -373,7 +384,7 @@ table.table.editor-grid {
     padding: 5px 5px 0 5px;
     border: 1px solid #EEE;
     border-radius: 8px 8px 0px 0px;
-    border-bottom: 1px #BBB solid;  
+    border-bottom: 1px #BBB solid;
     margin-top: 0px;
 }
 
@@ -419,7 +430,7 @@ table.table.editor-grid th {
     }
 
 .nav li.dropdown a {
-    color: #2f9775;
+    /*color: #2f9775;*/
 }
 
 nav.navbar-static-top {
@@ -480,6 +491,8 @@ img.btn-sidebar {
     border-top: #337ab7 2px solid;
     background-color: #333;
     z-index: 1000;
+    border-color: black;
+    border-width: 1px;
 }
 
     .page-footer span {
@@ -491,3 +504,88 @@ img.btn-sidebar {
         letter-spacing: 2px;
         color: lightgray;
     }
+
+.nav .open > a, .nav .open > a:hover, .nav .open > a:focus,
+.sidebar ul li a:hover,
+.sidebar ul li a:focus,
+.sidebar ul li a.active {
+    /*background-color: #1a2929;*/
+    background-color: #314646;
+    color: #337ab7;
+}
+
+.nav > li > a:hover, .nav > li > a:focus {
+    background-color: transparent;
+    color: #337ab7;
+}
+
+#wrapper.toggled #sidebar-wrapper {
+    background-color: #375858;
+}
+
+.navbar-default {
+    background-color: #f8f8f8;
+    border-color: #e7e7e7;
+}
+
+
+nav.navbar-static-top {
+    border-color: black;
+}
+
+.nav > li > a {
+    color: #ececec;
+}
+
+.navbar-top-links li a {
+    padding-top: 10px;
+    margin-top: 4px;
+    padding-bottom: 0;
+    min-height: 42px;
+}
+
+.sidebar ul li {
+    border-color: #0c2727;
+}
+
+#wrapper.toggled #sidebar-wrapper {
+    width: 230px !important;
+}
+
+.form > .row.height100 {
+    min-height: 100px;
+}
+
+.bottom-button-list > a {
+    padding-top: 3px;
+    display: inline-block;
+}
+
+
+legend {
+    display: block;
+    margin: 0;
+    padding: 0 10px;
+}
+
+fieldset {
+    padding: 10px;
+    padding-bottom: 0;
+    margin: 0;
+}
+
+
+.button-panel {
+    display: inline-block;
+    position: fixed;
+    bottom: 34px;
+}
+
+
+.fa-fw {
+    font-size: 14px;
+    margin: 0;
+    padding: 0;
+    margin-left: -5px;
+    padding-right: 5px;
+}

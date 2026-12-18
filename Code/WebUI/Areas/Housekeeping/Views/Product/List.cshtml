@@ -1,4 +1,5 @@
-﻿@using DejaVu.Common;
+﻿@using Common;
+@using DejaVu.Common;
 @using GridMvc.Html;
 @model IEnumerable<DataLayer.Product>
 
@@ -7,14 +8,20 @@
 }
 
 <!-- ===========================================================
-     ***** SEARCH PANEL *******************************************  -->
+     ***** SEARCH PANEL ****************************************  -->
 @{
     Html.RenderPartial("_PageSearchPanel", new List<SearchBox>() {
         new SearchBox() { DataField="Code", FieldLabel="Code" },
         new SearchBox() { DataField="Name", FieldLabel="Name" }
     });
 
-    Html.RenderPartial("_PageButtonPanel", new PageButtons() { Add = true });
+    <!-- ===========================================================
+         ***** BUTTON PANEL ****************************************  -->
+    Html.RenderPartial("_PageButtonPanel", new PageButtons()
+    {
+        Add = true,
+    });
+
 }
 
 
@@ -33,7 +40,8 @@
 <!-- ===========================================================
      ***** MVC GRID *******************************************  -->
 <div class="table-list form">
-    @Html.Grid(Model).Columns(columns =>
+    @Html.Grid(Model).Named("pageGrid").Columns(
+    columns =>
 {
     columns.Add(c => c.PK_ProductID, true);
     columns.Add(c => c.Code).Titled("Code")
@@ -47,7 +55,7 @@
         .Sanitized(false).Encoded(false)
         .RenderValueAs(o => Html.CheckBox("checked", o.IsActive, new { @disabled = "disabled" }));
 
-}).WithPaging((int)ViewBag.GRID_SIZE);
+}).WithPaging(Global.DEFAULT_PAGE_SIZE).Selectable(false);
 </div>
 
 
@@ -56,8 +64,9 @@
 <!-- ===========================================================
      ***** SCRIPTING *******************************************  -->
 @section Scripts {
-
+    <script src="~/Scripts/gridmvc.min.js"></script>
     <script src="~/Scripts/Custom/HelperModelBox.js"></script>
+    <script src="~/Scripts/Custom/Common.js"></script>
     <script type="text/javascript">
 
         var AJAX_POST_URL = '@Url.Action("Get")';

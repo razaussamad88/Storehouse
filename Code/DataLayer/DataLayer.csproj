@@ -71,11 +71,13 @@
     <Compile Include="EnumerationValue.cs">
       <DependentUpon>SystemModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="ExtendedBusinessObject\Product.cs" />
-    <Compile Include="ExtendedBusinessObject\Supplier.cs" />
+    <Compile Include="ExtendedBusinessObject\BaseExtended.cs" />
+    <Compile Include="ExtendedBusinessObject\GoodsReceiptNote.cs" />
+    <Compile Include="ExtendedBusinessObject\GoodsReceivedPaymentSlip.cs" />
+    <Compile Include="ExtendedBusinessObject\PurchaseReturnPaymentSlip.cs" />
+    <Compile Include="ExtendedBusinessObject\RecordIdentity.cs" />
     <Compile Include="ExtendedBusinessObject\VendorInvoice.cs" />
     <Compile Include="ExtendedBusinessObject\VendorOrder.cs" />
-    <Compile Include="ExtendedBusinessObject\VendorOrderDetail.cs" />
     <Compile Include="GeneralLedgerAccount.cs">
       <DependentUpon>SystemModel.tt</DependentUpon>
     </Compile>
@@ -83,6 +85,9 @@
       <DependentUpon>SystemModel.tt</DependentUpon>
     </Compile>
     <Compile Include="GoodsReceiptNoteDetail.cs">
+      <DependentUpon>SystemModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GoodsReceivedPaymentSlip.cs">
       <DependentUpon>SystemModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Inventory.cs">
@@ -106,7 +111,14 @@
     <Compile Include="PurchaseReturnDetail.cs">
       <DependentUpon>SystemModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="PurchaseReturnPaymentSlip.cs">
+      <DependentUpon>SystemModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Repository\SupplierRepository.cs" />
+    <Compile Include="Repository\Supplier\GRN.cs" />
+    <Compile Include="Repository\Supplier\GRPaymentSlip.cs" />
+    <Compile Include="Repository\Supplier\VendorOrder.cs" />
+    <Compile Include="Repository\Supplier\VendorInvoice.cs" />
     <Compile Include="RepositoryManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RevisedPrice.cs">
@@ -157,6 +169,12 @@
       <DependentUpon>SystemModel.tt</DependentUpon>
     </Compile>
     <Compile Include="vwGoodsReceiptNoteDetail.cs">
+      <DependentUpon>SystemModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="vwGoodsReceivedPaymentSlip.cs">
+      <DependentUpon>SystemModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="vwGoodsReceivedPaymentSlipDetail.cs">
       <DependentUpon>SystemModel.tt</DependentUpon>
     </Compile>
     <Compile Include="vwVendorInvoice.cs">

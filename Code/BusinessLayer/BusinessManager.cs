@@ -1,10 +1,7 @@
 ﻿using Common;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Web.Mvc;
 
 namespace BusinessLayer
 {
@@ -14,7 +11,7 @@ namespace BusinessLayer
         private static object locker = new object();
         protected const int PAGE_SIZE = Global.DEFAULT_PAGE_SIZE;
 
-        protected DocumentManager DocumentManager
+        protected DocumentManager Document
         {
             get
             {
@@ -31,32 +28,40 @@ namespace BusinessLayer
         public BusinessManager()
         { }
 
-        protected virtual T Create(object form)
+        protected static dynamic RecordIdentity<TEntity>(TEntity record)
         {
-            return default(T);
-        }
+            dynamic rec = record;
 
-        protected void DoProcess(T receiverObj, int status)
-        {
-            // Create receiver, command, and invoker
-            //Receiver receiver = new Receiver();
-            Command<T> command = null;
-            Enumerations.EDocumentStatus docStatus =
-                (Enumerations.EDocumentStatus)
-                System.Enum.Parse(typeof(Enumerations.EDocumentStatus), status.ToString());
-
-            switch (docStatus)
+            // is List
+            if (!record.GetType().IsGenericType)
             {
-                case Enumerations.EDocumentStatus.Issued:
-                    command = new IssueCommmand<T>(receiverObj);
-                    break;
+                rec.CreatedOn = DateTime.Now;
+                rec.UpdatedOn = DateTime.Now;
+                rec.CreatedBy = 1;
+                rec.UpdatedBy = 1;
+            }
+            else
+            {
+                foreach (dynamic r in rec)
+                {
+                    r.CreatedOn = DateTime.Now;
+                    r.UpdatedOn = DateTime.Now;
+                    r.CreatedBy = 1;
+                    r.UpdatedBy = 1;
+                }
             }
 
-            Invoker<T> invoker = new Invoker<T>();
+            return rec;
+        }
 
-            // Set and execute command
-            invoker.SetCommand(command);
-            invoker.ExecuteCommand();
+        protected T GetEntity(object jsonObject)
+        {
+            return JsonConvert.DeserializeObject<T>(jsonObject.ToString());
+        }
+
+        protected TEntity GetEntity<TEntity>(object jsonObject)
+        {
+            return JsonConvert.DeserializeObject<TEntity>(jsonObject.ToString());
         }
     }
 }

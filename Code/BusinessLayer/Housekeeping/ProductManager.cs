@@ -14,10 +14,10 @@ namespace BusinessLayer.HousekeepingManager
         {
             if (!isJSON)
             {
-            Product obj = Create(formData);
-            Product rec = Helper.GetEntity<Product>(obj);
+                Product obj = Create(formData);
+				Product rec = Helper.GetEntity<Product>(obj);
 
-            RepositoryManager<Product>.SaveRecord(rec, rec.PK_ProductID != 0);
+                RepositoryManager<Product>.SaveRecord(rec, rec.PK_ProductID != 0);
             }
         }
 
@@ -30,7 +30,7 @@ namespace BusinessLayer.HousekeepingManager
 
         public IEnumerable<object> ListRecords()
         {
-            return RepositoryManager<Product>.GetPageRecords(PAGE_SIZE, 0);
+            return RepositoryManager<Product>.GetPageRecords(0);
         }
 
         public IEnumerable<object> SearchRecords(object record)
@@ -40,17 +40,7 @@ namespace BusinessLayer.HousekeepingManager
             return RepositoryManager<Product>.GetSearchRecords(rec);
         }
 
-        public bool IssueDocument(object record)
-        {
-            throw new NotImplementedException();
-        }
-
-        public bool SubmitDocument(object record)
-        {
-            throw new NotImplementedException();
-        }
-
-        protected override Product Create(object form)
+        protected Product Create(object form)
         {
             NameValueCollection formData = form as NameValueCollection;
             Product obj = SetKeys(formData);

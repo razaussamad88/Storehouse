@@ -52,11 +52,15 @@ namespace DataLayer
         public virtual DbSet<VendorOrderDetail> VendorOrderDetail { get; set; }
         public virtual DbSet<vwEnumeration> vwEnumeration { get; set; }
         public virtual DbSet<vwGoodsReceiptNote> vwGoodsReceiptNote { get; set; }
-        public virtual DbSet<vwGoodsReceiptNoteDetail> vwGoodsReceiptNoteDetail { get; set; }
         public virtual DbSet<vwVendorInvoice> vwVendorInvoice { get; set; }
         public virtual DbSet<vwVendorInvoiceDetail> vwVendorInvoiceDetail { get; set; }
         public virtual DbSet<vwVendorOrder> vwVendorOrder { get; set; }
         public virtual DbSet<vwVendorOrderDetail> vwVendorOrderDetail { get; set; }
+        public virtual DbSet<GoodsReceivedPaymentSlip> GoodsReceivedPaymentSlip { get; set; }
+        public virtual DbSet<PurchaseReturnPaymentSlip> PurchaseReturnPaymentSlip { get; set; }
+        public virtual DbSet<vwGoodsReceiptNoteDetail> vwGoodsReceiptNoteDetail { get; set; }
+        public virtual DbSet<vwGoodsReceivedPaymentSlip> vwGoodsReceivedPaymentSlip { get; set; }
+        public virtual DbSet<vwGoodsReceivedPaymentSlipDetail> vwGoodsReceivedPaymentSlipDetail { get; set; }
     
         public virtual ObjectResult<Nullable<decimal>> usp_GET_NextSequence(string rName)
         {

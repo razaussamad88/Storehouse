@@ -1,4 +1,5 @@
-﻿@using DejaVu.Common;
+﻿@using Common;
+@using DejaVu.Common;
 @using GridMvc.Html;
 @model IEnumerable<DataLayer.Supplier>
 
@@ -7,16 +8,21 @@
 }
 
 <!-- ===========================================================
-     ***** SEARCH PANEL *******************************************  -->
+     ***** SEARCH PANEL ****************************************  -->
 @{
     Html.RenderPartial("_PageSearchPanel", new List<SearchBox>() {
         new SearchBox() { DataField="Code", FieldLabel="Code" },
         new SearchBox() { DataField="Name", FieldLabel="Name" }
     });
 
-    Html.RenderPartial("_PageButtonPanel", new PageButtons() { Add = true });
-}
+    <!-- ===========================================================
+         ***** BUTTON PANEL ****************************************  -->
+    Html.RenderPartial("_PageButtonPanel", new PageButtons()
+    {
+        Add = true,
+    });
 
+}
 
 
 <!-- ===========================================================
@@ -33,25 +39,26 @@
 <!-- ===========================================================
      ***** MVC GRID *******************************************  -->
 <div class="table-list form">
-    @Html.Grid(Model).Columns(columns =>
-{
-    columns.Add(c => c.PK_SupplierID, true);
-    columns.Add(c => c.Code).Titled("Code")
-            .Sanitized(false).Encoded(false)
-            .RenderValueAs(c => WebAppHelper.GetChildLink(c.Code, "__ajaxShortForm", c.PK_SupplierID.ToString()));
+    @Html.Grid(Model).Named("pageGrid").Columns(
+    columns =>
+    {
+        columns.Add(c => c.PK_SupplierID, true);
+        columns.Add(c => c.Code).Titled("Code")
+                .Sanitized(false).Encoded(false)
+                .RenderValueAs(c => WebAppHelper.GetChildLink(c.Code, "__ajaxShortForm", c.PK_SupplierID.ToString()));
 
-    columns.Add(c => c.Name).Titled("Name");
-    columns.Add(c => c.Address).Titled("Address");
-    columns.Add(c => c.Description).Titled("Description");
-    columns.Add(c => c.Contact).Titled("Contact");
-    columns.Add(c => c.Email).Titled("Email");
-    columns.Add(c => c.Weblink).Titled("Weblink");
+        columns.Add(c => c.Name).Titled("Name");
+        columns.Add(c => c.Address).Titled("Address");
+        columns.Add(c => c.Description).Titled("Description");
+        columns.Add(c => c.Contact).Titled("Contact");
+        columns.Add(c => c.Email).Titled("Email");
+        columns.Add(c => c.Weblink).Titled("Weblink");
 
-    columns.Add(c => c.IsActive).Titled("Active")
-    .Sanitized(false).Encoded(false)
-    .RenderValueAs(o => Html.CheckBox("checked", o.IsActive, new { @disabled = "disabled" }));
+        columns.Add(c => c.IsActive).Titled("Active")
+        .Sanitized(false).Encoded(false)
+        .RenderValueAs(o => Html.CheckBox("checked", o.IsActive, new { @disabled = "disabled" }));
 
-}).WithPaging((int)ViewBag.GRID_SIZE).Selectable(false);
+    }).WithPaging(Global.DEFAULT_PAGE_SIZE).Selectable(false);
 </div>
 
 
@@ -59,9 +66,11 @@
 <!-- ===========================================================
      ***** SCRIPTING *******************************************  -->
 @section Scripts {
+    <script src="~/Scripts/gridmvc.min.js"></script>
     <script src="~/Scripts/Custom/HelperModelBox.js"></script>
-    <script type="text/javascript">
+    <script src="~/Scripts/Custom/Common.js"></script>
 
+    <script type="text/javascript">
         var AJAX_POST_URL = '@Url.Action("Get")';
         var CUR_PAGE_TITLE = 'Edit ' + '@ViewContext.RouteData.Values["Controller"]';
     </script>

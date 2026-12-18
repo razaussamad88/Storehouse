@@ -1,0 +1,24 @@
+﻿@using Common;
+@using DejaVu.Common;
+@model Dictionary<string, dynamic>
+
+
+@{
+    foreach (var item in Model)
+    {
+        //HiddenFields
+        if (item.Value.GetType().Name.Equals("String"))
+        {
+            @Html.Hidden(item.Key, (string)item.Value)
+        }
+        else
+        {
+            @Html.Hidden(item.Key, (int)item.Value)
+        }
+    }
+
+}
+
+<script type="text/javascript">
+
+</script>

@@ -1,4 +1,5 @@
-﻿@using System.Web.UI.WebControls;
+﻿@using Common;
+@using System.Web.UI.WebControls;
 @using DejaVu.Common;
 @model IEnumerable<SearchBox>
 
@@ -32,7 +33,7 @@
                         ctrlCount++;
                     }
 
-                    <div class="col-lg-6">
+                    <div class="col-lg-3">
                         @{
                             foreach (SearchBox obj in arrEven)
                             {
@@ -45,7 +46,7 @@
                     </div>
 
 
-                    <div class="col-lg-6">
+                    <div class="col-lg-3">
                         @{
                             foreach (SearchBox obj in arrOdd)
                             {

@@ -21,6 +21,8 @@ namespace DataLayer
             this.PurchaseReturn = new HashSet<PurchaseReturn>();
             this.VendorInvoice = new HashSet<VendorInvoice>();
             this.VendorOrder = new HashSet<VendorOrder>();
+            this.GoodsReceivedPaymentSlip = new HashSet<GoodsReceivedPaymentSlip>();
+            this.PurchaseReturnPaymentSlip = new HashSet<PurchaseReturnPaymentSlip>();
         }
     
         public int PK_SysUserID { get; set; }
@@ -36,5 +38,9 @@ namespace DataLayer
         public virtual ICollection<VendorInvoice> VendorInvoice { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<VendorOrder> VendorOrder { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<GoodsReceivedPaymentSlip> GoodsReceivedPaymentSlip { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<PurchaseReturnPaymentSlip> PurchaseReturnPaymentSlip { get; set; }
     }
 }

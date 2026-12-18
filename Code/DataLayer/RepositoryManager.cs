@@ -9,6 +9,8 @@ using System.Threading.Tasks;
 
 namespace DataLayer
 {
+    public delegate string SubMethodHandler();
+
     public abstract class RepositoryManager
     {
         protected const int PAGE_SIZE = Global.DEFAULT_PAGE_SIZE;
@@ -31,18 +33,13 @@ namespace DataLayer
 
                     lock (locker)
                     {
-                        /*
-						var nextValue = new ObjectParameter("rNextVal", typeof(int));
-                        var result = dbContext.usp_GET_NextSequence(CounterName, nextValue);
+                        var nextValue = new ObjectParameter("rNextVal", typeof(int));
+                        var result = dbContext.usp_GET_NextSequence(CounterName);
 
                         if (Convert.ToInt32(result) == 0)
                             throw new Exception("SP usp_GET_NextSequence, parameters not found in  Meta Counter");
 
                         return (int)nextValue.Value;
-						*/
-
-                        var result = dbContext.usp_GET_NextSequence(CounterName).FirstOrDefault();
-                        return result.HasValue ? Convert.ToInt32(result.Value) : 0;
                     }
                 }
                 catch (Exception ex)
@@ -56,17 +53,157 @@ namespace DataLayer
                 }
             }
         }
+
+        public static IEnumerable<ComboItem> GetDataCombo(string objType, Enumerations.EDocumentStatus docStatus = Enumerations.EDocumentStatus.None)
+        {
+            IEnumerable<ComboItem> list = null;
+
+            using (SystemContext dbContext = new SystemContext())
+            {
+                try
+                {
+                    EFTrick(dbContext);
+
+                    switch (objType)
+                    {
+                        case "Supplier":
+                            list = (from x in dbContext.Supplier
+                                    where x.IsActive == true
+                                    select new ComboItem
+                                    {
+                                        Code = x.Code,
+                                        Id = x.PK_SupplierID
+                                    }).ToList();
+                            break;
+
+                        case "GoodsReceiptNote":
+                            list = (from x in dbContext.GoodsReceiptNote
+                                    where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                    select new ComboItem
+                                    {
+                                        Code = x.Code,
+                                        Id = x.PK_GoodsReceiptNoteID
+                                    }).ToList();
+                            break;
+
+                        case "BuyingLot":
+                            list = (from x in dbContext.BuyingLot
+                                    select new ComboItem
+                                    {
+                                        Code = x.LotNumber,
+                                        Id = x.PK_BuyingLotID
+                                    }).ToList();
+                            break;
+
+                        case "MessageTemplate":
+                            list = (from x in dbContext.MessageTemplate
+                                    select new ComboItem
+                                    {
+                                        Code = x.Code,
+                                        Id = x.PK_MessageTemplateID
+                                    }).ToList();
+                            break;
+
+                        case "PurchaseReturn":
+                            list = (from x in dbContext.PurchaseReturn
+                                    where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                    select new ComboItem
+                                    {
+                                        Code = x.Code,
+                                        Id = x.PK_PurchaseReturnID
+                                    }).ToList();
+                            break;
+
+                        case "VendorInvoice":
+                            list = (from x in dbContext.VendorInvoice
+                                    where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                    select new ComboItem
+                                    {
+                                        Code = x.Code,
+                                        Id = x.PK_VendorInvoiceID
+                                    }).ToList();
+                            break;
+
+                        case "VendorOrder":
+                            list = (from x in dbContext.VendorOrder
+                                    where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                    select new ComboItem
+                                    {
+                                        Code = x.Code,
+                                        Id = x.PK_VendorOrderID
+                                    }).ToList();
+                            break;
+
+                        case "Product":
+                            list = (from x in dbContext.Product
+                                    where x.IsActive == true
+                                    select new ComboItem
+                                    {
+                                        Code = x.Code,
+                                        Id = x.PK_ProductID
+                                    }).ToList();
+                            break;
+
+                        case "SysUser":
+                            list = (from x in dbContext.SysUser
+                                    select new ComboItem
+                                    {
+                                        Code = x.Name,
+                                        Id = x.PK_SysUserID
+                                    }).ToList();
+                            break;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    dbContext.Configuration.AutoDetectChangesEnabled = true;
+                    dbContext.Dispose();
+                }
+
+                return list;
+            }
+        }
+
+        public static IEnumerable<ComboItem> GetEnumCombo(int enumId)
+        {
+            IEnumerable<ComboItem> list = null;
+
+            using (SystemContext dbContext = new SystemContext())
+            {
+                try
+                {
+                    EFTrick(dbContext);
+
+                    list = (from x in dbContext.vwEnumeration
+                            where x.PK_EnumerationValueID == enumId
+                            select new ComboItem
+                            {
+                                Id = x.PK_EnumerationValueID,
+                                Code = x.Value
+                            }).ToList();
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    dbContext.Configuration.AutoDetectChangesEnabled = true;
+                    dbContext.Dispose();
+                }
+
+                return list;
+            }
+        }
     }
 
     public abstract class RepositoryManager<T> : RepositoryManager
         where T : class
     {
-        #region Members
-        #endregion
-
-        #region Properties
-        #endregion
-
         #region Methods
         public static T GetRecord(params object[] keys)
         {
@@ -89,48 +226,32 @@ namespace DataLayer
             }
         }
 
-        public static IEnumerable<T> GetRecordList(params object[] keys)
-        {
-            using (SystemContext dbContext = new SystemContext())
-            {
-                try
-                {
-                    EFTrick(dbContext);
-                    var tmp = dbContext.Set<T>().Find(keys);
-
-                    //IEnumerable<T> x = tmp;
-
-                    return null;
-                }
-                catch (Exception ex)
-                {
-                    throw ex;
-                }
-                finally
-                {
-                    dbContext.Configuration.AutoDetectChangesEnabled = true;
-                    dbContext.Dispose();
-                }
-            }
-        }
-
-        public static IEnumerable<T> GetPageRecords(uint pageSize = PAGE_SIZE, uint startingPageIndex = 1)
+        public static IEnumerable<T> GetPageRecords(int pageIndex = 0)
         {
             IEnumerable<T> list = null;
-            int recordCount = (int)(startingPageIndex * pageSize);
 
             using (SystemContext dbContext = new SystemContext())
             {
                 try
                 {
                     EFTrick(dbContext);
+                    int skipRecord = pageIndex * Global.DEFAULT_PAGE_SIZE;
 
-                    if (recordCount > 0)
-                        //list = dbContext.Set<T>().AsNoTracking().Take((int)pageSize).Skip(recordCount).ToList();
-                        list = dbContext.Set<T>().AsNoTracking().OrderBy(x => 1).Take((int)pageSize).Skip(recordCount).ToList();
+                    if (skipRecord > 0)
+                        list =
+                            dbContext.Set<T>()
+                            .AsNoTracking()
+                            .OrderBy(x => 1)
+                            //.Take(Global.DEFAULT_PAGE_SIZE)
+                            //.Skip(skipRecord)
+                            .ToList();
                     else
-                        //list = dbContext.Set<T>().AsNoTracking().Distinct().Take(PAGE_SIZE).ToList();
-                        list = dbContext.Set<T>().AsNoTracking().Distinct().OrderBy(x => 1).Take(PAGE_SIZE).ToList();
+                        list =
+                            dbContext.Set<T>()
+                            .AsNoTracking()
+                            .OrderBy(x => 1)
+                            //.Take(Global.DEFAULT_PAGE_SIZE)
+                            .ToList();
 
                     return list;
                 }
@@ -158,67 +279,45 @@ namespace DataLayer
             //}
         }
 
-        /// <summary>
-        /// For insertion PrimaryKey is always 0 [isUpdate is false]
-        /// </summary>
-        /// <param name="record"></param>
-        /// <param name="isUpdate"></param>
-        /// <returns></returns>
-        public static bool SaveRecord(T record, bool isUpdate = false)
+        public static bool SaveRecord(T record, SubMethodHandler Callback = null)
         {
-            int recordCount = -1;
-
-            using (SystemContext dbContext = new SystemContext())
-            {
-                try
-                {
-                    EFTrick(dbContext);
-                    dbContext.Entry(record).State = isUpdate ? EntityState.Modified : EntityState.Added;
-
-                    lock (locker)
-                    {
-                        recordCount = dbContext.SaveChanges();
-                    }
-                }
-                catch (Exception ex)
-                {
-                    throw ex;
-                }
-                finally
-                {
-                    dbContext.Configuration.AutoDetectChangesEnabled = true;
-                    dbContext.Dispose();
-                }
-
-                return recordCount > -1;
-            }
+            return SaveRecord(record, true, Callback);
         }
 
-        public static bool SaveRecords(IEnumerable<T> records, bool isUpdate = false)
+        public static bool SaveRecord(T record, bool isUpdate = false, SubMethodHandler Callback = null)
         {
             int recordCount = -1;
 
             using (SystemContext dbContext = new SystemContext())
             {
-                try
+                using (var dbContextTransaction = dbContext.Database.BeginTransaction())
                 {
-                    EFTrick(dbContext);
-                    dbContext.Set<T>().AddRange(records);
-                    dbContext.Entry(records).State = isUpdate ? EntityState.Modified : EntityState.Added;
-
-                    lock (locker)
+                    try
                     {
-                        recordCount = dbContext.SaveChanges();
+                        EFTrick(dbContext);
+                        dbContext.Entry(record).State = isUpdate ? EntityState.Modified : EntityState.Added;
+
+                        lock (locker)
+                        {
+                            if (Callback != null)
+                            {
+                                dbContext.Database.ExecuteSqlCommand(Callback());
+                            }
+
+                            recordCount = dbContext.SaveChanges();
+                            dbContextTransaction.Commit();
+                        }
                     }
-                }
-                catch (Exception ex)
-                {
-                    throw ex;
-                }
-                finally
-                {
-                    dbContext.Configuration.AutoDetectChangesEnabled = true;
-                    dbContext.Dispose();
+                    catch (Exception ex)
+                    {
+                        dbContextTransaction.Rollback();
+                        throw ex;
+                    }
+                    finally
+                    {
+                        dbContext.Configuration.AutoDetectChangesEnabled = true;
+                        dbContext.Dispose();
+                    }
                 }
 
                 return recordCount > -1;
@@ -226,7 +325,7 @@ namespace DataLayer
         }
         #endregion
 
-        public static bool InsertTables(T record, bool isUpdate = false)
+        public static bool InsertTables(T record, SubMethodHandler Callback = null)
         {
             int recordCount = -1;
 
@@ -242,6 +341,11 @@ namespace DataLayer
 
                         lock (locker)
                         {
+                            if (Callback != null)
+                            {
+                                dbContext.Database.ExecuteSqlCommand(Callback());
+                            }
+
                             recordCount = dbContext.SaveChanges();
                             dbContextTransaction.Commit();
                         }

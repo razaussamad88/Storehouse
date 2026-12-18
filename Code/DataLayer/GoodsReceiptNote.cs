@@ -19,6 +19,7 @@ namespace DataLayer
         {
             this.GoodsReceiptNoteDetail = new HashSet<GoodsReceiptNoteDetail>();
             this.PurchaseReturn = new HashSet<PurchaseReturn>();
+            this.GoodsReceivedPaymentSlip = new HashSet<GoodsReceivedPaymentSlip>();
         }
     
         public int PK_GoodsReceiptNoteID { get; set; }
@@ -41,5 +42,7 @@ namespace DataLayer
         public virtual ICollection<GoodsReceiptNoteDetail> GoodsReceiptNoteDetail { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<PurchaseReturn> PurchaseReturn { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<GoodsReceivedPaymentSlip> GoodsReceivedPaymentSlip { get; set; }
     }
 }

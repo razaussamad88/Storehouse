@@ -30,7 +30,7 @@ namespace BusinessLayer.HousekeepingManager
 
         public IEnumerable<object> ListRecords()
         {
-            return RepositoryManager<Supplier>.GetPageRecords(PAGE_SIZE, 0);
+            return RepositoryManager<Supplier>.GetPageRecords(0);
         }
 
         public IEnumerable<object> SearchRecords(object record)
@@ -40,17 +40,7 @@ namespace BusinessLayer.HousekeepingManager
             return RepositoryManager<Supplier>.GetSearchRecords(rec);
         }
 
-        public bool IssueDocument(object record)
-        {
-            throw new NotImplementedException();
-        }
-
-        public bool SubmitDocument(object record)
-        {
-            throw new NotImplementedException();
-        }
-
-        protected override Supplier Create(object form)
+        protected Supplier Create(object form)
         {
             //Supplier obj = new Supplier();
             //FormCollection formData = form as FormCollection;

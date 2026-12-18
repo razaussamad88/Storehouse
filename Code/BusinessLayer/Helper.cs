@@ -2,9 +2,6 @@
 using DataLayer;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BusinessLayer
 {
@@ -19,16 +16,16 @@ namespace BusinessLayer
             return obj as T;
         }
 
-        public static decimal? GetNullableValue(string val)
-        {
-            decimal tmpvalue = 0;
-            return Decimal.TryParse(val, out tmpvalue) ? tmpvalue : (decimal?)null;
-        }
+        //public static decimal? GetNullableValue(string val)
+        //{
+        //    decimal tmpvalue = 0;
+        //    return Decimal.TryParse(val, out tmpvalue) ? tmpvalue : (decimal?)null;
+        //}
 
-        public static object GetUser(string username)
-        {
-            return BusinessLayer.DirectAccess.GetUser(username);
-        }
+        //public static object GetUser(string username)
+        //{
+        //    return BusinessLayer.DirectAccess.GetUser(username);
+        //}
 
         public static object SetKeys<T>(T refObj)
         {
@@ -52,21 +49,37 @@ namespace BusinessLayer
                         vi.Code = CodeGenerator.GetCode(ECodeType.VendorInvoice);
                     retVal = vi;
                     break;
+
+                case "GoodsReceiptNote":
+                    GoodsReceiptNote grn = refObj as GoodsReceiptNote;
+
+                    if (grn.PK_GoodsReceiptNoteID == 0)
+                        grn.Code = CodeGenerator.GetCode(ECodeType.GoodsReceiptNote);
+                    retVal = grn;
+                    break;
+
+                case "GoodsReceivedPaymentSlip":
+                    GoodsReceivedPaymentSlip grps = refObj as GoodsReceivedPaymentSlip;
+
+                    if (grps.PK_GoodsReceivedPaymentSlipID == 0)
+                        grps.Code = CodeGenerator.GetCode(ECodeType.GoodsReceivedPaymentSlip);
+                    retVal = grps;
+                    break;
             }
 
             return retVal;
         }
     }
 
-    public class UserHelper
-    {
-        public static int getVal { get; }
+    //public class UserHelper
+    //{
+    //    public static int getVal { get; }
 
-        public static object GetUser(string username)
-        {
-            return BusinessLayer.DirectAccess.GetUser(username);
-        }
-    }
+    //    public static object GetUser(string username)
+    //    {
+    //        return BusinessLayer.DirectAccess.GetUser(username);
+    //    }
+    //}
 
     public static class Temp
     {

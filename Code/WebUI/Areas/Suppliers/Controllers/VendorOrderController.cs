@@ -1,4 +1,5 @@
 ﻿using BusinessLayer.Suppliers;
+using Common;
 using DejaVu.Common;
 using System;
 using System.Collections.Generic;
@@ -6,7 +7,7 @@ using System.Web.Mvc;
 
 namespace DejaVu.Areas.Suppliers.Controllers
 {
-    public class VendorOrderController : UIController<VendorOrderManager>, IUIController
+    public class VendorOrderController : UIController<VendorOrderManager>, IDocumentPage
     {
         public ActionResult DoProcess()
         {
@@ -14,8 +15,8 @@ namespace DejaVu.Areas.Suppliers.Controllers
 
             try
             {
-                BusinessManager.ProcessDocument(Request.Form[0]);
-                result = Json(new { success = true, responseText = "" });
+                BusinessManager.PersistRecord(Request.Form[0], true);
+                result = Json(new { success = true, redirect = ListAction(Request), responseText = "" });
             }
             catch (Exception ex)
             {
@@ -32,7 +33,8 @@ namespace DejaVu.Areas.Suppliers.Controllers
             try
             {
                 BusinessManager.UpdateStatus(Request.Form[0]);
-                result = Json(new { success = true, responseText = "" });
+                //result = Json(new { success = true, redirect = new Uri(Request.Url, Url.Content("List")).OriginalString, responseText = "" });
+                result = Json(new { success = true, redirect = ListAction(Request), responseText = "" });
             }
             catch (Exception ex)
             {
@@ -41,14 +43,15 @@ namespace DejaVu.Areas.Suppliers.Controllers
 
             return result;
         }
+
         public ActionResult Save()
         {
             JsonResult result = null;
 
             try
             {
-                BusinessManager.SaveRecord(Request.Form[0], true);
-                result = Json(new { success = true, responseText = "" });
+                BusinessManager.PersistRecord(Request.Form[0]);
+                result = Json(new { success = true, redirect = ListAction(Request), responseText = "" });
             }
             catch (Exception ex)
             {
@@ -58,29 +61,34 @@ namespace DejaVu.Areas.Suppliers.Controllers
             return result;
         }
 
-        public ActionResult Get()
-        {
-            if (!Request.IsAjaxRequest() || Request.Form.Count <= 0)
-                throw new Exception("Ajax and Form fields required");
-
-            string jsonStr = Request.Form[0].ToString();
-            object obj = BusinessManager.GetRecord(jsonStr);
-
-            InitView(EViewType.Edit);
-
-            return Json(new { success = true, responseText = Newtonsoft.Json.JsonConvert.SerializeObject(obj) }, JsonRequestBehavior.AllowGet);
-        }
-
         public ActionResult List()
         {
-            int pageIndex = 0;
+            RecordPage page = new RecordPage();
 
-            if (Request["grid-page"] != null)
-                pageIndex = Int32.Parse(Request["grid-page"]);
+            try
+            {
+                page.PageIndex = WebAppHelper.GetPageIndex(Request[Global.DEFAULT_GRID_PAGE_PARAM]);
 
-            IEnumerable <object> list = BusinessManager.ListRecords();
+                BusinessManager.ListRecords(page);
+                InitView(EViewType.List, "Vendor Orders", page.TotalRecord);
+            }
+            catch (Exception ex)
+            { }
 
-            InitView(EViewType.List, "Vendor Orders");
+            return View(page.Records);
+        }
+
+        public ActionResult Search(object obj)
+        {
+            IEnumerable<object> list = null;
+
+            try
+            {
+                BusinessManager.SearchRecords(obj);
+                InitView(EViewType.List);
+            }
+            catch (Exception ex)
+            { }
 
             return View(list);
         }
@@ -88,44 +96,26 @@ namespace DejaVu.Areas.Suppliers.Controllers
         public ActionResult Form(string key)
         {
             object obj = null;
+            RecordPage page = new RecordPage();
 
-            if (!String.IsNullOrEmpty(key))
+            try
             {
-                InitView(EViewType.Add, "Vendor Order Detail");
-                obj = BusinessManager.GetRecord(Int32.Parse(key));
+                if (!String.IsNullOrEmpty(key))
+                {
+                    page.PageIndex = WebAppHelper.GetPageIndex(Request[Global.DEFAULT_GRID_PAGE_PARAM]);
+
+                    InitView(EViewType.Add, "Vendor Order Detail");
+                    obj = BusinessManager.GetRecord(Int32.Parse(key), page);
+                }
+                else
+                {
+                    InitView(EViewType.Add, "Create Vendor Order");
+                }
             }
-            else
-            {
-                InitView(EViewType.Add, "Create Vendor Order");
-            }
+            catch (Exception ex)
+            { }
 
             return View(obj);
-        }
-
-        public ActionResult Search(object obj)
-        {
-            IEnumerable<object> list = BusinessManager.SearchRecords(obj);
-
-            InitView(EViewType.List);
-
-            return View(list);
-        }
-
-        public ActionResult Issue(object obj)
-        {
-            throw new NotImplementedException();
-        }
-
-        public ActionResult Submit(object obj)
-        {
-            throw new NotImplementedException();
-        }
-
-        protected override void Dispose(bool disposing)
-        {
-            if (disposing) { }
-
-            base.Dispose(disposing);
         }
     }
 }

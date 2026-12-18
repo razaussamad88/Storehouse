@@ -1,4 +1,5 @@
 ﻿using BusinessLayer.Suppliers;
+using Common;
 using DejaVu.Common;
 using System;
 using System.Collections.Generic;
@@ -6,7 +7,7 @@ using System.Web.Mvc;
 
 namespace DejaVu.Areas.Suppliers.Controllers
 {
-    public class VendorInvoiceController : UIController<VendorInvoiceManager>, IUIController
+    public class VendorInvoiceController : UIController<VendorInvoiceManager>, IDocumentPageWithChild
     {
         public ActionResult DoProcess()
         {
@@ -14,8 +15,8 @@ namespace DejaVu.Areas.Suppliers.Controllers
 
             try
             {
-                BusinessManager.ProcessDocument(Request.Form[0]);
-                result = Json(new { success = true, responseText = "" });
+                BusinessManager.PersistRecord(Request.Form[0], true);
+                result = Json(new { success = true, redirect = ListAction(Request), responseText = "" });
             }
             catch (Exception ex)
             {
@@ -32,7 +33,7 @@ namespace DejaVu.Areas.Suppliers.Controllers
             try
             {
                 BusinessManager.UpdateStatus(Request.Form[0]);
-                result = Json(new { success = true, responseText = "" });
+                result = Json(new { success = true, redirect = ListAction(Request), responseText = "" });
             }
             catch (Exception ex)
             {
@@ -42,15 +43,14 @@ namespace DejaVu.Areas.Suppliers.Controllers
             return result;
         }
 
-        #region UI Controller Intereface
         public ActionResult Save()
         {
             JsonResult result = null;
 
             try
             {
-                BusinessManager.SaveRecord(Request.Form[0], true);
-                result = Json(new { success = true, responseText = "" });
+                BusinessManager.PersistRecord(Request.Form[0]);
+                result = Json(new { success = true, redirect = ListAction(Request), responseText = "" });
             }
             catch (Exception ex)
             {
@@ -60,51 +60,61 @@ namespace DejaVu.Areas.Suppliers.Controllers
             return result;
         }
 
-        public ActionResult Get()
-        {
-            if (!Request.IsAjaxRequest() || Request.Form.Count <= 0)
-                throw new Exception("Ajax and Form fields required");
-
-            string jsonStr = Request.Form[0].ToString();
-            object obj = BusinessManager.GetRecord(jsonStr);
-
-            InitView(EViewType.Edit);
-
-            return Json(new { success = true, responseText = Newtonsoft.Json.JsonConvert.SerializeObject(obj) }, JsonRequestBehavior.AllowGet);
-        }
-
         public ActionResult List()
         {
-            IEnumerable<object> list = BusinessManager.ListRecords();
+            RecordPage page = new RecordPage();
 
-            InitView(EViewType.List, "Vendor Invoices");
+            try
+            {
+                page.PageIndex = WebAppHelper.GetPageIndex(Request[Global.DEFAULT_GRID_PAGE_PARAM]);
 
-            return View(list);
+                BusinessManager.ListRecords(page);
+                InitView(EViewType.List, "Vendor Invoices");
+            }
+            catch (Exception ex)
+            { }
+
+            return View(page.Records);
         }
 
         public ActionResult Search(object obj)
         {
-            IEnumerable<object> list = BusinessManager.SearchRecords(obj);
+            IEnumerable<object> list = null;
 
-            InitView(EViewType.List);
+            try
+            {
+                BusinessManager.SearchRecords(obj);
+                InitView(EViewType.List);
+            }
+            catch (Exception ex)
+            { }
 
             return View(list);
         }
-        #endregion
 
         public ActionResult AddForm(string key)
         {
             object obj = null;
-            //key = "4";
+            RecordPage page = new RecordPage();
 
-            // it is VENDOR_ORDER_ID
-            if (!String.IsNullOrEmpty(key))
+            try
             {
-                int iKey = Int32.Parse(key);
-                obj = BusinessManager.GetVORecord(iKey);
+                page.PageIndex = WebAppHelper.GetPageIndex(Request[Global.DEFAULT_GRID_PAGE_PARAM]);
 
-                InitView(EViewType.Add, "Create Vendor Invoice");
+                // it is VENDOR_ORDER_ID
+                if (!String.IsNullOrEmpty(key))
+                {
+                    int iKey = Int32.Parse(key);
+                    obj = BusinessManager.GetVORecord(iKey, page);
+                }
+                else
+                {
+                    InitView(EViewType.Add, "Create Vendor Invoice");
+                }
+
             }
+            catch (Exception ex)
+            { }
 
             return View(obj);
         }
@@ -112,15 +122,23 @@ namespace DejaVu.Areas.Suppliers.Controllers
         public ActionResult EditForm(string key)
         {
             object obj = null;
+            RecordPage page = new RecordPage();
 
-            // it is VENDOR_INVOICE_ID                
-            if (!String.IsNullOrEmpty(key))
+            try
             {
-                int iKey = Int32.Parse(key);
-                obj = BusinessManager.GetRecord(iKey);
+                page.PageIndex = WebAppHelper.GetPageIndex(Request[Global.DEFAULT_GRID_PAGE_PARAM]);
 
-                InitView(EViewType.Add, "Vendor Invoice Detail");
+                // it is VENDOR_INVOICE_ID                
+                if (!String.IsNullOrEmpty(key))
+                {
+                    int iKey = Int32.Parse(key);
+                    obj = BusinessManager.GetRecord(iKey, page);
+
+                    InitView(EViewType.Add, "Vendor Invoice Detail");
+                }
             }
+            catch (Exception ex)
+            { }
 
             return View(obj);
         }

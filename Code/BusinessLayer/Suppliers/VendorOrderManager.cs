@@ -1,54 +1,40 @@
 ﻿using Common;
 using DataLayer;
-using System;
+using DataLayer.Repository;
+using Newtonsoft.Json;
 using System.Collections.Generic;
-using System.Web.Mvc;
 
 namespace BusinessLayer.Suppliers
 {
     public class VendorOrderManager : BusinessManager<VendorOrder>, IBusinessManager
     {
-        public void ProcessDocument(object formData)
-        {
-            PersistRecord(GetConcereteRecord(formData));
-        }
-
-        public void SaveRecord(object formData, bool isJSON)
-        {
-            if (isJSON)
-            {
-                PersistRecord(GetConcereteRecord(formData, false));
-            }
-        }
-
         public void UpdateStatus(object keyValue)
         {
-            var tmp = Newtonsoft.Json.JsonConvert.DeserializeObject(keyValue.ToString(), typeof(List<DocumentStatus>));
+            var tmp = JsonConvert.DeserializeObject(keyValue.ToString(), typeof(List<DocumentStatus>));
             List<DocumentStatus> docStatus = tmp as List<DocumentStatus>;
             VendorOrder rec = null;
 
             foreach (DocumentStatus doc in docStatus)
             {
                 rec = GetRecord(doc.DocID) as VendorOrder;
-                rec.EnmDocStatus = doc.EnmDocStatus;
-                rec.IssueDate = DateTime.Now;
+                Document.Issue(rec);
 
-                DataLayer.RepositoryManager<VendorOrder>.SaveRecord(rec, true);
+                RepositoryManager<VendorOrder>.SaveRecord(rec, true);
             }
         }
 
-        private VendorOrder GetConcereteRecord(object formData, bool doAutoProceessed = true)
+        private VendorOrder GetConcereteRecord(object formData, bool doAutoProceessed)
         {
-            var derObj123 = Newtonsoft.Json.JsonConvert.DeserializeObject(formData.ToString(), typeof(VendorOrder));
+            VendorOrder parsedObj = JsonConvert.DeserializeObject(formData.ToString(), typeof(VendorOrder)) as VendorOrder;
             //Temp.SampleJSON();
 
-            VendorOrder obj = Create(derObj123);
-            VendorOrder rec = Helper.GetEntity<VendorOrder>(obj);
+            VendorOrder obj = Helper.SetKeys(parsedObj) as VendorOrder;
+            RecordIdentity(obj);
+            RecordIdentity(obj.VendorOrderDetail);
 
             if (doAutoProceessed)
             {
-                obj.EnmDocStatus = (int)Enumerations.EDocumentStatus.Issued;
-                obj.IssueDate = DateTime.Now;
+                Document.Issue(obj);
             }
             else
             {
@@ -57,33 +43,33 @@ namespace BusinessLayer.Suppliers
 
             return obj;
         }
-
-        private void PersistRecord(VendorOrder record)
+		
+        public void PersistRecord(object formData, bool doAutoProceessed = false)
         {
+            VendorOrder record = GetConcereteRecord(formData, doAutoProceessed);
+
             if (record.PK_VendorOrderID == 0)
                 RepositoryManager<VendorOrder>.InsertTables(record);
             else
-                DataLayer.Repository.SupplierRepository.UpdateTables(record);
+                SupplierRepository.UpdateTables(record);
         }
 
-        public object GetRecord(string recordKeyJson)
+        public object GetRecord(int recordKey, RecordPage page = null)
         {
-            VendorOrder record = Newtonsoft.Json.JsonConvert.DeserializeObject<VendorOrder>(recordKeyJson);
+            if (page == null)
+            {
+                page = new RecordPage() { PageIndex = -1 };
+            }
 
-            return RepositoryManager<VendorOrder>.GetRecord(record.PK_VendorOrderID);
-        }
-
-        public object GetRecord(int recordKey)
-        {
             VendorOrder vo = RepositoryManager<VendorOrder>.GetRecord(recordKey);
-            vo.vwVendorOrderDetail = DataLayer.Repository.SupplierRepository.GetVODRecord(recordKey);
+            vo.vwVendorOrderDetail = SupplierRepository.GetVODetailRecord(recordKey, page.PageIndex, out page.TotalRecord);
 
             return vo;
         }
 
-        public IEnumerable<object> ListRecords()
+        public void ListRecords(RecordPage page)
         {
-            return DataLayer.Repository.SupplierRepository.GetVORecord(-1);
+            page.Records = SupplierRepository.GetVORecord(-1, page.PageIndex, out page.TotalRecord);
         }
 
         public IEnumerable<object> SearchRecords(object record)
@@ -91,17 +77,6 @@ namespace BusinessLayer.Suppliers
             VendorOrder rec = Helper.GetEntity<VendorOrder>(record);
 
             return RepositoryManager<VendorOrder>.GetSearchRecords(rec);
-        }
-
-        protected override VendorOrder Create(object obj)
-        {
-            //VendorOrder newObj = obj as VendorOrder;
-
-            //SetKeys(newObj);
-
-            //return newObj;
-
-            return Helper.SetKeys(obj as VendorOrder) as VendorOrder;
         }
     }
 }

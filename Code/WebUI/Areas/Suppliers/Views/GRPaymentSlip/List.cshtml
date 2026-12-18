@@ -1,0 +1,84 @@
+﻿@using Common;
+@using DejaVu.Common;
+@using GridMvc.Html;
+@model IEnumerable<DataLayer.vwGoodsReceivedPaymentSlip>
+
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<!-- ===========================================================
+     ***** SEARCH PANEL ****************************************  -->
+@{
+    Html.RenderPartial("_PageSearchPanel", new List<SearchBox>() {
+        new SearchBox() { DataField="Code", FieldLabel="Code" },
+        new SearchBox() { DataField="Name", FieldLabel="Name" }
+    });
+
+    <!-- ===========================================================
+         ***** BUTTON PANEL ****************************************  -->
+    Html.RenderPartial("_PageButtonPanel", new PageButtons()
+    {
+        Create = true,
+        URL = @Url.Action("AddForm"),
+        Issue = true
+    });
+
+    @Html.Hidden("selectedRows");
+}
+
+
+<!-- ===========================================================
+     ***** MVC GRID ********************************************  -->
+<div class="table-list form">
+    @Html.Grid(Model).Named("pageGrid").Columns(
+    columns =>
+    {
+        // Select
+        columns.Add().Encoded(false).Sanitized(false).SetWidth(30).RenderValueAs(o => Html.CheckBox("chbxSelectRow", false));
+
+        columns.Add(c => c.PK_GoodsReceivedPaymentSlipID, true);
+        columns.Add(c => c.Code).Titled("Code")
+                .Sanitized(false).Encoded(false)
+                .RenderValueAs(c => WebAppHelper.GetChildLink(c.Code, Url.Action("EditForm") + "/" + c.PK_GoodsReceivedPaymentSlipID));
+        
+        columns.Add(c => c.LotNumber).Titled("Lot No.");
+        columns.Add(c => c.Issuer).Titled("Issuer");
+        columns.Add(c => c.DocStatus).Titled("Doc Status");
+        columns.Add(c => c.GRNIssuedDate).Titled("GRN Issued Date");
+
+    }).WithPaging(Global.DEFAULT_PAGE_SIZE);
+</div>
+
+
+
+
+<!-- ===========================================================
+     ***** SCRIPTING *******************************************  -->
+@section Scripts {
+    <script src="~/Scripts/gridmvc.min.js"></script>
+    <script src="~/Scripts/Custom/HelperFormPage.js"></script>
+    <script src="~/Scripts/Custom/Common.js"></script>
+
+    <script type="text/javascript">
+        var QUICK_PROCESS_POST_URL = '@Url.Action("UpdateStatus")';
+
+        function createDocStatusJSON() {
+            var statusList = [];
+            for (var i = 0; i < arrSelectedIds.length; i++) {
+                var PK_GoodsReceiptNoteID = arrSelectedIds[i];
+                item = _libSet_StatusJSON(PK_GoodsReceiptNoteID, ENM_DOCUMENT_STATUS.Received);
+                statusList.push(item);
+            }
+
+            return statusList;
+        }
+
+        function _SetPrimaryKey(eventArg) {
+            return eventArg.row.PK_GoodsReceivedPaymentSlipID;
+        }
+    </script>
+}

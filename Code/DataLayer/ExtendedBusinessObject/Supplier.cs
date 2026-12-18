@@ -1,6 +1,6 @@
 namespace DataLayer
 {
-    public partial class Supplier
+    public partial class Supplier : BaseExtended<Supplier>
     {
 
     }

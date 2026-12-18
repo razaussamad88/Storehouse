@@ -1,0 +1,165 @@
+﻿using Common;
+using System;
+using System.Collections.Generic;
+using System.Data.Entity;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace DataLayer.Repository
+{
+    public abstract partial class SupplierRepository : RepositoryManager
+    {
+        // GRN
+        public static IEnumerable<vwGoodsReceiptNote> GetGRNRecord(int key, int pageIndex, out int totalRecord)
+        {
+            IEnumerable<vwGoodsReceiptNote> list = null;
+
+            using (SystemContext dbContext = new SystemContext())
+            {
+                try
+                {
+                    EFTrick(dbContext);
+                    var _context = dbContext.vwGoodsReceiptNote;
+                    int skipRecord = pageIndex * Global.DEFAULT_PAGE_SIZE;
+                    totalRecord = 0;
+
+                    if (key > 0)
+                    {
+                        list = (from x in _context
+                                where x.PK_GoodsReceiptNoteID == key
+                                select x)
+                                .AsNoTracking()
+                                .ToList();
+
+                        totalRecord = (from x in _context
+                                       where x.PK_GoodsReceiptNoteID == key
+                                       select x).Count();
+                    }
+                    else
+                    {
+                        list = (from x in _context
+                                select x)
+                                .AsNoTracking()
+                                .ToList();
+
+                        totalRecord = (from x in _context
+                                       select x).Count();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    dbContext.Configuration.AutoDetectChangesEnabled = true;
+                    dbContext.Dispose();
+                }
+
+                return list;
+            }
+        }
+
+        public static IEnumerable<vwGoodsReceiptNoteDetail> GetGRNDetailRecord(int key, int pageIndex, out int totalRecord)
+        {
+            IEnumerable<vwGoodsReceiptNoteDetail> list = null;
+
+            using (SystemContext dbContext = new SystemContext())
+            {
+                try
+                {
+                    EFTrick(dbContext);
+                    var _context = dbContext.vwGoodsReceiptNoteDetail;
+                    int skipRecord = pageIndex * Global.DEFAULT_PAGE_SIZE;
+                    totalRecord = 0;
+
+                    list = (from x in _context
+                            where x.FK_GoodsReceiptNoteID == key
+                            select x)
+                            .AsNoTracking()
+                            .ToList();
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    dbContext.Configuration.AutoDetectChangesEnabled = true;
+                    dbContext.Dispose();
+                }
+
+                return list;
+            }
+        }
+
+        public static bool UpdateTables(GoodsReceiptNote newRecord, bool includingChilds = true, SubMethodHandler Callback = null)
+        {
+            int recordCount = -1;
+
+            using (SystemContext dbContext = new SystemContext())
+            {
+                using (var dbContextTransaction = dbContext.Database.BeginTransaction())
+                {
+                    try
+                    {
+                        EFTrick(dbContext);
+
+                        GoodsReceiptNote oldRecord = dbContext.GoodsReceiptNote.Include("GoodsReceiptNoteDetail")
+                            .Single(c => c.PK_GoodsReceiptNoteID == newRecord.PK_GoodsReceiptNoteID);
+
+                        dbContext.Entry(oldRecord).CurrentValues.SetValues(newRecord);
+
+                        if (includingChilds)
+                        {
+                            newRecord.GoodsReceiptNoteDetail.ToList().ForEach(newRecordItem =>
+                            {
+                                var oldRecordItem = oldRecord.GoodsReceiptNoteDetail
+                                    .SingleOrDefault(
+                                        s => s.FK_GoodsReceiptNoteID == newRecordItem.FK_GoodsReceiptNoteID &&
+                                        s.FK_ProductID == newRecordItem.FK_ProductID
+                                     );
+
+                                if (oldRecordItem != null)
+                                {
+                                    // Update subFoos that are in the newFoo.SubFoo collection
+                                    dbContext.Entry(oldRecordItem).CurrentValues.SetValues(newRecordItem);
+                                }
+                                else
+                                {
+                                    // Insert subFoos into the database that are not
+                                    // in the dbFoo.subFoo collection
+                                    dbContext.Set<GoodsReceiptNoteDetail>().Add(newRecordItem);
+                                }
+                            });
+                        }
+
+                        lock (locker)
+                        {
+                            if (Callback != null)
+                            {
+                                dbContext.Database.ExecuteSqlCommand(Callback());
+                            }
+
+                            recordCount = dbContext.SaveChanges();
+                            dbContextTransaction.Commit();
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        dbContextTransaction.Rollback();
+                        throw ex;
+                    }
+                    finally
+                    {
+                        dbContext.Configuration.AutoDetectChangesEnabled = true;
+                        dbContext.Dispose();
+                    }
+                }
+            }
+
+            return recordCount > -1;
+        }
+    }
+}

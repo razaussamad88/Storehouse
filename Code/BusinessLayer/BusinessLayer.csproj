@@ -81,6 +81,8 @@
     <Compile Include="BusinessManager.cs" />
     <Compile Include="IBusinessManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Suppliers\GRNManager.cs" />
+    <Compile Include="Suppliers\GRPaymentSlipManager.cs" />
     <Compile Include="Suppliers\VendorInvoiceManager.cs" />
     <Compile Include="Suppliers\VendorOrderManager.cs" />
   </ItemGroup>

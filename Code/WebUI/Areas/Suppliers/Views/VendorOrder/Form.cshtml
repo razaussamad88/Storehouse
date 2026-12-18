@@ -5,7 +5,6 @@
 
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
-
     int iDocStatus = (Model == null) ? 0 : (int)Model.EnmDocStatus;
 }
 
@@ -26,38 +25,15 @@
                 @Html.HiddenFor(Model => Model.Code)
                 @Html.HiddenFor(Model => Model.FK_IssueBy)
 
-                @*<div class="form-group input-group">
-                         <span class="input-group-addon">Issue Date</span>
-                         @Html.EditorFor(Model => Model.IssueDate, new
-                    {
-                        htmlAttributes =
-                     (Model != null) ? (object)new { disabled = "disabled", @class = "form-control custom-datetime", @placeholder = "DD/MM/YYYY" } : new { @class = "form-control custom-datetime", @placeholder = "DD/MM/YYYY" }
-                    })
-                         @Html.ValidationMessageFor(model => model.IssueDate)
-                     </div>*@
-
 
                 <div class="form-group input-group">
                     <span class="input-group-addon">Supplier</span>
                     @Html.DropDownListFor(Model => Model.FK_SupplierID,
-                        WebAppHelper.GetCombo(typeof(DataLayer.Supplier)),
+                        WebAppHelper.GetDataCombo(typeof(DataLayer.Supplier)),
                         (Model != null) ? (object)new { disabled = "disabled", @class = "form-control", } : new { @class = "form-control" }
                         )
                 </div>
 
-
-                @{
-                    if (Model != null && Model.EnmDocStatus == (int)Enumerations.EDocumentStatus.Issued)
-                    {
-                        <div class="form-group input-group">
-                            <span class="input-group-addon">Issue Date</span>
-                            @Html.EditorFor(Model => Model.IssueDate, new
-                       {
-                           htmlAttributes = (object)new { disabled = "disabled", @class = "form-control custom-datetime", @placeholder = "DD/MM/YYYY" }
-                       })
-                        </div>
-                    }
-                }
                 <!-- </form> -->
             </div>
 
@@ -74,10 +50,10 @@
                 @{
                     if (Model != null && Model.EnmDocStatus == (int)Enumerations.EDocumentStatus.Issued)
                     {
-                        <div class="form-group input-group">
-                            <span class="input-group-addon">Issue By</span>
-                            @Html.TextBox("FK_IssueBy", Session["User"].ToString(), new { @class = "form-control", @disabled = "disabled" })
-                        </div>
+                <div class="form-group input-group">
+                    <span class="input-group-addon">Issue By</span>
+                    @Html.TextBox("FK_IssueBy", Session["User"].ToString(), new { @class = "form-control", @disabled = "disabled" })
+                </div>
                     }
                 }
 
@@ -90,6 +66,25 @@
                     <span class="input-group-addon">Document Status</span>
                     @Html.DropDownListFor(Model => Model.EnmDocStatus, WebAppHelper.GetEnumCombo(EnumerationComboList.DocumentStatus), new { @class = "form-control", @disabled = "disabled" })
                 </div>
+
+
+                @{
+                    if (Model != null && Model.EnmDocStatus == (int)Enumerations.EDocumentStatus.Issued)
+                    {
+                <div class="form-group input-group">
+                    <span class="input-group-addon">Issue Date</span>
+                    @Html.EditorFor(Model => Model.IssueDate, new
+                       {
+                           htmlAttributes = (object)new { disabled = "disabled", @class = "form-control custom-datetime", @placeholder = "DD/MM/YYYY" }
+                       })
+                </div>
+                    }
+                }
+
+            </div>
+
+            <!-- Column # 4 /.col-lg-3 (nested) -->
+            <div class="col-lg-3">
 
                 <div class="form-group input-group">
                     <span class="input-group-addon">Message</span>
@@ -105,11 +100,6 @@
             </div>
         </div>
         <!-- /.row -->
-
-        @*<hr style="margin: 0 0 10px 0" />*@
-
-
-
         <!-- ===========================================================
              ***** EDITOR PANEL ****************************************  -->
         @{
@@ -126,35 +116,36 @@
 
         <!-- ===========================================================
              ***** MVC GRID ********************************************  -->
-        @{
-            if (Model == null || Model.vwVendorOrderDetail == null)
-            {
-                <div class="grid-mvc" data-lang="en" data-gridname="vendorOrderGrid" data-selectable="true" data-multiplefilters="false">
-                    <div class="grid-wrap">
-                        <table class="table table-striped grid-table">
-                            <thead>
-                                <tr>
-                                    <th class="grid-header ops-column"></th>
-                                    <th class="grid-header ops-column"></th>
-                                    <th class="grid-header" title="Product"><div class="grid-header-title"><span>Product</span></div></th>
-                                    <th class="grid-header" title="Quantity"><div class="grid-header-title"><span>Quantity</span></div></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr id="nullRow" class="grid-row">
-                                    <td colspan="10">No record found.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <div class="grid-footer">
+        <div class="row">
+            @{
+                if (Model == null || Model.vwVendorOrderDetail == null)
+                {
+                    <div class="grid-mvc" data-lang="en" data-gridname="thisPageGrid" data-selectable="true" data-multiplefilters="false">
+                        <div class="grid-wrap">
+                            <table class="table table-striped grid-table">
+                                <thead>
+                                    <tr>
+                                        <th class="grid-header ops-column"></th>
+                                        <th class="grid-header ops-column"></th>
+                                        <th class="grid-header" title="Product"><div class="grid-header-title"><span>Product</span></div></th>
+                                        <th class="grid-header" title="Quantity"><div class="grid-header-title"><span>Quantity</span></div></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr id="nullRow" class="grid-row">
+                                        <td colspan="10">No record found.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="grid-footer">
+                            </div>
                         </div>
                     </div>
-                </div>
-            }
-            else
-            {
-                @Html.Grid(
-                     Model.vwVendorOrderDetail).Named("vendorOrderGrid").Columns(columns =>
+                }
+                else
+                {
+                    @Html.Grid(
+                     Model.vwVendorOrderDetail).Named("thisPageGrid").Columns(columns =>
                      {
                          if (Model == null || Model != null && Model.EnmDocStatus == (int)Enumerations.EDocumentStatus.Saved)
                          {
@@ -168,49 +159,49 @@
                          columns.Add(c => c.FK_ProductID, true);
                          columns.Add(c => c.ProductFullName).Titled("Product");
                          columns.Add(c => c.Quantity).Titled("Quantity");
-                     }
-                     ).WithPaging((int)ViewBag.GRID_SIZE);
-            }
-        }
-        <hr style="margin: 0 0 10px 0" />
-
-        <div class="bottom-button-list">
-            @Html.ActionLink("Back", "List")
-            &nbsp;&nbsp;&nbsp;
-
-            @{
-                if (Model == null || Model != null && Model.EnmDocStatus == (int)Enumerations.EDocumentStatus.Saved)
-                {
-                    <button type="submit" class="btn btn-default" onclick="submitHandler(this, false); return false;">Save</button>
-                    <button type="submit" class="btn btn-default" onclick="submitHandler(this, true); return false;">Issue</button>
+                     }).WithPaging(Global.DEFAULT_PAGE_SIZE);
                 }
             }
+        </div>
+
+
+        <div class="row button-panel col-lg-6">
+            <div style="clear: both;"></div>
+            <hr style="margin: 0 0 10px 0" />
+
+            <div class="bottom-button-list">
+                @Html.ActionLink("Back", "List")
+                &nbsp;&nbsp;&nbsp;
+
+                @{
+                    if (Model == null || Model != null && Model.EnmDocStatus == (int)Enumerations.EDocumentStatus.Saved)
+                    {
+                        <button type="submit" class="btn btn-default" onclick="submitHandler(this, false); return false;">Save</button>
+                        <button type="submit" class="btn btn-default" onclick="submitHandler(this, true); return false;">Issue</button>
+                    }
+                }
+            </div>
         </div>
     </div>
     <!-- FORM ENDS -->
 
     <!-- DIALOG BOX -->
-                <div id="dialog-confirm" title="Delete Record?" class="hide">
-                    <p>
-                        <span class="ui-icon ui-icon-alert" style="float:left; margin:12px 12px 20px 0;">
-                        </span>
-                        Do you want to delete the selected record. Are you sure?
-                    </p>
-                </div>
-    <!-- DIALOG BOX ENDS -->
-                }
+                    @Html.Partial("_PageDialogBox")
+                    }
 
 
 @section Scripts {
+    <link rel="stylesheet" href="~/Styles/base.jquery-ui.1.12.1.css" />
 
-    <link rel="stylesheet" href="//code.jquery.com/ui/1.11.1/themes/smoothness/jquery-ui.css">
     <script src="~/Scripts/gridmvc.min.js"></script>
     <script src="~/Scripts/Custom/HelperFormPage.js"></script>
+    <script src="~/Scripts/jquery-ui.1.12.1.js"></script>
 
     <script type="text/javascript">
         var PROCESS_POST_URL = '@Url.Action("DoProcess")';
         var EDIT_POST_URL = '@Url.Action("Save")';
         var DOC_CUR_STATUS = @iDocStatus;
+        var __EDITOR_SUBMIT_CELL = '.editor-grid input[name="Quantity"]';
 
         function createRow() {
             var tr = '<tr class="grid-row">';
@@ -222,7 +213,7 @@
             tr += createCell("FK_ProductID", comboItem.val(), COL_TYPE.KEY);
             tr += createCell("Product", comboItem.text(), COL_TYPE.TEXT);
 
-            tr += createCell("Quantity", $('.editor-grid input[name="Quantity"]').val(), COL_TYPE.TEXT);
+            tr += createCell("Quantity", $(__EDITOR_SUBMIT_CELL).val(), COL_TYPE.TEXT);
 
             $('.editor-grid select[name="PK_ProductID"] > option:selected').text()
             tr += "</tr>";
@@ -236,15 +227,15 @@
 
             vendorOrder = {
                 "PK_VendorOrderID": PK_VendorOrderID,
-                "Code": $('#Code').val(),
-                "IssueDate": $('#IssueDate').val(),
+                //"Code": $('#Code').val(),
+                //"IssueDate": $('#IssueDate').val(),
                 "MessageText": $('#MessageText').val(),
-                "FK_IssueBy": 1,
+                //"FK_IssueBy": 1,
                 "FK_SupplierID": parseInt($('#FK_SupplierID').val()),
-                "EnmDocStatus": 1,
-                "GoodsReceiptNote": [],
-                "PurchaseReturn": [],
-                "VendorInvoice": [],
+                //"EnmDocStatus": 1,
+                //"GoodsReceiptNote": [],
+                //"PurchaseReturn": [],
+                //"VendorInvoice": [],
                 "VendorOrderDetail": []
             };
 
@@ -286,7 +277,7 @@
             if (DOC_CUR_STATUS == ENM_DOCUMENT_STATUS.Received)
                 $('.editor-grid select[name="PK_ProductID"]').attr('disabled', true);
 
-            pageGrids.vendorOrderGrid.onRowSelect(function (e) {
+            pageGrids.thisPageGrid.onRowSelect(function (e) {
 
                 // if deleting record then goback
 
@@ -297,8 +288,11 @@
 
                 SetEditorButtons();
             });
-
-            //$('.grid-table th').addClass('ops-column')
         });
+
+        $('.grid-mvc').addClass('col-lg-6');
     </script>
+
+    <!-- common load in end, because it requires some value initialize by js -->
+    <script src="~/Scripts/Custom/Common.js"></script>
 }

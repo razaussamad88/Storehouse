@@ -1,4 +1,5 @@
 ﻿using BusinessLayer;
+using Common;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -6,31 +7,75 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web.Mvc;
+using BusinessLayer.Suppliers;
+using Common;
+using DejaVu.Common;
+using System;
+using System.Collections.Generic;
+using System.Web.Mvc;
+using System.Web;
 
 namespace DejaVu.Common
 {
-    public class BusinessModuleAttribute : Attribute
+    public abstract class UIController : Controller
     {
-        public BusinessModuleAttribute(string name)
-        { this.Name = name; }
-
-        public string Name { get; set; }
-    }
-
-    public enum EViewType { List, Edit, Add, None };
-
-    public abstract class UIController<TBusinessManager> : Controller
-        where TBusinessManager : class, new()
-    {
-        private string _mCurrentModuleName = String.Empty;
-        private const string EMPTY_STRING = "";
-        private static Dictionary<string, TBusinessManager> BusinessManagerList;
-        private static object locker = new object();
+        protected const string EMPTY_STRING = "";
+        protected string _mCurrentModuleName = String.Empty;
 
         private string ModuleName
         {
             get { return this.GetType().Name.Replace("Controller", String.Empty); }
         }
+
+        protected UIController()
+        {
+            ViewBag.Title = _mCurrentModuleName = ModuleName;
+
+            // ---- Raza Custom Grid Icon
+            ViewBag.EDIT_ICON = "<a href='javascript:void(0)' title='Edit Record' style='display:block'><span class='grid-col-icon-edit' /></a>";
+            ViewBag.DEL_ICON = "<a name='delete-record' href='javascript:void(0)' title='Delete Record' style='display:block'><span class='grid-col-icon-del' /></a>";
+            // ---- Raza Custom Grid Icon
+        }
+
+        protected static string ListAction(HttpRequestBase request)
+        {
+            return new Uri(request.Url, "List").OriginalString;
+        }
+
+        protected void InitView(EViewType viewType = EViewType.Custom, string pageHeading = EMPTY_STRING, int pageCount = 0)
+        {
+            if (viewType == EViewType.List)
+            {
+                ViewBag.PAGE_COUNT = pageCount;
+            }
+
+            string title = String.Empty;
+
+            switch (viewType)
+            {
+                case EViewType.Add:
+                case EViewType.Create:
+                    title = Enum.GetName(typeof(EViewType), viewType) + " " + pageHeading;
+                    break;
+                case EViewType.Edit:
+                case EViewType.List:
+                case EViewType.Custom:
+                    title = pageHeading;
+                    break;
+            }
+
+            //ViewBag.PageHeading =
+            //    (String.IsNullOrEmpty(pageHeading)) ? Enum.GetName(typeof(EViewType), viewType) + " " + _mCurrentModuleName : pageHeading;
+
+            ViewBag.PageHeading = title;
+        }
+    }
+
+    public abstract class UIController<TBusinessManager> : UIController
+        where TBusinessManager : class, new()
+    {
+        private static object locker = new object();
+        private static Dictionary<string, TBusinessManager> BusinessManagerList;
 
         protected TBusinessManager BusinessManager
         {
@@ -51,24 +96,10 @@ namespace DejaVu.Common
 
         protected UIController()
         {
-            ViewBag.Title = _mCurrentModuleName = ModuleName;
-
-            // ---- Raza Custom Grid Icon
-            ViewBag.EDIT_ICON = "<a href='javascript:void(0)' title='Edit Record' style='display:block'><span class='grid-col-icon-edit' /></a>";
-            ViewBag.DEL_ICON = "<a name='delete-record' href='javascript:void(0)' title='Delete Record' style='display:block'><span class='grid-col-icon-del' /></a>";
-            ViewBag.GRID_SIZE = 8;
-            // ---- Raza Custom Grid Icon
-
             if (BusinessManagerList == null)
                 BusinessManagerList = new Dictionary<string, TBusinessManager>();
 
             CreateBusinessManager();
-        }
-
-        protected void InitView(EViewType viewType, string pageHeading = EMPTY_STRING)
-        {
-            ViewBag.PageHeading =
-                (String.IsNullOrEmpty(pageHeading)) ? Enum.GetName(typeof(EViewType), viewType) + " " + _mCurrentModuleName : pageHeading;
         }
 
         protected override void Dispose(bool disposing)

@@ -12,34 +12,9 @@ namespace DataLayer
     using System;
     using System.Collections.Generic;
     
-    public partial class GoodsReceiptNote
+    public partial class GoodsReceiptNote : BaseExtended<GoodsReceiptNote>
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public GoodsReceiptNote()
-        {
-            this.GoodsReceiptNoteDetails = new HashSet<GoodsReceiptNoteDetail>();
-            this.PurchaseReturns = new HashSet<PurchaseReturn>();
-        }
-    
-        public int PK_GoodsReceiptNoteID { get; set; }
-        public string Code { get; set; }
-        public int FK_BuyingLotID { get; set; }
-        public decimal Amount { get; set; }
-        public System.DateTime IssuedDate { get; set; }
-        public int FK_IssuedBy { get; set; }
-        public int EnmDocStatus { get; set; }
-        public int FK_VendorOrderID { get; set; }
-        public string MessageText { get; set; }
-        public Nullable<int> FK_MessageTemplateID { get; set; }
-    
-        public virtual BuyingLot BuyingLot { get; set; }
-        public virtual EnumerationValue EnumerationValue { get; set; }
-        public virtual MessageTemplate MessageTemplate { get; set; }
-        public virtual SysUser SysUser { get; set; }
-        public virtual VendorOrder VendorOrder { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<GoodsReceiptNoteDetail> GoodsReceiptNoteDetails { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<PurchaseReturn> PurchaseReturns { get; set; }
+        public virtual IEnumerable<vwGoodsReceiptNote> vwGoodsReceiptNote { get; set; }
+        public virtual IEnumerable<vwGoodsReceiptNoteDetail> vwGoodsReceiptNoteDetail { get; set; }
     }
 }

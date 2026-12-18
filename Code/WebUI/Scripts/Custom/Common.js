@@ -8,16 +8,18 @@ var arrSelectedIds = [];
 
 $(function () {
 
-    pageGrids.pageGrid.onRowSelect(function (e) {
+    if (pageGrids.pageGrid != null) {
+        pageGrids.pageGrid.onRowSelect(function (e) {
 
-        // Row is selected
-        if ($(btnRowSelect).prop('checked')) {
-            arrSelectedIds.push(_SetPrimaryKey(e));
-        }
-        else {
-            arrSelectedIds.splice(arrSelectedIds.indexOf(e.row.PK_VendorOrderID), 1)
-        }
-    });
+            // Row is selected
+            if ($(btnRowSelect).prop('checked')) {
+                arrSelectedIds.push(_SetPrimaryKey(e));
+            }
+            else {
+                arrSelectedIds.splice(arrSelectedIds.indexOf(e.row.PK_VendorOrderID), 1)
+            }
+        });
+    }
 
     var strBtnRowSelect = "input[name='chbxSelectRow']";
     if ($(strBtnRowSelect).length > 0) {
@@ -43,7 +45,17 @@ $(function () {
             }
         })
     }
+
+    if (typeof __EDITOR_SUBMIT_CELL != "undefined" && __EDITOR_SUBMIT_CELL != null) {
+        $(__EDITOR_SUBMIT_CELL).keypress(function (event) {
+            if (event.which == 13) {
+                event.preventDefault();
+                $("#btnAddRecord").click();
+            }
+        });
+    }
 });
 
+$('.grid-table').wrap("<div class='content-wrapper'></div>");
 
 // ------- COMMON - Library Methods : Ends

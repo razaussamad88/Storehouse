@@ -62,11 +62,21 @@
         <AssociationConnector Association="SystemContextModel.FK_VendorInvoiceDetail_VendorInvoice" ManuallyRouted="false" />
         <AssociationConnector Association="SystemContextModel.FK_VendorOrderDetail_VendorOrderDetail" ManuallyRouted="false" />
         <EntityTypeShape EntityType="SystemContextModel.vwGoodsReceiptNote" Width="1.5" PointX="13.375" PointY="12.75" />
-        <EntityTypeShape EntityType="SystemContextModel.vwGoodsReceiptNoteDetail" Width="1.5" PointX="7.375" PointY="0.75" />
         <EntityTypeShape EntityType="SystemContextModel.vwVendorInvoice" Width="1.5" PointX="15.375" PointY="0.75" />
         <EntityTypeShape EntityType="SystemContextModel.vwVendorInvoiceDetail" Width="1.5" PointX="15.375" PointY="5.75" />
         <EntityTypeShape EntityType="SystemContextModel.vwVendorOrder" Width="1.5" PointX="15.375" PointY="8.75" />
         <EntityTypeShape EntityType="SystemContextModel.vwVendorOrderDetail" Width="1.5" PointX="4.375" PointY="0.75" />
+        <EntityTypeShape EntityType="SystemContextModel.GoodsReceivedPaymentSlip" Width="1.5" PointX="8.25" PointY="16.875" />
+        <EntityTypeShape EntityType="SystemContextModel.PurchaseReturnPaymentSlip" Width="1.5" PointX="16.5" PointY="13.625" />
+        <AssociationConnector Association="SystemContextModel.FK_GoodsReceivedPaymentSlip_EnumerationValue" />
+        <AssociationConnector Association="SystemContextModel.FK_PurchaseReturnPaymentSlip_EnumerationValue" />
+        <AssociationConnector Association="SystemContextModel.FK_GoodsReceivedPaymentSlip_GoodsReceivedPaymentSlip" />
+        <AssociationConnector Association="SystemContextModel.FK_GoodsReceivedPaymentSlip_SysUser" />
+        <AssociationConnector Association="SystemContextModel.FK_PurchaseReturnPaymentSlip_PurchaseReturn" />
+        <AssociationConnector Association="SystemContextModel.FK_PurchaseReturnPaymentSlip_SysUser" />
+        <EntityTypeShape EntityType="SystemContextModel.vwGoodsReceiptNoteDetail" Width="1.5" PointX="6.375" PointY="0.75" />
+        <EntityTypeShape EntityType="SystemContextModel.vwGoodsReceivedPaymentSlip" Width="1.5" PointX="10.375" PointY="16.75" />
+        <EntityTypeShape EntityType="SystemContextModel.vwGoodsReceivedPaymentSlipDetail" Width="1.5" PointX="17.375" PointY="0.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

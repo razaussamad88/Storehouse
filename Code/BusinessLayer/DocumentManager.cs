@@ -1,4 +1,5 @@
 ﻿using Common;
+using DataLayer;
 using System;
 
 namespace BusinessLayer
@@ -14,31 +15,50 @@ namespace BusinessLayer
 
         }
 
-        public bool Issue<T>(T document)
+        public bool Issue<TEntity>(TEntity document)
         {
-            ECodeType docCode = GetDocType(document);
+            ECodeType docCode = (ECodeType)(Enum.Parse(typeof(ECodeType), typeof(TEntity).Name));
 
             switch (docCode)
             {
-                case ECodeType.GRN:
+                case ECodeType.GoodsReceiptNote:
                     // validate GRN issue pre-reqs
                     // issue GRN
+                    GoodsReceiptNote grn = document as GoodsReceiptNote;
+                    grn.EnmDocStatus = (int)Enumerations.EDocumentStatus.Issued;
+                    grn.IssuedDate = DateTime.Now;
+                    grn.FK_IssuedBy = 1;
                     break;
 
                 case ECodeType.VendorOrder:
                     // validate VendorOrder issue pre-reqs
                     // issue VendorOrder
+                    VendorOrder vo = document as VendorOrder;
+                    vo.EnmDocStatus = (int)Enumerations.EDocumentStatus.Issued;
+                    vo.IssueDate = DateTime.Now;
+                    vo.FK_IssueBy = 1;
                     break;
 
                 case ECodeType.PurchaseReturn:
                     // validate PurchaseReturn issue pre-reqs
                     // issue PurchaseReturn
+                    PurchaseReturn pr = document as PurchaseReturn;
+                    pr.EnmDocStatus = (int)Enumerations.EDocumentStatus.Issued;
+                    pr.IssuedDate = DateTime.Now;
+                    pr.FK_IssuedBy = 1;
                     break;
 
                 case ECodeType.PurchaseReturnPaymentSlip:
-                    // validate PurchaseReturnPaymentSlip issue pre-reqs
-                    // issue PurchaseReturnPaymentSlip
+                // validate PurchaseReturnPaymentSlip issue pre-reqs
+                // issue PurchaseReturnPaymentSlip
+
+                case ECodeType.GoodsReceivedPaymentSlip:
+                    GoodsReceivedPaymentSlip grps = document as GoodsReceivedPaymentSlip;
+                    grps.EnmDocStatus = (int)Enumerations.EDocumentStatus.Issued;
+                    grps.IssuedDate = DateTime.Now;
+                    grps.FK_IssuedBy = 1;
                     break;
+
                 default:
                     return false;
             }
@@ -46,13 +66,33 @@ namespace BusinessLayer
             return true;
         }
 
-        public bool Cancel<T>(T document)
+        public bool Receive<TEntity>(TEntity document)
         {
-            ECodeType docCode = GetDocType(document);
+            ECodeType docCode = (ECodeType)(Enum.Parse(typeof(ECodeType), typeof(TEntity).Name));
 
             switch (docCode)
             {
-                case ECodeType.GRN:
+                case ECodeType.VendorInvoice:
+                    VendorInvoice obj = document as VendorInvoice;
+                    obj.EnmDocStatus = (int)Enumerations.EDocumentStatus.Received;
+                    obj.ReceivedDate = DateTime.Now;
+                    obj.FK_ReceivedBy = 1;
+                    break;
+
+                default:
+                    return false;
+            }
+
+            return true;
+        }
+
+        public bool Cancel<TEntity>(TEntity document)
+        {
+            ECodeType docCode = (ECodeType)(Enum.Parse(typeof(ECodeType), typeof(TEntity).Name));
+
+            switch (docCode)
+            {
+                case ECodeType.GoodsReceiptNote:
                     // validate GRN cancel pre-reqs
                     // cancel GRN
                     break;
@@ -69,9 +109,9 @@ namespace BusinessLayer
             return true;
         }
 
-        public bool Return<T>(T document)
+        public bool Return<TEntity>(TEntity document)
         {
-            ECodeType docCode = GetDocType(document);
+            ECodeType docCode = (ECodeType)(Enum.Parse(typeof(ECodeType), typeof(TEntity).Name));
 
             switch (docCode)
             {
@@ -82,9 +122,9 @@ namespace BusinessLayer
             return true;
         }
 
-        public bool Close<T>(T document)
+        public bool Close<TEntity>(TEntity document)
         {
-            ECodeType docCode = GetDocType(document);
+            ECodeType docCode = (ECodeType)(Enum.Parse(typeof(ECodeType), typeof(TEntity).Name));
 
             switch (docCode)
             {
@@ -93,14 +133,6 @@ namespace BusinessLayer
             }
 
             return true;
-        }
-
-        private ECodeType GetDocType<T>(T document)
-        {
-            object docName = Enum.Parse(typeof(ECodeType), typeof(T).Name);
-            ECodeType docCode = (ECodeType)docName;
-
-            return docCode;
         }
     }
 

@@ -45,7 +45,7 @@
                 <span class="icon-bar"></span>
             </button>
 
-            <a href="#menu-toggle" id="menu-toggle" style="float: left;margin: 13px 0 0 5px;">
+            <a id="menu-toggle" href="#menu-toggle" style="float: left;margin: 13px 0 0 5px;">
                 <img src="~/Content/setting.png" class="btn-sidebar" title="Toggle Sidebar" />
             </a>
 
@@ -55,8 +55,6 @@
 
         <div class="header-reports">
             <div class="navbar-header reports"><a class="navbar-brand" href="/">Reports</a></div>
-            @*<a href="#menu-toggle" class="btn btn-default" id="menu-toggle">Toggle Menu</a>*@
-            @*<a href="#menu-toggle" id="menu-toggle"><span class="btn-collapse-sidebar" title="Toggle Sidebar"></span></a>*@
         </div>
 
 
@@ -164,12 +162,24 @@
     @RenderSection("scripts", required: false)
     @RenderSection("styles", required: false)
 
+    <script src="~/Scripts/jquery.cookie-1.4.1.min.js"></script>
     <script type="text/javascript">
 
         $("#menu-toggle").click(function (e) {
             e.preventDefault();
-            $("#wrapper").toggleClass("toggled");
-            $("#menu-toggle").toggleClass("toggled");
+            //$("#wrapper").toggleClass("toggled");
+            //$("#menu-toggle").toggleClass("toggled");
+            $(this).toggleClass("toggled");
+
+            // if expanded
+            if ($(this).attr('class') == 'toggled') {
+                $.cookie("side-menu", "expand");
+            }
+            else {
+                $.cookie("side-menu", "collapse");
+            }
+
+            ToggleSideMenu();
         });
 
         // -------------------- Page Loading
@@ -190,6 +200,32 @@
         //});
         // -------------------- Page Loading
 
+
+        $(document).on('keyup keypress', 'form input[type="text"]', function (e) {
+            if (e.keyCode == 13) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        function ToggleSideMenu() {
+            if ($.cookie("side-menu") == "expand") {
+                $("#wrapper").addClass("toggled");
+                $("#menu-toggle").addClass("toggled");
+            }
+            else {
+                $("#wrapper").removeClass("toggled");
+                $("#menu-toggle").removeClass("toggled");
+            }
+        }
+
+        function IconTemplate(sender) {
+            var icon_template = '<span class="grid-col-icon-PLACEHOLDER_1" title="PLACEHOLDER_2"></span>';
+            var newIcon = icon_template.replace('PLACEHOLDER_1', $(sender).text().toLowerCase()).replace('PLACEHOLDER_2', $(sender).text())
+
+            return newIcon;
+        }
+
         $(function () {
 
             /* HACK # 001 : starts */
@@ -204,20 +240,32 @@
             ___tmpCtrlPageGrid.each(function () {
 
                 var newIcon = '';
-                var icon_template = '<span class="grid-col-icon-PLACEHOLDER_1" title="PLACEHOLDER_2"></span>';
+
+                //switch ($(this).text()) {
+                //    case "Saved":
+                //        newIcon = icon_template.replace('PLACEHOLDER_1', $(this).text().toLowerCase()).replace('PLACEHOLDER_2', $(this).text())
+                //        break;
+                //    case "Issued":
+                //        newIcon = icon_template.replace('PLACEHOLDER_1', $(this).text().toLowerCase()).replace('PLACEHOLDER_2', $(this).text())
+                //        break;
+                //    case "Received":
+                //        newIcon = icon_template.replace('PLACEHOLDER_1', $(this).text().toLowerCase()).replace('PLACEHOLDER_2', $(this).text())
+                //        break;
+                //    case "Completed":
+                //        newIcon = icon_template.replace('PLACEHOLDER_1', $(this).text().toLowerCase()).replace('PLACEHOLDER_2', $(this).text())
+                //        break;
+                //    case "Cancelled":
+                //        newIcon = icon_template.replace('PLACEHOLDER_1', $(this).text().toLowerCase()).replace('PLACEHOLDER_2', $(this).text())
+                //        break;
+                //}
 
                 switch ($(this).text()) {
                     case "Saved":
-                        //newIcon = icon_save;
-                        newIcon = icon_template.replace('PLACEHOLDER_1', $(this).text().toLowerCase()).replace('PLACEHOLDER_2', $(this).text())
-                        break;
                     case "Issued":
-                        //newIcon = icon_issue;
-                        newIcon = icon_template.replace('PLACEHOLDER_1', $(this).text().toLowerCase()).replace('PLACEHOLDER_2', $(this).text())
-                        break;
                     case "Received":
-                        //newIcon = icon_receive;
-                        newIcon = icon_template.replace('PLACEHOLDER_1', $(this).text().toLowerCase()).replace('PLACEHOLDER_2', $(this).text())
+                    case "Completed":
+                    case "Cancelled":
+                        newIcon = IconTemplate(this);
                         break;
                 }
 
@@ -234,6 +282,8 @@
 
             $('table.grid-table th:not([style*="display:none;"]):first').css('border-radius', '8px 0 0 0')
             $('table.grid-table th:not([style*="display:none;"]):last').css('border-radius', '0 8px 0 0')
+
+            ToggleSideMenu();
         });
     </script>
 </body>

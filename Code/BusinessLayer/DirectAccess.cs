@@ -1,4 +1,5 @@
 ﻿using Common;
+using DataLayer;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,21 +11,14 @@ namespace BusinessLayer
 {
     public abstract class DirectAccess
     {
-        public static IEnumerable<object> GetComboList(Type objType, Enumerations.EDocumentStatus docStatus = Enumerations.EDocumentStatus.None)
+        public static IEnumerable<object> GetDataCombo(Type objType, Enumerations.EDocumentStatus docStatus = Enumerations.EDocumentStatus.None)
         {
-            var tmpObj = Activator.CreateInstance(objType);
-
-            return DataLayer.ComboHelper.GetComboList(tmpObj.GetType().Name, docStatus);
+            return RepositoryManager.GetDataCombo(objType.Name, docStatus);
         }
 
         public static IEnumerable<object> GetEnumCombo(int enumId)
         {
-            return DataLayer.ComboHelper.GetEnumCombo(enumId);
-        }
-
-        public static object GetUser(string username)
-        {
-            return DataLayer.User.GetUser(username);
+            return RepositoryManager.GetEnumCombo(enumId);
         }
     }
 }
