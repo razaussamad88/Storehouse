@@ -119,6 +119,7 @@ function _libSet_StatusJSON(docID, enmDocStatus) {
 function createJSON() {
 
     var parent = createParentJSON();
+    __HIDDEN_FIELDS_PROCESSOR(parent);
 
     // creating child records (parsing from MVC Grid Columns)
     if ($('.grid-mvc table > tbody > tr[id="nullRow"]').length != 1 && $('.grid-mvc table > tbody > tr').length > 0) {
@@ -153,6 +154,23 @@ function SetValue(src, trg, type) {
             trg.text(newVal);
             break;
     }
+}
+
+function __HIDDEN_FIELDS_PROCESSOR(parentRecord) {
+    $('div').find('input:hidden').each(function () {
+
+        if (this.name.toUpperCase().match("^PK")
+            || this.name.toUpperCase().match("^FK")) {
+            tmpItem = {};
+            tmpItem[this.name] = parseInt(this.value);
+            $.extend(parentRecord, tmpItem);
+        }
+        else if (this.name.toUpperCase().match("^CODE$")) {
+            tmpItem = {};
+            tmpItem[this.name] = this.value;
+            $.extend(parentRecord, tmpItem);
+        }
+    });
 }
 
 function resetEditorGrid() {

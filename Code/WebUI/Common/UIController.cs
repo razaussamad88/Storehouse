@@ -21,6 +21,7 @@ namespace DejaVu.Common
     {
         protected const string EMPTY_STRING = "";
         protected string _mCurrentModuleName = String.Empty;
+        protected RecordPage pageRecord = new RecordPage();
 
         private string ModuleName
         {
@@ -49,25 +50,30 @@ namespace DejaVu.Common
                 ViewBag.PAGE_COUNT = pageCount;
             }
 
-            string title = String.Empty;
+            string _title = String.IsNullOrEmpty(pageHeading) ? Title : pageHeading;
 
             switch (viewType)
             {
                 case EViewType.Add:
                 case EViewType.Create:
-                    title = Enum.GetName(typeof(EViewType), viewType) + " " + pageHeading;
+                    _title = String.Format("{0} {1}", Enum.GetName(typeof(EViewType), viewType), _title);
                     break;
-                case EViewType.Edit:
-                case EViewType.List:
-                case EViewType.Custom:
-                    title = pageHeading;
-                    break;
+                    //case EViewType.Edit:
+                    //case EViewType.List:
+                    //case EViewType.Custom:
+                    //    title = String.IsNullOrEmpty(pageHeading) ? Title : pageHeading;
+                    //break;
             }
 
-            //ViewBag.PageHeading =
-            //    (String.IsNullOrEmpty(pageHeading)) ? Enum.GetName(typeof(EViewType), viewType) + " " + _mCurrentModuleName : pageHeading;
+            ViewBag.PageHeading = _title;
+        }
 
-            ViewBag.PageHeading = title;
+        protected string Title
+        {
+            get
+            {
+                return PageTitle.GetPageTitle(_mCurrentModuleName);
+            }
         }
     }
 
@@ -85,6 +91,14 @@ namespace DejaVu.Common
             }
         }
 
+        protected UIController()
+        {
+            if (BusinessManagerList == null)
+                BusinessManagerList = new Dictionary<string, TBusinessManager>();
+
+            CreateBusinessManager();
+        }
+
         private void CreateBusinessManager()
         {
             lock (locker)
@@ -92,14 +106,6 @@ namespace DejaVu.Common
                 if (!BusinessManagerList.ContainsKey(_mCurrentModuleName))
                     BusinessManagerList.Add(_mCurrentModuleName, new TBusinessManager());
             }
-        }
-
-        protected UIController()
-        {
-            if (BusinessManagerList == null)
-                BusinessManagerList = new Dictionary<string, TBusinessManager>();
-
-            CreateBusinessManager();
         }
 
         protected override void Dispose(bool disposing)

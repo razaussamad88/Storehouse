@@ -40,6 +40,7 @@ namespace DataLayer.Repository
                     else
                     {
                         list = (from x in _context
+                                orderby x.UpdatedOn descending, x.IssuedDate descending
                                 select x)
                                 .AsNoTracking()
                                 .ToList();
@@ -79,6 +80,7 @@ namespace DataLayer.Repository
                             where x.PK_GoodsReceivedPaymentSlipID == parentkey
                             select x)
                             .AsNoTracking()
+                            .DefaultIfEmpty()
                             .ToList();
                 }
                 catch (Exception ex)

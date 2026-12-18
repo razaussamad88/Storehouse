@@ -18,6 +18,7 @@ namespace DataLayer
         public VendorInvoice()
         {
             this.VendorInvoiceDetail = new HashSet<VendorInvoiceDetail>();
+            this.GoodsReceiptNote = new HashSet<GoodsReceiptNote>();
         }
     
         public int PK_VendorInvoiceID { get; set; }
@@ -35,5 +36,7 @@ namespace DataLayer
         public virtual VendorOrder VendorOrder { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<VendorInvoiceDetail> VendorInvoiceDetail { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<GoodsReceiptNote> GoodsReceiptNote { get; set; }
     }
 }

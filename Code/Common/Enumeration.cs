@@ -15,6 +15,7 @@ namespace Common
     };
 
     public enum MvcGridColumnType { KeyField = 0, LinkField, TextField, CheckField, ComboField }
+    public enum HtmlControlType { EnumField = 0, LinkField, TextField, CheckField, ComboField }
 
     public class Global
     {

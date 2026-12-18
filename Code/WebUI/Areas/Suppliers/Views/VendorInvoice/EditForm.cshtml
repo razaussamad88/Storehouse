@@ -6,84 +6,58 @@
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
     int iDocStatus = (Model == null) ? 0 : (int)Model.EnmDocStatus;
+    object pageValues = Model as dynamic;
+
+    List<HtmlPageControl> vbControlList = new List<HtmlPageControl>();
+    HtmlPageControl primaryDropdown = new HtmlPageControl { FieldName = "FK_VendorOrderID", FieldType = HtmlControlType.ComboField, DataSource = typeof(DataLayer.VendorOrder), HeaderText = "Vendor Order" };
+
+    vbControlList.AddRange(new HtmlPageControl[] {
+        primaryDropdown
+        ,new HtmlPageControl { FieldName="Code", FieldType= HtmlControlType.TextField, HeaderText="VI Code" }
+        ,new HtmlPageControl { FieldName="Amount", FieldType= HtmlControlType.TextField, HeaderText="Amount" }
+        ,new HtmlPageControl { FieldName="FK_SupplierID", FieldType= HtmlControlType.ComboField, DataSource=typeof(DataLayer.Supplier), HeaderText="Supplier" }
+
+        ,new HtmlPageControl { FieldName="EnmDocStatus", FieldType= HtmlControlType.EnumField, HeaderText="Doc Status" }
+        ,new HtmlPageControl { FieldName="FK_ReceivedBy", FieldType= HtmlControlType.ComboField, DataSource=typeof(DataLayer.SysUser), HeaderText="Received By" }
+        ,new HtmlPageControl { FieldName="CreatedOn", FieldType= HtmlControlType.TextField, HeaderText="Created On" }
+        ,new HtmlPageControl { FieldName="UpdatedOn", FieldType= HtmlControlType.TextField, HeaderText="Updated On" }
+    });
+
+    ViewBag.PageContorls = vbControlList;
 }
 
 @using (Html.BeginForm("Save", "VendorInvoice", FormMethod.Post, new { id = "myForm" }))
 {
     Html.AntiForgeryToken();
 
+    if (Model != null)
+    {
+        Html.RenderPartial("_PageHiddenFields", Model.HiddenField);
+    }
+
     <div class="form">
 
         <!-- ===========================================================
              ***** FORM CONTROLS ****************************************  -->
-        <div class="row">
+        <div class="row height100">
+            @if (Model != null)
+            {
+                @Html.Partial("_PageHeaderPanel", pageValues)
+            }
+            else
+            {
+                <div class="col-lg-3">
 
-            <!-- Column # 1 /.col-lg-3 (nested) -->
-            <div class="col-lg-3">
+                    <div class="form-group input-group">
+                        <span class="input-group-addon">@primaryDropdown.HeaderText</span>
+                        @Html.DropDownList(primaryDropdown.FieldName, WebAppHelper.GetDataCombo(primaryDropdown.DataSource, primaryDropdown.DocStatus, selectedValue: primaryDropdown.Value),
+                         new { @class = "form-control" })
+                    </div>
 
-                @{
-                    Html.RenderPartial("_PageHiddenFields", Model.HiddenField);
-                }
-
-                <div class="form-group input-group">
-                    <span class="input-group-addon">Vendor Order</span>
-                    @Html.DropDownListFor(
-                    Model => Model.FK_VendorOrderID, WebAppHelper.GetDataCombo(typeof(DataLayer.VendorOrder), Enumerations.EDocumentStatus.Issued),
-                    (Model != null) ? (object)new { disabled = "disabled", @class = "form-control", } : new { @class = "form-control" })
                 </div>
-
-                <div class="form-group input-group">
-                    <span class="input-group-addon">Supplier</span>
-                    @Html.DropDownListFor(Model => Model.FK_SupplierID, WebAppHelper.GetDataCombo(typeof(DataLayer.Supplier)),
-         (Model != null) ? (object)new { disabled = "disabled", @class = "form-control", } : new { @class = "form-control" })
-                </div>
-                <!-- </form> -->
-            </div>
-
-            <!-- Column # 2 /.col-lg-3 (nested) -->
-            <div class="col-lg-3">
-
-                <div class="form-group input-group">
-                    <span class="input-group-addon">Code</span>
-                    @Html.TextBoxFor(Model => Model.Code, new { @class = "form-control", @placeholder = "Auto Generate", @disabled = "disabled" })
-                </div>
-
-                @{
-                    if (Model != null && Model.EnmDocStatus == (int)Enumerations.EDocumentStatus.Received)
-                    {
-                        <div class="form-group input-group">
-                            <span class="input-group-addon">Received By</span>
-                            @Html.TextBox("FK_ReceivedBy", Session["User"].ToString(), new { @class = "form-control", @disabled = "disabled" })
-                        </div>
-                    }
-                }
-
-            </div>
-
-            <!-- Column # 3 /.col-lg-3 (nested) -->
-            <div class="col-lg-3">
-
-                <div class="form-group input-group">
-                    <span class="input-group-addon">Document Status</span>
-                    @Html.DropDownListFor(Model => Model.EnmDocStatus, WebAppHelper.GetEnumCombo(EnumerationComboList.DocumentStatus), new { @class = "form-control", @disabled = "disabled" })
-                </div>
-
-                @{
-                    if (Model != null && Model.EnmDocStatus == (int)Enumerations.EDocumentStatus.Received)
-                    {
-                        <div class="form-group input-group">
-                            <span class="input-group-addon">Received Date</span>
-                            @Html.EditorFor(Model => Model.ReceivedDate, new
-                       {
-                           htmlAttributes = (object)new { disabled = "disabled", @class = "form-control custom-datetime", @placeholder = "DD/MM/YYYY" }
-                       })
-                        </div>
-                    }
-                }
-
-            </div>
+            }
         </div>
-        <!-- /.row -->
+
         <!-- ===========================================================
              ***** EDITOR PANEL ****************************************  -->
         @{
@@ -102,75 +76,55 @@
              ***** MVC GRID ********************************************  -->
         <div class="row">
             @{
-                if (Model == null || Model.vwVendorInvoiceDetail == null)
+                IEnumerable<DataLayer.vwVendorInvoiceDetail> __gridModel = (new List<DataLayer.vwVendorInvoiceDetail>());
+                if (Model.vwVendorInvoiceDetail.FirstOrDefault() != null)
                 {
-                    <div class="grid-mvc" data-lang="en" data-gridname="thisPageGrid" data-selectable="true" data-multiplefilters="false">
-                        <div class="grid-wrap">
-                            <table class="table table-striped grid-table">
-                                <thead>
-                                    <tr>
-                                        <th class="grid-header ops-column"></th>
-                                        <th class="grid-header ops-column"></th>
-                                        <th class="grid-header" title="Product"><div class="grid-header-title"><span>Product</span></div></th>
-                                        <th class="grid-header" title="Quantity"><div class="grid-header-title"><span>Price</span></div></th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr id="nullRow" class="grid-row">
-                                        <td colspan="10">No record found.</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                            <div class="grid-footer">
-                            </div>
-                        </div>
-                    </div>
+                    __gridModel = Model.vwVendorInvoiceDetail;
                 }
-                else
-                {
-                    @Html.Grid(
-                         Model.vwVendorInvoiceDetail).Named("thisPageGrid").Columns(columns =>
-                         {
-                             if (Model == null || Model != null && Model.EnmDocStatus == (int)Enumerations.EDocumentStatus.Saved)
-                             {
-                                 // Edit
-                                 columns.Add().Encoded(false).Sanitized(false).SetWidth(30).RenderValueAs(o => Html.Raw((String)ViewBag.EDIT_ICON));
-                                 // Delete
-                                 //columns.Add().Encoded(false).Sanitized(false).SetWidth(30).RenderValueAs(o => Html.Raw((String)ViewBag.DEL_ICON));
-                             }
 
-                             columns.Add(c => c.FK_VendorInvoiceID, true);
-                             columns.Add(c => c.FK_ProductID, true);
-                             columns.Add(c => c.ProductCode, true);
-                             columns.Add(c => c.ProductFullName).Titled("Product");
-                             columns.Add(c => c.Price).Titled("Price");
-                         }).WithPaging(Global.DEFAULT_PAGE_SIZE);
-                }
+                @Html.Grid(__gridModel).Named("pageGrid").Columns(
+                     columns =>
+                     {
+                         if (Model == null || Model != null && Model.EnmDocStatus == (int)Enumerations.EDocumentStatus.Saved)
+                         {
+                             // Edit
+                             columns.Add().Encoded(false).Sanitized(false).SetWidth(30).RenderValueAs(o => Html.Raw((String)ViewBag.EDIT_ICON));
+                             // Delete
+                             //columns.Add().Encoded(false).Sanitized(false).SetWidth(30).RenderValueAs(o => Html.Raw((String)ViewBag.DEL_ICON));
+                         }
+
+                         columns.Add(c => c.FK_VendorInvoiceID, true);
+                         columns.Add(c => c.FK_ProductID, true);
+                         columns.Add(c => c.ProductCode).Titled("P.Code");
+                         columns.Add(c => c.ProductName).Titled("P.Name");
+                         columns.Add(c => c.Price).Titled("Price");
+                     }).WithPaging(Global.DEFAULT_PAGE_SIZE);
             }
         </div>
 
+        <div class="row button-panel col-lg-4">
+            <div style="clear: both;"></div>
+            <hr style="margin: 0 0 10px 0" />
 
-        <div style="clear: both;"></div>
-        <hr style="margin: 0 0 10px 0" />
+            <div class="bottom-button-list">
+                @Html.ActionLink("Back", "List")
+                &nbsp;&nbsp;&nbsp;
 
-        <div class="col-lg-6">
-            @Html.ActionLink("Back", "List")
-            &nbsp;&nbsp;&nbsp;
-
-            @{
-                if (Model == null || Model != null && Model.EnmDocStatus == (int)Enumerations.EDocumentStatus.Saved)
-                {
-                    <button type="submit" class="btn btn-default" onclick="submitHandler(this, false); return false;">Save</button>
-                    <button type="submit" class="btn btn-default" onclick="submitHandler(this, true); return false;">Receive</button>
+                @{
+                    if (Model == null || Model != null && Model.EnmDocStatus == (int)Enumerations.EDocumentStatus.Saved)
+                    {
+                        <button type="submit" class="btn btn-default" onclick="submitHandler(this, false); return false;">Save</button>
+                        <button type="submit" class="btn btn-default" onclick="submitHandler(this, true); return false;">Receive</button>
+                    }
                 }
-            }
+            </div>
         </div>
     </div>
     <!-- FORM ENDS -->
 
     <!-- DIALOG BOX -->
-                @Html.Partial("_PageDialogBox")
-                }
+                    @Html.Partial("_PageDialogBox")
+                    }
 
 
 @section Scripts {
@@ -205,36 +159,11 @@
         }
 
         function createParentJSON() {
-            //var PK_VendorInvoiceID = $('#PK_VendorInvoiceID').val().length > 0 ? parseInt($('#PK_VendorInvoiceID').val()) : 0;
 
             parentRecord = {
-                //"PK_VendorInvoiceID": PK_VendorInvoiceID,
-                //"Code": $('#Code').val(),
-                //"ReceivedDate": $('#ReceivedDate').val(),
                 "Amount": 0,
-                //"FK_ReceivedBy": 1,
-                //"FK_SupplierID": parseInt($('#FK_SupplierID').val()),
-                //"FK_VendorOrderID": parseInt($('#FK_VendorOrderID').val()),
-                //"EnmDocStatus": 1,
                 "VendorInvoiceDetail": []
             };
-
-            $('div').find('input:hidden').each(function(){
-
-                if(this.name.toUpperCase().match("^PK")
-                    || this.name.toUpperCase().match("^FK"))
-                {
-                    tmpItem = {};
-                    tmpItem[this.name]=parseInt(this.value);
-                    $.extend(parentRecord, tmpItem);
-                }
-                else if(this.name.toUpperCase().match("^CODE$"))
-                {
-                    tmpItem = {};
-                    tmpItem[this.name]=this.value;
-                    $.extend(parentRecord, tmpItem);
-                }
-            });
 
             return parentRecord;
         }
@@ -279,7 +208,7 @@
                 $('.editor-grid select[name="PK_ProductID"]').attr('disabled', true);
 
 
-            pageGrids.thisPageGrid.onRowSelect(function (e) {
+            pageGrids.pageGrid.onRowSelect(function (e) {
 
                 // if deleting record then goback
 

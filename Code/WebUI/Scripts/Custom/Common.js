@@ -8,8 +8,8 @@ var arrSelectedIds = [];
 
 $(function () {
 
-    if (pageGrids.pageGrid != null) {
-        pageGrids.pageGrid.onRowSelect(function (e) {
+    if (__SelectionGrid != null) {
+        __SelectionGrid.onRowSelect(function (e) {
 
             // Row is selected
             if ($(btnRowSelect).prop('checked')) {
@@ -54,6 +54,14 @@ $(function () {
             }
         });
     }
+
+
+
+    $('select').change(function () {
+        if ($('#' + this.name) != null) {
+            $('#' + this.name).val(this[this.selectedIndex].value);
+        }
+    })
 });
 
 $('.grid-table').wrap("<div class='content-wrapper'></div>");

@@ -10,20 +10,17 @@ namespace BusinessLayer.HousekeepingManager
 {
     public class ProductManager : BusinessManager<Product>, IBusinessManager
     {
-        public void SaveRecord(object formData, bool isJSON)
+        public void SaveRecord(object formData)
         {
-            if (!isJSON)
-            {
-                Product obj = Create(formData);
-				Product rec = Helper.GetEntity<Product>(obj);
+            Product obj = Create(formData);
+            Product rec = Helper.GetEntity<Product>(obj);
 
-                RepositoryManager<Product>.SaveRecord(rec, rec.PK_ProductID != 0);
-            }
+            RepositoryManager<Product>.SaveRecord(rec, rec.PK_ProductID != 0);
         }
 
         public object GetRecord(string recordKeyJson)
         {
-            Product record = Newtonsoft.Json.JsonConvert.DeserializeObject<Product>(recordKeyJson);
+            Product record = GetEntity<Product>(recordKeyJson);
 
             return RepositoryManager<Product>.GetRecord(record.PK_ProductID);
         }

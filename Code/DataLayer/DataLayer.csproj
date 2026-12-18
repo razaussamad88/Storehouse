@@ -78,6 +78,8 @@
     <Compile Include="ExtendedBusinessObject\RecordIdentity.cs" />
     <Compile Include="ExtendedBusinessObject\VendorInvoice.cs" />
     <Compile Include="ExtendedBusinessObject\VendorOrder.cs" />
+    <Compile Include="ExtendedBusinessObject\Product.cs" />
+    <Compile Include="ExtendedBusinessObject\Supplier.cs" />
     <Compile Include="GeneralLedgerAccount.cs">
       <DependentUpon>SystemModel.tt</DependentUpon>
     </Compile>

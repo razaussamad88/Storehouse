@@ -7,13 +7,16 @@
     foreach (var item in Model)
     {
         //HiddenFields
-        if (item.Value.GetType().Name.Equals("String"))
+        if (item.Value != null)
         {
-            @Html.Hidden(item.Key, (string)item.Value)
-        }
-        else
-        {
-            @Html.Hidden(item.Key, (int)item.Value)
+            if (item.Value.GetType().Name.Equals("String"))
+            {
+                @Html.Hidden(item.Key, (string)item.Value)
+            }
+            else
+            {
+                @Html.Hidden(item.Key, (int)item.Value)
+            }
         }
     }
 

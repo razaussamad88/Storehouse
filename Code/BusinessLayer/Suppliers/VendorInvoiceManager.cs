@@ -11,24 +11,22 @@ namespace BusinessLayer.Suppliers
     {
         public void UpdateStatus(object keyValue)
         {
-            var tmp = JsonConvert.DeserializeObject(keyValue.ToString(), typeof(List<DocumentStatus>));
-            List<DocumentStatus> docStatus = tmp as List<DocumentStatus>;
-            VendorInvoice rec = null;
+            List<DocumentStatus> docStatus = GetEntity<List<DocumentStatus>>(keyValue);
+            VendorInvoice record = null;
 
             foreach (DocumentStatus doc in docStatus)
             {
-                rec = GetRecord(doc.DocID) as VendorInvoice;
-                Document.Receive(rec);
+                record = GetRecord(doc.DocID) as VendorInvoice;
+                Document.Receive(record);
+                RecordIdentity(record);
 
-                RepositoryManager<VendorInvoice>.SaveRecord(rec, () => { return UpdateParent(rec); });
+                RepositoryManager<VendorInvoice>.SaveRecord(record, () => { return UpdateParentStatus<VendorOrder>(record.FK_VendorOrderID); });
             }
         }
 
         private VendorInvoice GetConcereteRecord(object formData, bool doAutoProceessed = true)
         {
-            VendorInvoice parsedObj = JsonConvert.DeserializeObject(formData.ToString(), typeof(VendorInvoice)) as VendorInvoice;
-            //Temp.SampleJSON();
-
+            VendorInvoice parsedObj = GetEntity(formData);
             VendorInvoice obj = Helper.SetKeys(parsedObj) as VendorInvoice;
             RecordIdentity(obj);
             RecordIdentity(obj.VendorInvoiceDetail);
@@ -52,47 +50,41 @@ namespace BusinessLayer.Suppliers
             if (record.PK_VendorInvoiceID == 0)
             {
                 if (record.EnmDocStatus == (int)Enumerations.EDocumentStatus.Saved)
-                    RepositoryManager<VendorInvoice>.InsertTables(record, () => { return UpdateParent(record, true); });
+                    RepositoryManager<VendorInvoice>.InsertTables(record, () => { return UpdateParentStatus<VendorOrder>(record.FK_VendorOrderID, true); });
                 else
-                    RepositoryManager<VendorInvoice>.InsertTables(record, () => { return UpdateParent(record); });
+                    RepositoryManager<VendorInvoice>.InsertTables(record, () => { return UpdateParentStatus<VendorOrder>(record.FK_VendorOrderID); });
             }
             else
             {
-                SupplierRepository.UpdateTables(record, true, () => { return UpdateParent(record); });
+                if (record.EnmDocStatus == (int)Enumerations.EDocumentStatus.Saved)
+                    SupplierRepository.UpdateTables(record, true, () => { return UpdateParentStatus<VendorOrder>(record.FK_VendorOrderID, true); });
+                else
+                    SupplierRepository.UpdateTables(record, true, () => { return UpdateParentStatus<VendorOrder>(record.FK_VendorOrderID); });
             }
-        }
-
-        private string UpdateParent(VendorInvoice record, bool inProcess = false)
-        {
-            string relVal = String.Empty;
-
-            relVal = String.Format("Update VendorOrder Set EnmDocStatus={0}, InProcess={1} Where PK_VendorOrderID={2}",
-                        (int)Enumerations.EDocumentStatus.Completed, inProcess ? 1 : 0, record.FK_VendorOrderID
-                        );
-
-            return relVal;
         }
 
         public object GetRecord(int recordKey, RecordPage page = null)
         {
-            if (page == null)
-            {
-                page = new RecordPage() { PageIndex = -1 };
-            }
+            if (page == null) { page = new RecordPage(); }
 
-            VendorInvoice vo = RepositoryManager<VendorInvoice>.GetRecord(recordKey);
-            vo.vwVendorInvoiceDetail = SupplierRepository.GetVIDetailRecord(recordKey, page.PageIndex, out page.TotalRecord);
-            vo.MarkHiddenField();
+            VendorInvoice obj = (recordKey > 0) ? RepositoryManager<VendorInvoice>.GetRecord(recordKey) : new VendorInvoice();
+            obj.vwVendorInvoiceDetail = SupplierRepository.GetVIDetailRecord(recordKey, page.PageIndex, out page.TotalRecord);
 
-            return vo;
+            if (recordKey > 0)
+                obj.MarkHiddenField();
+
+            return obj;
         }
 
         public object GetVORecord(int recordKey, RecordPage page)
         {
-            VendorOrder vo = RepositoryManager<VendorOrder>.GetRecord(recordKey);
-            vo.vwVendorOrderDetail = SupplierRepository.GetVODetailRecord(recordKey, page.PageIndex, out page.TotalRecord);
+            VendorOrder obj = (recordKey > 0) ? RepositoryManager<VendorOrder>.GetRecord(recordKey) : new VendorOrder();
+            obj.vwVendorOrderDetail = SupplierRepository.GetVODetailRecord(recordKey, page.PageIndex, out page.TotalRecord);
 
-            return vo;
+            if (recordKey > 0)
+                obj.MarkHiddenField();
+
+            return obj;
         }
 
         public void ListRecords(RecordPage page)

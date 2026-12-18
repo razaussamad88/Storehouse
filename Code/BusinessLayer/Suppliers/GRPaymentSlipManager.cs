@@ -18,8 +18,9 @@ namespace BusinessLayer.Suppliers
             {
                 record = GetRecord(doc.DocID) as GoodsReceivedPaymentSlip;
                 Document.Issue(record);
+                RecordIdentity(record);
 
-                RepositoryManager<GoodsReceivedPaymentSlip>.SaveRecord(record, () => { return UpdateParent(record); });
+                RepositoryManager<GoodsReceivedPaymentSlip>.SaveRecord(record, () => { return UpdateParentStatus<GoodsReceiptNote>(record.FK_GoodsReceiptNoteID); });
             }
         }
 
@@ -30,14 +31,19 @@ namespace BusinessLayer.Suppliers
             if (record.PK_GoodsReceivedPaymentSlipID == 0)
             {
                 if (record.EnmDocStatus == (int)Enumerations.EDocumentStatus.Saved)
-                    RepositoryManager<GoodsReceivedPaymentSlip>.SaveRecord(record, false, () => { return UpdateParent(record, true); });
+                    RepositoryManager<GoodsReceivedPaymentSlip>.SaveRecord(record, false, () => { return UpdateParentStatus<GoodsReceiptNote>(record.FK_GoodsReceiptNoteID, true); });
                 else
-                    RepositoryManager<GoodsReceivedPaymentSlip>.SaveRecord(record, false, () => { return UpdateParent(record); });
+                    RepositoryManager<GoodsReceivedPaymentSlip>.SaveRecord(record, false, () => { return UpdateParentStatus<GoodsReceiptNote>(record.FK_GoodsReceiptNoteID); });
             }
             else
-                RepositoryManager<GoodsReceivedPaymentSlip>.SaveRecord(record, () => { return UpdateParent(record); });
+            {
+                if (record.EnmDocStatus == (int)Enumerations.EDocumentStatus.Saved)
+                    RepositoryManager<GoodsReceivedPaymentSlip>.SaveRecord(record, () => { return UpdateParentStatus<GoodsReceiptNote>(record.FK_GoodsReceiptNoteID, true); });
+                else
+                    RepositoryManager<GoodsReceivedPaymentSlip>.SaveRecord(record, () => { return UpdateParentStatus<GoodsReceiptNote>(record.FK_GoodsReceiptNoteID); });
+            }
         }
-
+		
         private string UpdateParent(GoodsReceivedPaymentSlip record, bool inProcess = false)
         {
             string relVal = String.Empty;
@@ -55,23 +61,26 @@ namespace BusinessLayer.Suppliers
 
         public object GetRecord(int recordKey, RecordPage page = null)
         {
-            if (page == null)
-            {
-                page = new RecordPage() { PageIndex = -1 };
-            }
+            if (page == null) { page = new RecordPage(); }
 
-            GoodsReceivedPaymentSlip grps = RepositoryManager<GoodsReceivedPaymentSlip>.GetRecord(recordKey);
-            grps.vwGoodsReceivedPaymentSlipDetail = SupplierRepository.GetGRPSDetailRecord(recordKey, page.PageIndex, out page.TotalRecord);
+            GoodsReceivedPaymentSlip obj = (recordKey > 0) ? RepositoryManager<GoodsReceivedPaymentSlip>.GetRecord(recordKey) : new GoodsReceivedPaymentSlip();
+            obj.vwGoodsReceivedPaymentSlipDetail = SupplierRepository.GetGRPSDetailRecord(recordKey, page.PageIndex, out page.TotalRecord);
 
-            return grps;
+            if (recordKey > 0)
+                obj.MarkHiddenField();
+
+            return obj;
         }
 
         public object GetGRNRecord(int recordKey, RecordPage page)
         {
-            GoodsReceiptNote grn = RepositoryManager<GoodsReceiptNote>.GetRecord(recordKey);
-            grn.vwGoodsReceiptNoteDetail = SupplierRepository.GetGRNDetailRecord(recordKey, page.PageIndex, out page.TotalRecord);
+            GoodsReceiptNote obj = (recordKey > 0) ? RepositoryManager<GoodsReceiptNote>.GetRecord(recordKey) : new GoodsReceiptNote();
+            obj.vwGoodsReceiptNoteDetail = SupplierRepository.GetGRNDetailRecord(recordKey, page.PageIndex, out page.TotalRecord);
 
-            return grn;
+            if (recordKey > 0)
+                obj.MarkHiddenField();
+
+            return obj;
         }
 
         public void ListRecords(RecordPage page)

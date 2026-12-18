@@ -63,19 +63,21 @@ namespace DejaVu.Areas.Suppliers.Controllers
 
         public ActionResult List()
         {
-            RecordPage page = new RecordPage();
-
             try
             {
-                page.PageIndex = WebAppHelper.GetPageIndex(Request[Global.DEFAULT_GRID_PAGE_PARAM]);
-
-                BusinessManager.ListRecords(page);
-                InitView(EViewType.List, "Vendor Orders", page.TotalRecord);
+                pageRecord.PageIndex = WebAppHelper.GetPageIndex(Request[Global.DEFAULT_GRID_PAGE_PARAM]);
+                BusinessManager.ListRecords(pageRecord);
             }
             catch (Exception ex)
-            { }
+            {
 
-            return View(page.Records);
+            }
+            finally
+            {
+                InitView(EViewType.List);
+            }
+
+            return View(pageRecord.Records);
         }
 
         public ActionResult Search(object obj)
@@ -96,24 +98,24 @@ namespace DejaVu.Areas.Suppliers.Controllers
         public ActionResult Form(string key)
         {
             object obj = null;
-            RecordPage page = new RecordPage();
+            int iKey = Convert.ToInt32(key);
 
             try
             {
-                if (!String.IsNullOrEmpty(key))
-                {
-                    page.PageIndex = WebAppHelper.GetPageIndex(Request[Global.DEFAULT_GRID_PAGE_PARAM]);
-
-                    InitView(EViewType.Add, "Vendor Order Detail");
-                    obj = BusinessManager.GetRecord(Int32.Parse(key), page);
-                }
-                else
-                {
-                    InitView(EViewType.Add, "Create Vendor Order");
-                }
+                pageRecord.PageIndex = WebAppHelper.GetPageIndex(Request[Global.DEFAULT_GRID_PAGE_PARAM]);
+                obj = BusinessManager.GetRecord(iKey, pageRecord);
             }
             catch (Exception ex)
-            { }
+            {
+
+            }
+            finally
+            {
+                if (iKey == 0)
+                    InitView(EViewType.Create);
+                else
+                    InitView(EViewType.Edit);
+            }
 
             return View(obj);
         }

@@ -80,6 +80,7 @@
           <Property Name="FK_VendorOrderID" Type="int" Nullable="false" />
           <Property Name="MessageText" Type="varchar(max)" />
           <Property Name="FK_MessageTemplateID" Type="int" />
+          <Property Name="FK_VendorInvoiceID" Type="int" />
         </EntityType>
         <EntityType Name="GoodsReceiptNoteDetail">
           <Key>
@@ -580,6 +581,18 @@ warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have 
             </Principal>
             <Dependent Role="GoodsReceiptNote">
               <PropertyRef Name="FK_IssuedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GoodsReceiptNote_VendorInvoice">
+          <End Role="VendorInvoice" Type="Self.VendorInvoice" Multiplicity="0..1" />
+          <End Role="GoodsReceiptNote" Type="Self.GoodsReceiptNote" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VendorInvoice">
+              <PropertyRef Name="PK_VendorInvoiceID" />
+            </Principal>
+            <Dependent Role="GoodsReceiptNote">
+              <PropertyRef Name="FK_VendorInvoiceID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -1166,6 +1179,10 @@ warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have 
             <End Role="SysUser" EntitySet="SysUser" />
             <End Role="GoodsReceiptNote" EntitySet="GoodsReceiptNote" />
           </AssociationSet>
+          <AssociationSet Name="FK_GoodsReceiptNote_VendorInvoice" Association="Self.FK_GoodsReceiptNote_VendorInvoice">
+            <End Role="VendorInvoice" EntitySet="VendorInvoice" />
+            <End Role="GoodsReceiptNote" EntitySet="GoodsReceiptNote" />
+          </AssociationSet>
           <AssociationSet Name="FK_GoodsReceiptNote_VendorOrder" Association="Self.FK_GoodsReceiptNote_VendorOrder">
             <End Role="VendorOrder" EntitySet="VendorOrder" />
             <End Role="GoodsReceiptNote" EntitySet="GoodsReceiptNote" />
@@ -1397,6 +1414,8 @@ warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have 
           <NavigationProperty Name="GoodsReceiptNoteDetail" Relationship="Self.FK_GoodsReceiptNoteDetail_GoodsReceiptNote" FromRole="GoodsReceiptNote" ToRole="GoodsReceiptNoteDetail" />
           <NavigationProperty Name="PurchaseReturn" Relationship="Self.FK_PurchaseReturn_GoodsReceiptNote" FromRole="GoodsReceiptNote" ToRole="PurchaseReturn" />
           <NavigationProperty Name="GoodsReceivedPaymentSlip" Relationship="SystemContextModel.FK_GoodsReceivedPaymentSlip_GoodsReceivedPaymentSlip" FromRole="GoodsReceiptNote" ToRole="GoodsReceivedPaymentSlip" />
+          <Property Name="FK_VendorInvoiceID" Type="Int32" />
+          <NavigationProperty Name="VendorInvoice" Relationship="SystemContextModel.FK_GoodsReceiptNote_VendorInvoice" FromRole="GoodsReceiptNote" ToRole="VendorInvoice" />
         </EntityType>
         <EntityType Name="GoodsReceiptNoteDetail">
           <Key>
@@ -1573,6 +1592,7 @@ warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have 
           <NavigationProperty Name="SysUser" Relationship="Self.FK_VendorInvoice_SysUser" FromRole="VendorInvoice" ToRole="SysUser" />
           <NavigationProperty Name="VendorOrder" Relationship="Self.FK_VendorInvoice_VendorOrder" FromRole="VendorInvoice" ToRole="VendorOrder" />
           <NavigationProperty Name="VendorInvoiceDetail" Relationship="Self.FK_VendorInvoiceDetail_VendorInvoice" FromRole="VendorInvoice" ToRole="VendorInvoiceDetail" />
+          <NavigationProperty Name="GoodsReceiptNote" Relationship="SystemContextModel.FK_GoodsReceiptNote_VendorInvoice" FromRole="VendorInvoice" ToRole="GoodsReceiptNote" />
         </EntityType>
         <EntityType Name="VendorInvoiceDetail">
           <Key>
@@ -2203,6 +2223,10 @@ warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have 
           <EntitySet Name="vwGoodsReceiptNoteDetail" EntityType="SystemContextModel.vwGoodsReceiptNoteDetail" />
           <EntitySet Name="vwGoodsReceivedPaymentSlip" EntityType="SystemContextModel.vwGoodsReceivedPaymentSlip" />
           <EntitySet Name="vwGoodsReceivedPaymentSlipDetail" EntityType="SystemContextModel.vwGoodsReceivedPaymentSlipDetail" />
+          <AssociationSet Name="FK_GoodsReceiptNote_VendorInvoice" Association="SystemContextModel.FK_GoodsReceiptNote_VendorInvoice">
+            <End Role="VendorInvoice" EntitySet="VendorInvoice" />
+            <End Role="GoodsReceiptNote" EntitySet="GoodsReceiptNote" />
+          </AssociationSet>
         </EntityContainer>
         <EntityType Name="vwGoodsReceiptNote">
           <Key>
@@ -2526,6 +2550,18 @@ warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have 
           <Property Name="ProductCode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
           <Property Name="GRNCode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
         </EntityType>
+        <Association Name="FK_GoodsReceiptNote_VendorInvoice">
+          <End Type="SystemContextModel.VendorInvoice" Role="VendorInvoice" Multiplicity="0..1" />
+          <End Type="SystemContextModel.GoodsReceiptNote" Role="GoodsReceiptNote" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VendorInvoice">
+              <PropertyRef Name="PK_VendorInvoiceID" />
+            </Principal>
+            <Dependent Role="GoodsReceiptNote">
+              <PropertyRef Name="FK_VendorInvoiceID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -2602,6 +2638,7 @@ warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have 
           <EntitySetMapping Name="GoodsReceiptNote">
             <EntityTypeMapping TypeName="SystemContextModel.GoodsReceiptNote">
               <MappingFragment StoreEntitySet="GoodsReceiptNote">
+                <ScalarProperty Name="FK_VendorInvoiceID" ColumnName="FK_VendorInvoiceID" />
                 <ScalarProperty Name="PK_GoodsReceiptNoteID" ColumnName="PK_GoodsReceiptNoteID" />
                 <ScalarProperty Name="Code" ColumnName="Code" />
                 <ScalarProperty Name="FK_BuyingLotID" ColumnName="FK_BuyingLotID" />

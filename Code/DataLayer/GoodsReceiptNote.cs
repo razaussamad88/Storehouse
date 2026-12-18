@@ -32,6 +32,7 @@ namespace DataLayer
         public int FK_VendorOrderID { get; set; }
         public string MessageText { get; set; }
         public Nullable<int> FK_MessageTemplateID { get; set; }
+        public Nullable<int> FK_VendorInvoiceID { get; set; }
     
         public virtual BuyingLot BuyingLot { get; set; }
         public virtual EnumerationValue EnumerationValue { get; set; }
@@ -44,5 +45,6 @@ namespace DataLayer
         public virtual ICollection<PurchaseReturn> PurchaseReturn { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<GoodsReceivedPaymentSlip> GoodsReceivedPaymentSlip { get; set; }
+        public virtual VendorInvoice VendorInvoice { get; set; }
     }
 }

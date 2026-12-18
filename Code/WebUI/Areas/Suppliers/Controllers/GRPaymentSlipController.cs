@@ -62,19 +62,21 @@ namespace DejaVu.Areas.Suppliers.Controllers
 
         public ActionResult List()
         {
-            RecordPage page = new RecordPage();
-
             try
             {
-                page.PageIndex = WebAppHelper.GetPageIndex(Request[Global.DEFAULT_GRID_PAGE_PARAM]);
-
-                BusinessManager.ListRecords(page);
-                InitView(EViewType.List, PageTitle.GetPageTitle(_mCurrentModuleName));
+                pageRecord.PageIndex = WebAppHelper.GetPageIndex(Request[Global.DEFAULT_GRID_PAGE_PARAM]);
+                BusinessManager.ListRecords(pageRecord);
             }
             catch (Exception ex)
-            { }
+            {
 
-            return View(page.Records);
+            }
+            finally
+            {
+                InitView(EViewType.List);
+            }
+
+            return View(pageRecord.Records);
         }
 
         public ActionResult Search(object obj)
@@ -95,24 +97,22 @@ namespace DejaVu.Areas.Suppliers.Controllers
         public ActionResult AddForm(string key)
         {
             object obj = null;
-            RecordPage page = new RecordPage();
 
             try
             {
-                page.PageIndex = WebAppHelper.GetPageIndex(Request[Global.DEFAULT_GRID_PAGE_PARAM]);
+                int iKey = Convert.ToInt32(key);
+                pageRecord.PageIndex = WebAppHelper.GetPageIndex(Request[Global.DEFAULT_GRID_PAGE_PARAM]);
 
-                // it is GRN ID
-                if (!String.IsNullOrEmpty(key))
-                {
-                    int iKey = Int32.Parse(key);
-                    obj = BusinessManager.GetGRNRecord(iKey, page);
-                }
-
-                InitView(EViewType.Create, PageTitle.GetPageTitle(_mCurrentModuleName));
-
+                obj = BusinessManager.GetGRNRecord(iKey, pageRecord);
             }
             catch (Exception ex)
-            { }
+            {
+
+            }
+            finally
+            {
+                InitView(EViewType.Create);
+            }
 
             return View(obj);
         }
@@ -120,23 +120,22 @@ namespace DejaVu.Areas.Suppliers.Controllers
         public ActionResult EditForm(string key)
         {
             object obj = null;
-            RecordPage page = new RecordPage();
 
             try
             {
-                page.PageIndex = WebAppHelper.GetPageIndex(Request[Global.DEFAULT_GRID_PAGE_PARAM]);
+                int iKey = Convert.ToInt32(key);
+                pageRecord.PageIndex = WebAppHelper.GetPageIndex(Request[Global.DEFAULT_GRID_PAGE_PARAM]);
 
-                // it is GRN_ID                
-                if (!String.IsNullOrEmpty(key))
-                {
-                    int iKey = Int32.Parse(key);
-                    obj = BusinessManager.GetRecord(iKey, page);
-
-                    InitView(EViewType.Edit, PageTitle.GetPageTitle(_mCurrentModuleName));
-                }
+                obj = BusinessManager.GetRecord(iKey, pageRecord);
             }
             catch (Exception ex)
-            { }
+            {
+
+            }
+            finally
+            {
+                InitView(EViewType.Edit);
+            }
 
             return View(obj);
         }

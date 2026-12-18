@@ -26,15 +26,14 @@
         URL = @Url.Action("AddForm"),
         Issue = true
     });
-
-    @Html.Hidden("selectedRows");
 }
 
 
 <!-- ===========================================================
      ***** MVC GRID ********************************************  -->
 <div class="table-list form">
-    @Html.Grid(Model).Named("pageGrid").Columns(columns =>
+    @Html.Grid(Model).Named("pageGrid").Columns(
+    columns =>
     {
         // Select
         columns.Add().Encoded(false).Sanitized(false).SetWidth(30).RenderValueAs(o => Html.CheckBox("chbxSelectRow", false));
@@ -44,11 +43,15 @@
                 .Sanitized(false).Encoded(false)
                 .RenderValueAs(c => WebAppHelper.GetChildLink(c.Code, Url.Action("EditForm") + "/" + c.PK_GoodsReceiptNoteID));
 
-        //columns.Add(c => c.Amount).Titled("Amount");
+
+        // MAX. UPTO 8 COLUMNS -------------------------------------------
         columns.Add(c => c.LotNumber).Titled("Lot No.");
-        columns.Add(c => c.IssuerName).Titled("Issuer");
-        columns.Add(c => c.DocStatus).Titled("Doc Status");
-        columns.Add(c => c.IssuedDate).Titled("Issued Date");
+        columns.Add(c => c.VOCode).Titled("V.Code");
+        columns.Add(c => c.Amount).Titled("Amount");
+        columns.Add(c => c.SupplierName).Titled("Supplier");
+        columns.Add(c => c.DocStatus).Titled("Status");
+        columns.Add(c => c.Issuer).Titled("Issuer");
+        columns.Add(c => c.IssuedDate).Titled("Issued");
 
     }).WithPaging(Global.DEFAULT_PAGE_SIZE);
 </div>
@@ -61,10 +64,11 @@
 @section Scripts {
     <script src="~/Scripts/gridmvc.min.js"></script>
     <script src="~/Scripts/Custom/HelperFormPage.js"></script>
-    <script src="~/Scripts/Custom/Common.js"></script>
 
     <script type="text/javascript">
         var QUICK_PROCESS_POST_URL = '@Url.Action("UpdateStatus")';
+        //__SelectionGrid = pageGrids.pageGrid;
+        __SelectionGrid = $('.grid-mvc').gridmvc();
 
         function createDocStatusJSON() {
             var statusList = [];
@@ -81,4 +85,6 @@
             return eventArg.row.PK_GoodsReceiptNoteID;
         }
     </script>
+
+    <script src="~/Scripts/Custom/Common.js"></script>
 }

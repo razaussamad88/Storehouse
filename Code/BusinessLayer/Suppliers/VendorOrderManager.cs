@@ -10,20 +10,19 @@ namespace BusinessLayer.Suppliers
     {
         public void UpdateStatus(object keyValue)
         {
-            var tmp = JsonConvert.DeserializeObject(keyValue.ToString(), typeof(List<DocumentStatus>));
-            List<DocumentStatus> docStatus = tmp as List<DocumentStatus>;
-            VendorOrder rec = null;
+            List<DocumentStatus> docStatus = GetEntity<List<DocumentStatus>>(keyValue);
+            VendorOrder record = null;
 
             foreach (DocumentStatus doc in docStatus)
             {
-                rec = GetRecord(doc.DocID) as VendorOrder;
-                Document.Issue(rec);
+                record = GetRecord(doc.DocID) as VendorOrder;
+                Document.Issue(record);
+                RecordIdentity(record);
 
-                RepositoryManager<VendorOrder>.SaveRecord(rec, true);
+                RepositoryManager<VendorOrder>.SaveRecord(record, true);
             }
         }
-
-        private VendorOrder GetConcereteRecord(object formData, bool doAutoProceessed)
+        private VendorOrder GetConcereteRecord(object formData, bool doAutoProceessed = true)
         {
             VendorOrder parsedObj = JsonConvert.DeserializeObject(formData.ToString(), typeof(VendorOrder)) as VendorOrder;
             //Temp.SampleJSON();
@@ -43,28 +42,32 @@ namespace BusinessLayer.Suppliers
 
             return obj;
         }
-		
+
+
         public void PersistRecord(object formData, bool doAutoProceessed = false)
         {
             VendorOrder record = GetConcereteRecord(formData, doAutoProceessed);
 
+            // only self table (VendorOrder), requires to update / insert
             if (record.PK_VendorOrderID == 0)
+            {
                 RepositoryManager<VendorOrder>.InsertTables(record);
+            }
             else
-                SupplierRepository.UpdateTables(record);
+            {
+                SupplierRepository.UpdateTables(record, true);
+            }
         }
 
         public object GetRecord(int recordKey, RecordPage page = null)
         {
-            if (page == null)
-            {
-                page = new RecordPage() { PageIndex = -1 };
-            }
+            if (page == null) { page = new RecordPage(); }
 
-            VendorOrder vo = RepositoryManager<VendorOrder>.GetRecord(recordKey);
-            vo.vwVendorOrderDetail = SupplierRepository.GetVODetailRecord(recordKey, page.PageIndex, out page.TotalRecord);
+            VendorOrder obj = (recordKey > 0) ? RepositoryManager<VendorOrder>.GetRecord(recordKey) : new VendorOrder();
+            obj.vwVendorOrderDetail = SupplierRepository.GetVODetailRecord(recordKey, page.PageIndex, out page.TotalRecord);
+            obj.MarkHiddenField();
 
-            return vo;
+            return obj;
         }
 
         public void ListRecords(RecordPage page)

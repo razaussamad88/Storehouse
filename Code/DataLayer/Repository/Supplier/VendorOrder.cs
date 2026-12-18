@@ -42,6 +42,7 @@ namespace DataLayer.Repository
                     else
                     {
                         list = (from x in _context
+                                orderby x.IssueDate descending
                                 select x)
                                 .AsNoTracking()
                                 //.OrderBy(x => x.PK_VendorOrderID)
@@ -84,6 +85,7 @@ namespace DataLayer.Repository
                             where x.FK_VendorOrderID == key
                             select x)
                             .AsNoTracking()
+                            .DefaultIfEmpty()
                             .ToList();
                 }
                 catch (Exception ex)

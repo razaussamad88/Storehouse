@@ -62,19 +62,21 @@ namespace DejaVu.Areas.Suppliers.Controllers
 
         public ActionResult List()
         {
-            RecordPage page = new RecordPage();
-
             try
             {
-                page.PageIndex = WebAppHelper.GetPageIndex(Request[Global.DEFAULT_GRID_PAGE_PARAM]);
-
-                BusinessManager.ListRecords(page);
-                InitView(EViewType.List, "Goods Receipt Note");
+                pageRecord.PageIndex = WebAppHelper.GetPageIndex(Request[Global.DEFAULT_GRID_PAGE_PARAM]);
+                BusinessManager.ListRecords(pageRecord);
             }
             catch (Exception ex)
-            { }
+            {
 
-            return View(page.Records);
+            }
+            finally
+            {
+                InitView(EViewType.List);
+            }
+
+            return View(pageRecord.Records);
         }
 
         public ActionResult Search(object obj)
@@ -95,24 +97,22 @@ namespace DejaVu.Areas.Suppliers.Controllers
         public ActionResult AddForm(string key)
         {
             object obj = null;
-            RecordPage page = new RecordPage();
 
             try
             {
-                page.PageIndex = WebAppHelper.GetPageIndex(Request[Global.DEFAULT_GRID_PAGE_PARAM]);
+                int iKey = Convert.ToInt32(key);
+                pageRecord.PageIndex = WebAppHelper.GetPageIndex(Request[Global.DEFAULT_GRID_PAGE_PARAM]);
 
-                // it is VENDOR_INVOICE_ID
-                if (!String.IsNullOrEmpty(key))
-                {
-                    int iKey = Int32.Parse(key);
-                    obj = BusinessManager.GetVIRecord(iKey, page);
-                }
-
-                InitView(EViewType.Add, "Create Goods Receipt Note");
-
+                obj = BusinessManager.GetVIRecord(iKey, pageRecord);
             }
             catch (Exception ex)
-            { }
+            {
+
+            }
+            finally
+            {
+                InitView(EViewType.Create);
+            }
 
             return View(obj);
         }
@@ -120,23 +120,22 @@ namespace DejaVu.Areas.Suppliers.Controllers
         public ActionResult EditForm(string key)
         {
             object obj = null;
-            RecordPage page = new RecordPage();
 
             try
             {
-                page.PageIndex = WebAppHelper.GetPageIndex(Request[Global.DEFAULT_GRID_PAGE_PARAM]);
+                int iKey = Convert.ToInt32(key);
+                pageRecord.PageIndex = WebAppHelper.GetPageIndex(Request[Global.DEFAULT_GRID_PAGE_PARAM]);
 
-                // it is VENDOR_INVOICE_ID                
-                if (!String.IsNullOrEmpty(key))
-                {
-                    int iKey = Int32.Parse(key);
-                    obj = BusinessManager.GetRecord(iKey, page);
-
-                    InitView(EViewType.Add, " Goods Receipt Note Detail");
-                }
+                obj = BusinessManager.GetRecord(iKey, pageRecord);
             }
             catch (Exception ex)
-            { }
+            {
+
+            }
+            finally
+            {
+                InitView(EViewType.Edit);
+            }
 
             return View(obj);
         }

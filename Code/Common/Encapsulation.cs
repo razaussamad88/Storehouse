@@ -61,4 +61,15 @@ namespace Common
         public string FieldName;
         public string HeaderText;
     }
+
+    public class HtmlPageControl
+    {
+        public HtmlControlType FieldType;
+        public string FieldName;
+        public string HeaderText;
+        public object Value;
+        public Type DataSource;
+        public bool IsBind = false;
+        public Enumerations.EDocumentStatus DocStatus;
+    }
 }

@@ -368,6 +368,7 @@
     <Content Include="Views\Home\GetSuppliers.cshtml" />
     <Content Include="Views\Home\_AjaxGridCtrl.cshtml" />
     <Content Include="Views\Shared\Components\Page\_PageHiddenFields.cshtml" />
+    <Content Include="Views\Shared\Components\Page\_PageHeaderPanel.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\BusinessLayer\BusinessLayer.csproj">

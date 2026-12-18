@@ -1,9 +1,7 @@
 ﻿
 using Common;
-using GridMvc.Columns;
 using System;
 using System.Collections.Generic;
-using System.Linq.Expressions;
 using System.Text;
 using System.Web.Mvc;
 
@@ -43,8 +41,6 @@ namespace DejaVu.Common
 
         public static string GetChildLink(string code, string jsMethod, string param)
         {
-            //string tmp = MvcHtmlString.Create(String.Format("<a href='javascript:{0}({1})'>{2}</a>", jsMethod, param, code)).ToHtmlString();
-
             string tmp = MvcHtmlString.Create(String.Format("<a href='javascript:{0}({1})'>{2}</a>", jsMethod, param, code)).ToHtmlString();
 
             return tmp;
@@ -110,31 +106,61 @@ namespace DejaVu.Common
             return htmlCtrl;
         }
 
-        public static IEnumerable<SelectListItem> GetDataCombo(Type columnDataEntityType, Enumerations.EDocumentStatus docStatus = Enumerations.EDocumentStatus.None)
+        public static object GetDataComboText(Type columnDataEntityType, object selectedValue)
+        {
+            IEnumerable<object> tmp = BusinessLayer.DirectAccess.GetDataCombo(columnDataEntityType, Enumerations.EDocumentStatus.None, selectedValue);
+            object retVal = String.Empty;
+
+            if (tmp != null)
+            {
+                List<ComboItem> itm = (tmp as List<ComboItem>);
+                //retVal = itm.Count > 0 ? itm[0].Code : "No Record!";
+                retVal = itm.Count > 0 ? itm[0].Code : " ";
+            }
+
+            return retVal;
+        }
+
+        public static IEnumerable<SelectListItem> GetDataCombo(Type columnDataEntityType, Enumerations.EDocumentStatus docStatus = Enumerations.EDocumentStatus.None, object selectedValue = null)
         {
             dynamic items = BusinessLayer.DirectAccess.GetDataCombo(columnDataEntityType, docStatus);
             List<SelectListItem> list = new List<SelectListItem>();
 
-            list.Add(new SelectListItem() { Value = "-1", Text = "- Select -", Disabled = true, Selected = true });
+            list.Add(new SelectListItem() { Value = "0", Text = "- Select -", Disabled = true, Selected = true });
 
             foreach (var item in items)
             {
-                list.Add(new SelectListItem() { Value = Convert.ToString(item.Id), Text = Convert.ToString(item.Code) });
+                list.Add(new SelectListItem() { Value = Convert.ToString(item.Id), Text = Convert.ToString(item.Code), Selected = (selectedValue != null && selectedValue.Equals(item.Id)) });
             }
 
             return list;
         }
 
-        public static IEnumerable<SelectListItem> GetEnumCombo(EnumerationComboList enumId)
+        public static string GetEnumComboText(int enumId)
         {
-            dynamic items = BusinessLayer.DirectAccess.GetEnumCombo((int)enumId);
+            IEnumerable<object> tmp = BusinessLayer.DirectAccess.GetEnumCombo(enumId);
+            string retVal = String.Empty;
+
+            if (tmp != null)
+            {
+                List<ComboItem> itm = (tmp as List<ComboItem>);
+                //retVal = itm.Count > 0 ? itm[0].Code : "No Record!";
+                retVal = itm.Count > 0 ? itm[0].Code : " ";
+            }
+
+            return retVal;
+        }
+
+        public static IEnumerable<SelectListItem> GetEnumCombo(EnumerationComboList enumList, int enumId = -1)
+        {
+            dynamic items = BusinessLayer.DirectAccess.GetEnumCombo((int)enumList);
             List<SelectListItem> list = new List<SelectListItem>();
 
-            list.Add(new SelectListItem() { Value = "-1", Text = "- Creating -", Disabled = true, Selected = true });
+            list.Add(new SelectListItem() { Value = "0", Text = "- Creating -", Disabled = true, Selected = true });
 
             foreach (var item in items)
             {
-                list.Add(new SelectListItem() { Value = Convert.ToString(item.Id), Text = Convert.ToString(item.Code) });
+                list.Add(new SelectListItem() { Value = Convert.ToString(item.Id), Text = Convert.ToString(item.Code), Selected = (enumId != -1 && enumId == item.Id) });
             }
 
             return list;

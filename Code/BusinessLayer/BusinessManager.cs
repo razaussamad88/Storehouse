@@ -1,4 +1,5 @@
 ﻿using Common;
+using DataLayer;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -10,6 +11,7 @@ namespace BusinessLayer
         private static DocumentManager _mDocumentManager;
         private static object locker = new object();
         protected const int PAGE_SIZE = Global.DEFAULT_PAGE_SIZE;
+        protected event SubMethodHandler CallbackHandler = null;
 
         protected DocumentManager Document
         {
@@ -35,23 +37,29 @@ namespace BusinessLayer
             // is List
             if (!record.GetType().IsGenericType)
             {
-                rec.CreatedOn = DateTime.Now;
-                rec.UpdatedOn = DateTime.Now;
-                rec.CreatedBy = 1;
-                rec.UpdatedBy = 1;
+                _RecordIdentity(record);
             }
             else
             {
                 foreach (dynamic r in rec)
                 {
-                    r.CreatedOn = DateTime.Now;
-                    r.UpdatedOn = DateTime.Now;
-                    r.CreatedBy = 1;
-                    r.UpdatedBy = 1;
+                    _RecordIdentity(r);
                 }
             }
 
             return rec;
+        }
+
+        private static void _RecordIdentity(dynamic record)
+        {
+            if (Convert.ToDateTime(record.CreatedOn) == DateTime.MinValue)
+            {
+                record.CreatedOn = DateTime.Now;
+                record.CreatedBy = 1;
+            }
+
+            record.UpdatedOn = DateTime.Now;
+            record.UpdatedBy = 1;
         }
 
         protected T GetEntity(object jsonObject)
@@ -62,6 +70,28 @@ namespace BusinessLayer
         protected TEntity GetEntity<TEntity>(object jsonObject)
         {
             return JsonConvert.DeserializeObject<TEntity>(jsonObject.ToString());
+        }
+
+        protected string UpdateParentStatus<TParent>(int parentKey, bool inProcess = false, Enumerations.EDocumentStatus docStatus = Enumerations.EDocumentStatus.Completed)
+        {
+            string relVal = String.Empty;
+
+            relVal = String.Format("Update {3} Set {0} InProcess={1} Where PK_{3}ID={2}",
+                        inProcess ?
+                            String.Empty :
+                            String.Format("EnmDocStatus={0},", (int)docStatus),
+                        inProcess ? 1 : 0,
+                        parentKey,
+                        typeof(TParent).Name
+                        );
+
+            return relVal;
+        }
+
+        protected T GetPage
+        {
+            get
+            { return Activator.CreateInstance<T>(); }
         }
     }
 }

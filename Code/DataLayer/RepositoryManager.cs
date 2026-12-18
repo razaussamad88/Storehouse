@@ -54,7 +54,7 @@ namespace DataLayer
             }
         }
 
-        public static IEnumerable<ComboItem> GetDataCombo(string objType, Enumerations.EDocumentStatus docStatus = Enumerations.EDocumentStatus.None)
+        public static IEnumerable<ComboItem> GetDataCombo(string objType, Enumerations.EDocumentStatus docStatus = Enumerations.EDocumentStatus.None, object selectedValue = null)
         {
             IEnumerable<ComboItem> list = null;
 
@@ -67,23 +67,63 @@ namespace DataLayer
                     switch (objType)
                     {
                         case "Supplier":
-                            list = (from x in dbContext.Supplier
-                                    where x.IsActive == true
-                                    select new ComboItem
-                                    {
-                                        Code = x.Code,
-                                        Id = x.PK_SupplierID
-                                    }).ToList();
+                            list = selectedValue == null ?
+                                        (from x in dbContext.Supplier
+                                         where x.IsActive == true
+                                         select new ComboItem
+                                         {
+                                             Code = x.Code,
+                                             Id = x.PK_SupplierID
+                                         }).ToList()
+                                         :
+                                         (from x in dbContext.Supplier
+                                          where x.IsActive == true && x.PK_SupplierID == (int)selectedValue
+                                          select new ComboItem
+                                          {
+                                              Code = x.Code,
+                                              Id = x.PK_SupplierID
+                                          }).ToList();
                             break;
 
                         case "GoodsReceiptNote":
-                            list = (from x in dbContext.GoodsReceiptNote
-                                    where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
-                                    select new ComboItem
-                                    {
-                                        Code = x.Code,
-                                        Id = x.PK_GoodsReceiptNoteID
-                                    }).ToList();
+                            list = selectedValue == null ?
+                                        (from x in dbContext.GoodsReceiptNote
+                                         where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                         select new ComboItem
+                                         {
+                                             Code = x.Code,
+                                             Id = x.PK_GoodsReceiptNoteID
+                                         }).ToList()
+                                         :
+                                        (from x in dbContext.GoodsReceiptNote
+                                         where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                         && x.PK_GoodsReceiptNoteID == (int)selectedValue
+                                         select new ComboItem
+                                         {
+                                             Code = x.Code,
+                                             Id = x.PK_GoodsReceiptNoteID
+                                         }).ToList();
+                            break;
+
+                        case "GoodsReceivedPaymentSlip":
+                            list = selectedValue == null ?
+                                        (from x in dbContext.GoodsReceivedPaymentSlip
+                                         where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                         && x.InProcess == false
+                                         select new ComboItem
+                                         {
+                                             Code = x.Code,
+                                             Id = x.PK_GoodsReceivedPaymentSlipID
+                                         }).ToList()
+                                         :
+                                        (from x in dbContext.GoodsReceivedPaymentSlip
+                                         where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                         && x.InProcess == false && x.PK_GoodsReceivedPaymentSlipID == (int)selectedValue
+                                         select new ComboItem
+                                         {
+                                             Code = x.Code,
+                                             Id = x.PK_GoodsReceivedPaymentSlipID
+                                         }).ToList();
                             break;
 
                         case "BuyingLot":
@@ -115,23 +155,43 @@ namespace DataLayer
                             break;
 
                         case "VendorInvoice":
-                            list = (from x in dbContext.VendorInvoice
-                                    where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
-                                    select new ComboItem
-                                    {
-                                        Code = x.Code,
-                                        Id = x.PK_VendorInvoiceID
-                                    }).ToList();
+                            list = selectedValue == null ?
+                                        (from x in dbContext.VendorInvoice
+                                         where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                         select new ComboItem
+                                         {
+                                             Code = x.Code,
+                                             Id = x.PK_VendorInvoiceID
+                                         }).ToList()
+                                         :
+                                        (from x in dbContext.VendorInvoice
+                                         where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                         && x.PK_VendorInvoiceID == (int)selectedValue
+                                         select new ComboItem
+                                         {
+                                             Code = x.Code,
+                                             Id = x.PK_VendorInvoiceID
+                                         }).ToList();
                             break;
 
                         case "VendorOrder":
-                            list = (from x in dbContext.VendorOrder
-                                    where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
-                                    select new ComboItem
-                                    {
-                                        Code = x.Code,
-                                        Id = x.PK_VendorOrderID
-                                    }).ToList();
+                            list = selectedValue == null ?
+                                        (from x in dbContext.VendorOrder
+                                         where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                         select new ComboItem
+                                         {
+                                             Code = x.Code,
+                                             Id = x.PK_VendorOrderID
+                                         }).ToList()
+                                         :
+                                        (from x in dbContext.VendorOrder
+                                         where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                         && x.PK_VendorOrderID == (int)selectedValue
+                                         select new ComboItem
+                                         {
+                                             Code = x.Code,
+                                             Id = x.PK_VendorOrderID
+                                         }).ToList();
                             break;
 
                         case "Product":
@@ -145,12 +205,21 @@ namespace DataLayer
                             break;
 
                         case "SysUser":
-                            list = (from x in dbContext.SysUser
-                                    select new ComboItem
-                                    {
-                                        Code = x.Name,
-                                        Id = x.PK_SysUserID
-                                    }).ToList();
+                            list = selectedValue == null ?
+                                        (from x in dbContext.SysUser
+                                         select new ComboItem
+                                         {
+                                             Code = x.Name,
+                                             Id = x.PK_SysUserID
+                                         }).ToList()
+                                         :
+                                         (from x in dbContext.SysUser
+                                          where x.PK_SysUserID == (int)selectedValue
+                                          select new ComboItem
+                                          {
+                                              Code = x.Name,
+                                              Id = x.PK_SysUserID
+                                          }).ToList();
                             break;
                     }
                 }
@@ -212,7 +281,12 @@ namespace DataLayer
                 try
                 {
                     EFTrick(dbContext);
-                    return dbContext.Set<T>().Find(keys);
+                    var list = dbContext.Set<T>().Find(keys);
+
+                    if (list == null)
+                        return dbContext.Set<T>().DefaultIfEmpty().FirstOrDefault();
+                    else
+                        return list;
                 }
                 catch (Exception ex)
                 {

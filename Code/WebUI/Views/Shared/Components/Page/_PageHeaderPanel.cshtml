@@ -1,0 +1,108 @@
+﻿@using Common;
+@using DejaVu.Common;
+@using System.Reflection;
+@model object
+
+@{
+    PropertyInfo[] pageProps = (Model as dynamic).ObjectType.GetProperties();
+    List<HtmlPageControl> demandedControlList = ViewBag.PageContorls as List<HtmlPageControl>;
+}
+
+
+@helper PageHeaderBody(HtmlPageControl ctrl)
+{
+switch (ctrl.FieldType)
+{
+    case HtmlControlType.TextField:
+        if (ctrl.IsBind)
+        {
+                @Html.TextBox(ctrl.FieldName, (ctrl.Value == null) ? " " : ctrl.Value.ToString(), new { @class = "form-control" })
+        }
+        else
+        {
+                @Html.Label(ctrl.FieldName, (ctrl.Value == null || String.IsNullOrEmpty(ctrl.Value.ToString())) ? " " : ctrl.Value.ToString(), new { @class = "form-control" })
+        }
+        break;
+
+    case HtmlControlType.ComboField:
+        if (ctrl.IsBind)
+        {
+                @Html.DropDownList(ctrl.FieldName, WebAppHelper.GetDataCombo(ctrl.DataSource, ctrl.DocStatus, selectedValue: ctrl.Value),
+                         new { @class = "form-control" })
+        }
+        else
+        {
+                @Html.Label(ctrl.FieldName, WebAppHelper.GetDataComboText(ctrl.DataSource, ctrl.Value).ToString(), new { @class = "form-control" })
+        }
+        break;
+
+    case HtmlControlType.EnumField:
+
+            @*@Html.DropDownList(ctrl.FieldName, WebAppHelper.GetEnumCombo(ctrl.DataSource, (ctrl.Value == null) ? -1 : (int)ctrl.Value),
+                new { @class = "form-control" })*@
+        // there is no binding function for this field
+        @Html.Label(ctrl.FieldName, WebAppHelper.GetEnumComboText((int)ctrl.Value), new { @class = "form-control" })
+        break;
+}
+}
+
+<div class="page-header-panel">
+    @{
+        HtmlPageControl ctrl = null;
+        int ctrlCount = 0;
+        Dictionary<string, HtmlPageControl> orderedCtrl = new Dictionary<string, HtmlPageControl>();
+
+
+        foreach (var item in pageProps)
+        {
+            if ((ctrl = demandedControlList.Find(i => i.FieldName.Equals(item.Name))) != null)
+            {
+                ctrl.Value = item.GetValue(Model, null);
+                orderedCtrl.Add(item.Name, ctrl);
+            }
+        }
+
+
+        <!-- Column # 1 /.col-lg-3 (nested) -->
+        <!-- Column # 2 /.col-lg-3 (nested) -->
+        <!-- Column # 3 /.col-lg-3 (nested) -->
+        <!-- Column # 4 /.col-lg-3 (nested) -->
+
+        if (demandedControlList.Count == orderedCtrl.Count)
+        {
+            int rowCount = (int)Math.Ceiling((decimal)orderedCtrl.Count / 4);
+
+            // row-wise
+            for (int rows = 0; rows < rowCount; rows++)
+            {
+                // column-wise
+                foreach (var item in demandedControlList)
+                {
+                    ctrl = orderedCtrl[item.FieldName];
+
+                    <div class="col-lg-3">
+
+                        <div class="form-group input-group">
+                            <span class="input-group-addon">@ctrl.HeaderText</span>
+                            @PageHeaderBody(ctrl)
+                            @{ctrlCount++;}
+                        </div>
+
+                    </div>
+                                        }
+
+                                        if (ctrlCount == orderedCtrl.Count)
+                                        {
+                                            break;
+                                        }
+                                    }
+                                }
+                                else
+                                {
+                                    @: Control List Mismatched
+                                }
+    }
+</div>
+
+<script type="text/javascript">
+</script>
