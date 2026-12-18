@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BusinessLayer;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -52,6 +53,12 @@ namespace DejaVu.Common
         {
             ViewBag.Title = _mCurrentModuleName = ModuleName;
 
+            // ---- Raza Custom Grid Icon
+            ViewBag.EDIT_ICON = "<a href='javascript:void(0)' title='Edit Record' style='display:block'><span class='grid-col-icon-edit' /></a>";
+            ViewBag.DEL_ICON = "<a name='delete-record' href='javascript:void(0)' title='Delete Record' style='display:block'><span class='grid-col-icon-del' /></a>";
+            ViewBag.GRID_SIZE = 8;
+            // ---- Raza Custom Grid Icon
+
             if (BusinessManagerList == null)
                 BusinessManagerList = new Dictionary<string, TBusinessManager>();
 
@@ -66,7 +73,10 @@ namespace DejaVu.Common
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing) { }
+            if (disposing)
+            {
+                //this.Dispose();
+            }
 
             base.Dispose(disposing);
         }

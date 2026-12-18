@@ -264,25 +264,156 @@ warning 6002: The table/view 'Storehouse.dbo.vwEnumeration' does not have a prim
           <Property Name="FK_EnumerationID" Type="int" Nullable="false" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
-        <EntityType Name="vwVendorOrderDetail">
+warning 6002: The table/view 'Storehouse.dbo.vwGoodsReceiptNote' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwGoodsReceiptNote">
+          <Key>
+            <PropertyRef Name="PK_GoodsReceiptNoteID" />
+            <PropertyRef Name="Code" />
+            <PropertyRef Name="Amount" />
+            <PropertyRef Name="IssuedDate" />
+            <PropertyRef Name="PK_EnumerationValueID" />
+            <PropertyRef Name="FK_BuyingLotID" />
+            <PropertyRef Name="FK_IssuedBy" />
+            <PropertyRef Name="FK_VendorOrderID" />
+            <PropertyRef Name="EnmDocStatus" />
+            <PropertyRef Name="SupplierName" />
+            <PropertyRef Name="SupplierCode" />
+            <PropertyRef Name="VendorOrderCode" />
+            <PropertyRef Name="VendorOrderIssueDate" />
+            <PropertyRef Name="LotNumber" />
+          </Key>
+          <Property Name="PK_GoodsReceiptNoteID" Type="int" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="Amount" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="IssuedDate" Type="datetime" Nullable="false" />
+          <Property Name="MessageText" Type="varchar(max)" />
+          <Property Name="PK_EnumerationValueID" Type="int" Nullable="false" />
+          <Property Name="FK_BuyingLotID" Type="int" Nullable="false" />
+          <Property Name="FK_IssuedBy" Type="int" Nullable="false" />
+          <Property Name="FK_VendorOrderID" Type="int" Nullable="false" />
+          <Property Name="EnmDocStatus" Type="int" Nullable="false" />
+          <Property Name="IssuerName" Type="varchar" MaxLength="50" />
+          <Property Name="DocStatus" Type="varchar" MaxLength="50" />
+          <Property Name="SupplierName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="SupplierCode" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="VendorOrderCode" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="VendorOrderIssueDate" Type="datetime" Nullable="false" />
+          <Property Name="LotNumber" Type="varchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'Storehouse.dbo.vwGoodsReceiptNoteDetail' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwGoodsReceiptNoteDetail">
+          <Key>
+            <PropertyRef Name="Price" />
+            <PropertyRef Name="FK_GoodsReceiptNoteID" />
+            <PropertyRef Name="FK_ProductID" />
+            <PropertyRef Name="ProductName" />
+            <PropertyRef Name="ProductCode" />
+            <PropertyRef Name="GRNCode" />
+          </Key>
+          <Property Name="Price" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="FK_GoodsReceiptNoteID" Type="int" Nullable="false" />
+          <Property Name="FK_ProductID" Type="int" Nullable="false" />
+          <Property Name="ProductName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="ProductCode" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="GRNCode" Type="varchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'Storehouse.dbo.vwVendorInvoice' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwVendorInvoice">
+          <Key>
+            <PropertyRef Name="PK_VendorInvoiceID" />
+            <PropertyRef Name="Code" />
+            <PropertyRef Name="ReceivedDate" />
+            <PropertyRef Name="Amount" />
+            <PropertyRef Name="FK_ReceivedBy" />
+            <PropertyRef Name="FK_SupplierID" />
+            <PropertyRef Name="FK_VendorOrderID" />
+            <PropertyRef Name="DocStatusID" />
+            <PropertyRef Name="SupplierFullName" />
+            <PropertyRef Name="SupplierCode" />
+            <PropertyRef Name="VOCode" />
+            <PropertyRef Name="VOIssueDate" />
+          </Key>
+          <Property Name="PK_VendorInvoiceID" Type="int" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="ReceivedDate" Type="datetime" Nullable="false" />
+          <Property Name="Amount" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="FK_ReceivedBy" Type="int" Nullable="false" />
+          <Property Name="FK_SupplierID" Type="int" Nullable="false" />
+          <Property Name="FK_VendorOrderID" Type="int" Nullable="false" />
+          <Property Name="DocStatusID" Type="int" Nullable="false" />
+          <Property Name="ReceiverName" Type="varchar" MaxLength="50" />
+          <Property Name="DocStatusValue" Type="varchar" MaxLength="50" />
+          <Property Name="SupplierFullName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="SupplierCode" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="VOCode" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="VOIssueDate" Type="datetime" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'Storehouse.dbo.vwVendorInvoiceDetail' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwVendorInvoiceDetail">
+          <Key>
+            <PropertyRef Name="Price" />
+            <PropertyRef Name="FK_VendorInvoiceID" />
+            <PropertyRef Name="FK_ProductID" />
+            <PropertyRef Name="ProductFullName" />
+            <PropertyRef Name="ProductCode" />
+            <PropertyRef Name="VICode" />
+          </Key>
+          <Property Name="Price" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="FK_VendorInvoiceID" Type="int" Nullable="false" />
+          <Property Name="FK_ProductID" Type="int" Nullable="false" />
+          <Property Name="ProductFullName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="ProductCode" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="VICode" Type="varchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'Storehouse.dbo.vwVendorOrder' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwVendorOrder">
           <Key>
             <PropertyRef Name="PK_VendorOrderID" />
             <PropertyRef Name="Code" />
-            <PropertyRef Name="Name" />
-            <PropertyRef Name="Quantity" />
             <PropertyRef Name="IssueDate" />
+            <PropertyRef Name="FK_IssueBy" />
+            <PropertyRef Name="FK_SupplierID" />
             <PropertyRef Name="EnmDocStatus" />
-            <PropertyRef Name="FK_ProductID" />
+            <PropertyRef Name="PK_EnumerationValueID" />
+            <PropertyRef Name="SupplierName" />
+            <PropertyRef Name="SupplierCode" />
           </Key>
           <Property Name="PK_VendorOrderID" Type="int" Nullable="false" />
           <Property Name="Code" Type="varchar" MaxLength="10" Nullable="false" />
-          <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="Quantity" Type="numeric" Precision="18" Scale="0" Nullable="false" />
           <Property Name="IssueDate" Type="datetime" Nullable="false" />
           <Property Name="MessageText" Type="varchar(max)" />
+          <Property Name="FK_IssueBy" Type="int" Nullable="false" />
+          <Property Name="FK_MessageTemplateID" Type="int" />
+          <Property Name="FK_SupplierID" Type="int" Nullable="false" />
           <Property Name="EnmDocStatus" Type="int" Nullable="false" />
+          <Property Name="PK_EnumerationValueID" Type="int" Nullable="false" />
+          <Property Name="PK_SysUserID" Type="int" />
+          <Property Name="IssuerName" Type="varchar" MaxLength="50" />
+          <Property Name="DocStatus" Type="varchar" MaxLength="50" />
+          <Property Name="SupplierName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="SupplierCode" Type="varchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwVendorOrderDetail">
+          <Key>
+            <PropertyRef Name="Quantity" />
+            <PropertyRef Name="FK_VendorOrderID" />
+            <PropertyRef Name="FK_ProductID" />
+            <PropertyRef Name="ProductFullName" />
+            <PropertyRef Name="ProductCode" />
+            <PropertyRef Name="RESERVED_1" />
+          </Key>
+          <Property Name="Quantity" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="FK_VendorOrderID" Type="int" Nullable="false" />
           <Property Name="FK_ProductID" Type="int" Nullable="false" />
+          <Property Name="ProductFullName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="ProductCode" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="RESERVED_1" Type="int" Nullable="false" />
         </EntityType>
         <Association Name="FK_EnumerationValue_Enumeration">
           <End Role="Enumeration" Type="Self.Enumeration" Multiplicity="1" />
@@ -705,16 +836,91 @@ warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have 
     [vwEnumeration].[FK_EnumerationID] AS [FK_EnumerationID]
     FROM [dbo].[vwEnumeration] AS [vwEnumeration]</DefiningQuery>
           </EntitySet>
+          <EntitySet Name="vwGoodsReceiptNote" EntityType="Self.vwGoodsReceiptNote" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwGoodsReceiptNote].[PK_GoodsReceiptNoteID] AS [PK_GoodsReceiptNoteID], 
+    [vwGoodsReceiptNote].[Code] AS [Code], 
+    [vwGoodsReceiptNote].[Amount] AS [Amount], 
+    [vwGoodsReceiptNote].[IssuedDate] AS [IssuedDate], 
+    [vwGoodsReceiptNote].[MessageText] AS [MessageText], 
+    [vwGoodsReceiptNote].[PK_EnumerationValueID] AS [PK_EnumerationValueID], 
+    [vwGoodsReceiptNote].[FK_BuyingLotID] AS [FK_BuyingLotID], 
+    [vwGoodsReceiptNote].[FK_IssuedBy] AS [FK_IssuedBy], 
+    [vwGoodsReceiptNote].[FK_VendorOrderID] AS [FK_VendorOrderID], 
+    [vwGoodsReceiptNote].[EnmDocStatus] AS [EnmDocStatus], 
+    [vwGoodsReceiptNote].[IssuerName] AS [IssuerName], 
+    [vwGoodsReceiptNote].[DocStatus] AS [DocStatus], 
+    [vwGoodsReceiptNote].[SupplierName] AS [SupplierName], 
+    [vwGoodsReceiptNote].[SupplierCode] AS [SupplierCode], 
+    [vwGoodsReceiptNote].[VendorOrderCode] AS [VendorOrderCode], 
+    [vwGoodsReceiptNote].[VendorOrderIssueDate] AS [VendorOrderIssueDate], 
+    [vwGoodsReceiptNote].[LotNumber] AS [LotNumber]
+    FROM [dbo].[vwGoodsReceiptNote] AS [vwGoodsReceiptNote]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vwGoodsReceiptNoteDetail" EntityType="Self.vwGoodsReceiptNoteDetail" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwGoodsReceiptNoteDetail].[Price] AS [Price], 
+    [vwGoodsReceiptNoteDetail].[FK_GoodsReceiptNoteID] AS [FK_GoodsReceiptNoteID], 
+    [vwGoodsReceiptNoteDetail].[FK_ProductID] AS [FK_ProductID], 
+    [vwGoodsReceiptNoteDetail].[ProductName] AS [ProductName], 
+    [vwGoodsReceiptNoteDetail].[ProductCode] AS [ProductCode], 
+    [vwGoodsReceiptNoteDetail].[GRNCode] AS [GRNCode]
+    FROM [dbo].[vwGoodsReceiptNoteDetail] AS [vwGoodsReceiptNoteDetail]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vwVendorInvoice" EntityType="Self.vwVendorInvoice" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwVendorInvoice].[PK_VendorInvoiceID] AS [PK_VendorInvoiceID], 
+    [vwVendorInvoice].[Code] AS [Code], 
+    [vwVendorInvoice].[ReceivedDate] AS [ReceivedDate], 
+    [vwVendorInvoice].[Amount] AS [Amount], 
+    [vwVendorInvoice].[FK_ReceivedBy] AS [FK_ReceivedBy], 
+    [vwVendorInvoice].[FK_SupplierID] AS [FK_SupplierID], 
+    [vwVendorInvoice].[FK_VendorOrderID] AS [FK_VendorOrderID], 
+    [vwVendorInvoice].[DocStatusID] AS [DocStatusID], 
+    [vwVendorInvoice].[ReceiverName] AS [ReceiverName], 
+    [vwVendorInvoice].[DocStatusValue] AS [DocStatusValue], 
+    [vwVendorInvoice].[SupplierFullName] AS [SupplierFullName], 
+    [vwVendorInvoice].[SupplierCode] AS [SupplierCode], 
+    [vwVendorInvoice].[VOCode] AS [VOCode], 
+    [vwVendorInvoice].[VOIssueDate] AS [VOIssueDate]
+    FROM [dbo].[vwVendorInvoice] AS [vwVendorInvoice]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vwVendorInvoiceDetail" EntityType="Self.vwVendorInvoiceDetail" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwVendorInvoiceDetail].[Price] AS [Price], 
+    [vwVendorInvoiceDetail].[FK_VendorInvoiceID] AS [FK_VendorInvoiceID], 
+    [vwVendorInvoiceDetail].[FK_ProductID] AS [FK_ProductID], 
+    [vwVendorInvoiceDetail].[ProductFullName] AS [ProductFullName], 
+    [vwVendorInvoiceDetail].[ProductCode] AS [ProductCode], 
+    [vwVendorInvoiceDetail].[VICode] AS [VICode]
+    FROM [dbo].[vwVendorInvoiceDetail] AS [vwVendorInvoiceDetail]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vwVendorOrder" EntityType="Self.vwVendorOrder" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwVendorOrder].[PK_VendorOrderID] AS [PK_VendorOrderID], 
+    [vwVendorOrder].[Code] AS [Code], 
+    [vwVendorOrder].[IssueDate] AS [IssueDate], 
+    [vwVendorOrder].[MessageText] AS [MessageText], 
+    [vwVendorOrder].[FK_IssueBy] AS [FK_IssueBy], 
+    [vwVendorOrder].[FK_MessageTemplateID] AS [FK_MessageTemplateID], 
+    [vwVendorOrder].[FK_SupplierID] AS [FK_SupplierID], 
+    [vwVendorOrder].[EnmDocStatus] AS [EnmDocStatus], 
+    [vwVendorOrder].[PK_EnumerationValueID] AS [PK_EnumerationValueID], 
+    [vwVendorOrder].[PK_SysUserID] AS [PK_SysUserID], 
+    [vwVendorOrder].[IssuerName] AS [IssuerName], 
+    [vwVendorOrder].[DocStatus] AS [DocStatus], 
+    [vwVendorOrder].[SupplierName] AS [SupplierName], 
+    [vwVendorOrder].[SupplierCode] AS [SupplierCode]
+    FROM [dbo].[vwVendorOrder] AS [vwVendorOrder]</DefiningQuery>
+          </EntitySet>
           <EntitySet Name="vwVendorOrderDetail" EntityType="Self.vwVendorOrderDetail" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
-    [vwVendorOrderDetail].[PK_VendorOrderID] AS [PK_VendorOrderID], 
-    [vwVendorOrderDetail].[Code] AS [Code], 
-    [vwVendorOrderDetail].[Name] AS [Name], 
     [vwVendorOrderDetail].[Quantity] AS [Quantity], 
-    [vwVendorOrderDetail].[IssueDate] AS [IssueDate], 
-    [vwVendorOrderDetail].[MessageText] AS [MessageText], 
-    [vwVendorOrderDetail].[EnmDocStatus] AS [EnmDocStatus], 
-    [vwVendorOrderDetail].[FK_ProductID] AS [FK_ProductID]
+    [vwVendorOrderDetail].[FK_VendorOrderID] AS [FK_VendorOrderID], 
+    [vwVendorOrderDetail].[FK_ProductID] AS [FK_ProductID], 
+    [vwVendorOrderDetail].[ProductFullName] AS [ProductFullName], 
+    [vwVendorOrderDetail].[ProductCode] AS [ProductCode], 
+    [vwVendorOrderDetail].[RESERVED_1] AS [RESERVED_1]
     FROM [dbo].[vwVendorOrderDetail] AS [vwVendorOrderDetail]</DefiningQuery>
           </EntitySet>
           <AssociationSet Name="FK_EnumerationValue_Enumeration" Association="Self.FK_EnumerationValue_Enumeration">
@@ -1710,26 +1916,152 @@ warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have 
           <FunctionImport Name="usp_GET_NextSequence" ReturnType="Collection(Decimal)">
           <Parameter Name="rName" Mode="In" Type="String" />
           </FunctionImport>
+          <EntitySet Name="vwGoodsReceiptNote" EntityType="SystemContextModel.vwGoodsReceiptNote" />
+          <EntitySet Name="vwGoodsReceiptNoteDetail" EntityType="SystemContextModel.vwGoodsReceiptNoteDetail" />
+          <EntitySet Name="vwVendorInvoice" EntityType="SystemContextModel.vwVendorInvoice" />
+          <EntitySet Name="vwVendorInvoiceDetail" EntityType="SystemContextModel.vwVendorInvoiceDetail" />
+          <EntitySet Name="vwVendorOrder" EntityType="SystemContextModel.vwVendorOrder" />
           <EntitySet Name="vwVendorOrderDetail" EntityType="SystemContextModel.vwVendorOrderDetail" />
         </EntityContainer>
-        <EntityType Name="vwVendorOrderDetail">
+        <EntityType Name="vwGoodsReceiptNote">
+          <Key>
+            <PropertyRef Name="PK_GoodsReceiptNoteID" />
+            <PropertyRef Name="Code" />
+            <PropertyRef Name="Amount" />
+            <PropertyRef Name="IssuedDate" />
+            <PropertyRef Name="PK_EnumerationValueID" />
+            <PropertyRef Name="FK_BuyingLotID" />
+            <PropertyRef Name="FK_IssuedBy" />
+            <PropertyRef Name="FK_VendorOrderID" />
+            <PropertyRef Name="EnmDocStatus" />
+            <PropertyRef Name="SupplierName" />
+            <PropertyRef Name="SupplierCode" />
+            <PropertyRef Name="VendorOrderCode" />
+            <PropertyRef Name="VendorOrderIssueDate" />
+            <PropertyRef Name="LotNumber" />
+          </Key>
+          <Property Name="PK_GoodsReceiptNoteID" Type="Int32" Nullable="false" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Amount" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="IssuedDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="MessageText" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="PK_EnumerationValueID" Type="Int32" Nullable="false" />
+          <Property Name="FK_BuyingLotID" Type="Int32" Nullable="false" />
+          <Property Name="FK_IssuedBy" Type="Int32" Nullable="false" />
+          <Property Name="FK_VendorOrderID" Type="Int32" Nullable="false" />
+          <Property Name="EnmDocStatus" Type="Int32" Nullable="false" />
+          <Property Name="IssuerName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DocStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SupplierName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SupplierCode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="VendorOrderCode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="VendorOrderIssueDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="LotNumber" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="vwGoodsReceiptNoteDetail">
+          <Key>
+            <PropertyRef Name="Price" />
+            <PropertyRef Name="FK_GoodsReceiptNoteID" />
+            <PropertyRef Name="FK_ProductID" />
+            <PropertyRef Name="ProductName" />
+            <PropertyRef Name="ProductCode" />
+            <PropertyRef Name="GRNCode" />
+          </Key>
+          <Property Name="Price" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="FK_GoodsReceiptNoteID" Type="Int32" Nullable="false" />
+          <Property Name="FK_ProductID" Type="Int32" Nullable="false" />
+          <Property Name="ProductName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ProductCode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="GRNCode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="vwVendorInvoice">
+          <Key>
+            <PropertyRef Name="PK_VendorInvoiceID" />
+            <PropertyRef Name="Code" />
+            <PropertyRef Name="ReceivedDate" />
+            <PropertyRef Name="Amount" />
+            <PropertyRef Name="FK_ReceivedBy" />
+            <PropertyRef Name="FK_SupplierID" />
+            <PropertyRef Name="FK_VendorOrderID" />
+            <PropertyRef Name="DocStatusID" />
+            <PropertyRef Name="SupplierFullName" />
+            <PropertyRef Name="SupplierCode" />
+            <PropertyRef Name="VOCode" />
+            <PropertyRef Name="VOIssueDate" />
+          </Key>
+          <Property Name="PK_VendorInvoiceID" Type="Int32" Nullable="false" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="ReceivedDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Amount" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="FK_ReceivedBy" Type="Int32" Nullable="false" />
+          <Property Name="FK_SupplierID" Type="Int32" Nullable="false" />
+          <Property Name="FK_VendorOrderID" Type="Int32" Nullable="false" />
+          <Property Name="DocStatusID" Type="Int32" Nullable="false" />
+          <Property Name="ReceiverName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DocStatusValue" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SupplierFullName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SupplierCode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="VOCode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="VOIssueDate" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="vwVendorInvoiceDetail">
+          <Key>
+            <PropertyRef Name="Price" />
+            <PropertyRef Name="FK_VendorInvoiceID" />
+            <PropertyRef Name="FK_ProductID" />
+            <PropertyRef Name="ProductFullName" />
+            <PropertyRef Name="ProductCode" />
+            <PropertyRef Name="VICode" />
+          </Key>
+          <Property Name="Price" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="FK_VendorInvoiceID" Type="Int32" Nullable="false" />
+          <Property Name="FK_ProductID" Type="Int32" Nullable="false" />
+          <Property Name="ProductFullName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ProductCode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="VICode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="vwVendorOrder">
           <Key>
             <PropertyRef Name="PK_VendorOrderID" />
             <PropertyRef Name="Code" />
-            <PropertyRef Name="Name" />
-            <PropertyRef Name="Quantity" />
             <PropertyRef Name="IssueDate" />
+            <PropertyRef Name="FK_IssueBy" />
+            <PropertyRef Name="FK_SupplierID" />
             <PropertyRef Name="EnmDocStatus" />
-            <PropertyRef Name="FK_ProductID" />
+            <PropertyRef Name="PK_EnumerationValueID" />
+            <PropertyRef Name="SupplierName" />
+            <PropertyRef Name="SupplierCode" />
           </Key>
           <Property Name="PK_VendorOrderID" Type="Int32" Nullable="false" />
           <Property Name="Code" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
-          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Quantity" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
           <Property Name="IssueDate" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="MessageText" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="FK_IssueBy" Type="Int32" Nullable="false" />
+          <Property Name="FK_MessageTemplateID" Type="Int32" />
+          <Property Name="FK_SupplierID" Type="Int32" Nullable="false" />
           <Property Name="EnmDocStatus" Type="Int32" Nullable="false" />
+          <Property Name="PK_EnumerationValueID" Type="Int32" Nullable="false" />
+          <Property Name="PK_SysUserID" Type="Int32" />
+          <Property Name="IssuerName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DocStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SupplierName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SupplierCode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="vwVendorOrderDetail">
+          <Key>
+            <PropertyRef Name="Quantity" />
+            <PropertyRef Name="FK_VendorOrderID" />
+            <PropertyRef Name="FK_ProductID" />
+            <PropertyRef Name="ProductFullName" />
+            <PropertyRef Name="ProductCode" />
+            <PropertyRef Name="RESERVED_1" />
+          </Key>
+          <Property Name="Quantity" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="FK_VendorOrderID" Type="Int32" Nullable="false" />
           <Property Name="FK_ProductID" Type="Int32" Nullable="false" />
+          <Property Name="ProductFullName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ProductCode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="RESERVED_1" Type="Int32" Nullable="false" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -2012,17 +2344,102 @@ warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have 
             </EntityTypeMapping>
           </EntitySetMapping>
           <FunctionImportMapping FunctionImportName="usp_GET_NextSequence" FunctionName="SystemContextModel.Store.usp_GET_NextSequence" />
+          <EntitySetMapping Name="vwGoodsReceiptNote">
+            <EntityTypeMapping TypeName="SystemContextModel.vwGoodsReceiptNote">
+              <MappingFragment StoreEntitySet="vwGoodsReceiptNote">
+                <ScalarProperty Name="LotNumber" ColumnName="LotNumber" />
+                <ScalarProperty Name="VendorOrderIssueDate" ColumnName="VendorOrderIssueDate" />
+                <ScalarProperty Name="VendorOrderCode" ColumnName="VendorOrderCode" />
+                <ScalarProperty Name="SupplierCode" ColumnName="SupplierCode" />
+                <ScalarProperty Name="SupplierName" ColumnName="SupplierName" />
+                <ScalarProperty Name="DocStatus" ColumnName="DocStatus" />
+                <ScalarProperty Name="IssuerName" ColumnName="IssuerName" />
+                <ScalarProperty Name="EnmDocStatus" ColumnName="EnmDocStatus" />
+                <ScalarProperty Name="FK_VendorOrderID" ColumnName="FK_VendorOrderID" />
+                <ScalarProperty Name="FK_IssuedBy" ColumnName="FK_IssuedBy" />
+                <ScalarProperty Name="FK_BuyingLotID" ColumnName="FK_BuyingLotID" />
+                <ScalarProperty Name="PK_EnumerationValueID" ColumnName="PK_EnumerationValueID" />
+                <ScalarProperty Name="MessageText" ColumnName="MessageText" />
+                <ScalarProperty Name="IssuedDate" ColumnName="IssuedDate" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="PK_GoodsReceiptNoteID" ColumnName="PK_GoodsReceiptNoteID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwGoodsReceiptNoteDetail">
+            <EntityTypeMapping TypeName="SystemContextModel.vwGoodsReceiptNoteDetail">
+              <MappingFragment StoreEntitySet="vwGoodsReceiptNoteDetail">
+                <ScalarProperty Name="GRNCode" ColumnName="GRNCode" />
+                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+                <ScalarProperty Name="ProductName" ColumnName="ProductName" />
+                <ScalarProperty Name="FK_ProductID" ColumnName="FK_ProductID" />
+                <ScalarProperty Name="FK_GoodsReceiptNoteID" ColumnName="FK_GoodsReceiptNoteID" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwVendorInvoice">
+            <EntityTypeMapping TypeName="SystemContextModel.vwVendorInvoice">
+              <MappingFragment StoreEntitySet="vwVendorInvoice">
+                <ScalarProperty Name="VOIssueDate" ColumnName="VOIssueDate" />
+                <ScalarProperty Name="VOCode" ColumnName="VOCode" />
+                <ScalarProperty Name="SupplierCode" ColumnName="SupplierCode" />
+                <ScalarProperty Name="SupplierFullName" ColumnName="SupplierFullName" />
+                <ScalarProperty Name="DocStatusValue" ColumnName="DocStatusValue" />
+                <ScalarProperty Name="ReceiverName" ColumnName="ReceiverName" />
+                <ScalarProperty Name="DocStatusID" ColumnName="DocStatusID" />
+                <ScalarProperty Name="FK_VendorOrderID" ColumnName="FK_VendorOrderID" />
+                <ScalarProperty Name="FK_SupplierID" ColumnName="FK_SupplierID" />
+                <ScalarProperty Name="FK_ReceivedBy" ColumnName="FK_ReceivedBy" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="ReceivedDate" ColumnName="ReceivedDate" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="PK_VendorInvoiceID" ColumnName="PK_VendorInvoiceID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwVendorInvoiceDetail">
+            <EntityTypeMapping TypeName="SystemContextModel.vwVendorInvoiceDetail">
+              <MappingFragment StoreEntitySet="vwVendorInvoiceDetail">
+                <ScalarProperty Name="VICode" ColumnName="VICode" />
+                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+                <ScalarProperty Name="ProductFullName" ColumnName="ProductFullName" />
+                <ScalarProperty Name="FK_ProductID" ColumnName="FK_ProductID" />
+                <ScalarProperty Name="FK_VendorInvoiceID" ColumnName="FK_VendorInvoiceID" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwVendorOrder">
+            <EntityTypeMapping TypeName="SystemContextModel.vwVendorOrder">
+              <MappingFragment StoreEntitySet="vwVendorOrder">
+                <ScalarProperty Name="SupplierCode" ColumnName="SupplierCode" />
+                <ScalarProperty Name="SupplierName" ColumnName="SupplierName" />
+                <ScalarProperty Name="DocStatus" ColumnName="DocStatus" />
+                <ScalarProperty Name="IssuerName" ColumnName="IssuerName" />
+                <ScalarProperty Name="PK_SysUserID" ColumnName="PK_SysUserID" />
+                <ScalarProperty Name="PK_EnumerationValueID" ColumnName="PK_EnumerationValueID" />
+                <ScalarProperty Name="EnmDocStatus" ColumnName="EnmDocStatus" />
+                <ScalarProperty Name="FK_SupplierID" ColumnName="FK_SupplierID" />
+                <ScalarProperty Name="FK_MessageTemplateID" ColumnName="FK_MessageTemplateID" />
+                <ScalarProperty Name="FK_IssueBy" ColumnName="FK_IssueBy" />
+                <ScalarProperty Name="MessageText" ColumnName="MessageText" />
+                <ScalarProperty Name="IssueDate" ColumnName="IssueDate" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="PK_VendorOrderID" ColumnName="PK_VendorOrderID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="vwVendorOrderDetail">
             <EntityTypeMapping TypeName="SystemContextModel.vwVendorOrderDetail">
               <MappingFragment StoreEntitySet="vwVendorOrderDetail">
+                <ScalarProperty Name="RESERVED_1" ColumnName="RESERVED_1" />
+                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+                <ScalarProperty Name="ProductFullName" ColumnName="ProductFullName" />
                 <ScalarProperty Name="FK_ProductID" ColumnName="FK_ProductID" />
-                <ScalarProperty Name="EnmDocStatus" ColumnName="EnmDocStatus" />
-                <ScalarProperty Name="MessageText" ColumnName="MessageText" />
-                <ScalarProperty Name="IssueDate" ColumnName="IssueDate" />
+                <ScalarProperty Name="FK_VendorOrderID" ColumnName="FK_VendorOrderID" />
                 <ScalarProperty Name="Quantity" ColumnName="Quantity" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
-                <ScalarProperty Name="Code" ColumnName="Code" />
-                <ScalarProperty Name="PK_VendorOrderID" ColumnName="PK_VendorOrderID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

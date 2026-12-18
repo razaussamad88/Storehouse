@@ -1,58 +1,82 @@
 ﻿@using DejaVu.Common;
 @using GridMvc.Html;
-@model IEnumerable<DataLayer.VendorOrder>
+@model IEnumerable<DataLayer.vwVendorOrder>
 
 
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
+<!-- ===========================================================
+     ***** SEARCH PANEL ****************************************  -->
 @{
     Html.RenderPartial("_PageSearchPanel", new List<SearchBox>() {
         new SearchBox() { DataField="Code", FieldLabel="Code" },
         new SearchBox() { DataField="Name", FieldLabel="Name" }
     });
 
-    //Html.RenderPartial("_PageButtonPanel", new PageButtons() { Add = true });
-    Html.RenderPartial("_PageButtonPanel", new PageButtons() { Create = true, URL = @Url.Action("Form") });
+    <!-- ===========================================================
+         ***** BUTTON PANEL ****************************************  -->
+    Html.RenderPartial("_PageButtonPanel", new PageButtons()
+    {
+        Create = true,
+        URL = @Url.Action("Form"),
+        Issue = true
+    });
+
+    @Html.Hidden("selectedRows");
 }
 
-@*@using (Html.BeginForm("Save", "VendorOrder", FormMethod.Post, new { id = "myForm" }))
-{
-    Html.AntiForgeryToken();
 
-    Html.Partial("FormModalBox", new DataLayer.VendorOrder());
-    Html.RenderPartial("FormModalBox", new DataLayer.VendorOrder());
-}*@
+<!-- ===========================================================
+     ***** MVC GRID ********************************************  -->
+<div class="table-list form">
+    @Html.Grid(Model).Named("pageGrid").Columns(columns =>
+    {
+        // Select
+        columns.Add().Encoded(false).Sanitized(false).SetWidth(30).RenderValueAs(o => Html.CheckBox("chbxSelectRow", false));
 
-@Html.Grid(Model).Columns(columns =>
-{
-    columns.Add(c => c.PK_VendorOrderID, true);
-    columns.Add(c => c.Code).Titled("Code")
-            .Sanitized(false).Encoded(false)
-            //.RenderValueAs(c =>
-            //    Html.Raw("<a href='javascript:sendSubmissionForm("
-            //        + Json.Encode(new DataLayer.VendorOrder() { PK_VendorOrderID = c.PK_VendorOrderID })
-            //        + ")'>" + c.Code + "</a>").ToHtmlString()
-            //        );
-            //.RenderValueAs(c => WebAppHelper.GetLinkColumn(c.Code, "sendSubmissionForm()"));
-            .RenderValueAs(c => WebAppHelper.GetChildLink(c.Code, Url.Action("Form") + "?key=" + c.PK_VendorOrderID));
+        columns.Add(c => c.PK_VendorOrderID, true);
+        columns.Add(c => c.Code).Titled("Code")
+                .Sanitized(false).Encoded(false)
+                .RenderValueAs(c => WebAppHelper.GetChildLink(c.Code, Url.Action("Form") + "/" + c.PK_VendorOrderID));
 
-    columns.Add(c => c.IssueDate).Titled("Issue Date");
-    columns.Add(c => c.FK_SupplierID).Titled("Supplier");
-    columns.Add(c => c.FK_IssueBy).Titled("Vendor Order");
-    columns.Add(c => c.EnmDocStatus).Titled("Doc Status");
+        columns.Add(c => c.IssueDate).Titled("Issue Date");
+        columns.Add(c => c.SupplierName).Titled("Supplier");
+        columns.Add(c => c.IssuerName).Titled("Issuer");
+        columns.Add(c => c.DocStatus).Titled("Doc Status");
+                                              
+    }).WithPaging(2, 10);
 
-}).WithPaging(3);
+    @*}).WithPaging((int)ViewBag.GRID_SIZE);*@
+</div>
 
 
 
+
+<!-- ===========================================================
+     ***** SCRIPTING *******************************************  -->
 @section Scripts {
-    <script type="text/javascript">
+    <script src="~/Scripts/gridmvc.min.js"></script>
+    <script src="~/Scripts/Custom/HelperFormPage.js"></script>
+    <script src="~/Scripts/Custom/Common.js"></script>
 
-        var CONTROLLER_NAME = 'VendorOrder';
-        var EDIT_POST_URL = '/Supplier/' + CONTROLLER_NAME + '/Get';
-        var EDIT_PAGE_TITLE = 'Edit ' + CONTROLLER_NAME;
+    <script type="text/javascript">
+        var QUICK_PROCESS_POST_URL = '@Url.Action("UpdateStatus")';
+
+        function createDocStatusJSON() {
+            var statusList = [];
+            for (var i = 0; i < arrSelectedIds.length; i++) {
+                var PK_VendorOrderID = arrSelectedIds[i];
+                item = _libSet_StatusJSON(PK_VendorOrderID, ENM_DOCUMENT_STATUS.Issued);
+                statusList.push(item);
+            }
+
+            return statusList;
+        }
+
+        function _SetPrimaryKey(eventArg) {
+            return eventArg.row.PK_VendorOrderID;
+        }
     </script>
-    <script src="~/Scripts/Custom/HelperModelBox.js"></script>
 }

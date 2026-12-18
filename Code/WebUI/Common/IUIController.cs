@@ -7,53 +7,26 @@ using System.Web.Mvc;
 
 namespace DejaVu.Common
 {
-    /*
-    public interface IUIController
+    public class AjaxOnlyAttribute : ActionMethodSelectorAttribute
     {
-        ActionResult Add(object obj);
-        ActionResult Edit(object obj);
-        ActionResult List();
-        ActionResult Search(object obj);
-
-        /// <summary>
-        /// Document Issue to Supplier / Customer
-        /// </summary>
-        /// <param name="obj"></param>
-        /// <returns></returns>
-        ActionResult Issue(object obj);
-
-        /// <summary>
-        /// Document Submit to Inventory
-        /// </summary>
-        /// <param name="obj"></param>
-        /// <returns></returns>
-        ActionResult Submit(object obj);
-    }*/
+        public override bool IsValidForRequest(ControllerContext controllerContext, System.Reflection.MethodInfo methodInfo)
+        {
+            return controllerContext.RequestContext.HttpContext.Request.IsAjaxRequest();
+        }
+    }
 
     public interface IUIController
     {
-        [HttpPost]
-        ActionResult Save(FormCollection collection);
+        [AcceptVerbs(HttpVerbs.Post)]
+        [AjaxOnly]
+        ActionResult Save();
 
         [AcceptVerbs(HttpVerbs.Post)]
+        [AjaxOnly]
         ActionResult Get();
 
         ActionResult List();
 
         ActionResult Search(object obj);
-
-        /// <summary>
-        /// Document Issue to Supplier / Customer
-        /// </summary>
-        /// <param name="obj"></param>
-        /// <returns></returns>
-        ActionResult Issue(object obj);
-
-        /// <summary>
-        /// Document Submit to Inventory
-        /// </summary>
-        /// <param name="obj"></param>
-        /// <returns></returns>
-        ActionResult Submit(object obj);
     }
 }

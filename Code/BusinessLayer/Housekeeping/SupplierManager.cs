@@ -2,19 +2,23 @@
 using DataLayer;
 using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.Web.Mvc;
 
 namespace BusinessLayer.HousekeepingManager
 {
     public class SupplierManager : BusinessManager<Supplier>, IBusinessManager
     {
-        public void SaveRecord(FormCollection formData)
+        public void SaveRecord(object formData, bool isJSON)
         {
-            Supplier obj = Create(formData);
+            if (!isJSON)
+            {
+                Supplier obj = Create(formData);
             Supplier rec = Helper.GetEntity<Supplier>(obj);
 
-            // for insert PrimaryKey is always 0
-            RepositoryManager<Supplier>.SaveRecord(rec, rec.PK_SupplierID != 0);
+                // for insert PrimaryKey is always 0
+                RepositoryManager<Supplier>.SaveRecord(rec, rec.PK_SupplierID != 0);
+            }
         }
 
         public object GetRecord(string recordKeyJson)
@@ -48,9 +52,13 @@ namespace BusinessLayer.HousekeepingManager
 
         protected override Supplier Create(object form)
         {
-            Supplier obj = new Supplier();
-            FormCollection formData = form as FormCollection;
-            SetKeys(obj, formData);
+            //Supplier obj = new Supplier();
+            //FormCollection formData = form as FormCollection;
+            //SetKeys(obj, formData);
+
+            NameValueCollection formData = form as NameValueCollection;
+            Supplier obj = SetKeys(formData);
+            //
 
             obj.Name = formData["Name"];
             obj.Address = formData["Address"];
@@ -79,8 +87,10 @@ namespace BusinessLayer.HousekeepingManager
             // hack for MVC checkbox handling
         }
 
-        private static void SetKeys(Supplier obj, FormCollection formData)
+        private static Supplier SetKeys(NameValueCollection formData)
         {
+            Supplier obj = new Supplier();
+
             if (formData["PK_SupplierID"] == null || String.IsNullOrEmpty(formData["PK_SupplierID"]) || formData["PK_SupplierID"] == "0")
             {
                 obj.Code = CodeGenerator.GetCode(ECodeType.Supplier);
@@ -90,11 +100,8 @@ namespace BusinessLayer.HousekeepingManager
                 obj.PK_SupplierID = Convert.ToInt32(formData["PK_SupplierID"]);
                 obj.Code = formData["Code"];
             }
-        }
 
-        public void SaveRecord(object jsonFormData)
-        {
-            throw new NotImplementedException();
+            return obj;
         }
     }
 }

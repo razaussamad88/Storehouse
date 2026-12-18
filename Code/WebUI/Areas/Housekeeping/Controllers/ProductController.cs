@@ -8,12 +8,13 @@ namespace DejaVu.Areas.Housekeeping.Controllers
 {
     public class ProductController : UIController<ProductManager>, IUIController
     {
-        [HttpPost]
-        public ActionResult Save(FormCollection collection)
+        //public ActionResult Save(FormCollection collection)
+        public ActionResult Save()
         {
             try
             {
-                BusinessManager.SaveRecord(collection);
+                //BusinessManager.SaveRecord(collection);
+                BusinessManager.SaveRecord(Request.Form, false);
 
                 return RedirectToAction("List");
             }
@@ -29,8 +30,11 @@ namespace DejaVu.Areas.Housekeeping.Controllers
             if (!Request.IsAjaxRequest() || Request.Form.Count <= 0)
                 throw new Exception("Ajax and Form fields required");
 
+            object obj = null;
             string jsonStr = Request.Form[0].ToString();
-            object obj = BusinessManager.GetRecord(jsonStr);
+            jsonStr = String.Format("{{ \"PK_ProductID\" : {0}}}", jsonStr);
+
+            obj = BusinessManager.GetRecord(jsonStr);
 
             InitView(EViewType.Edit);
 

@@ -1,9 +1,9 @@
-﻿function sendSubmissionForm(entityObj) {
+﻿function __ajaxShortForm(entityObj) {
     var dataObject = JSON.stringify(entityObj);
 
     $.ajax({
         type: "POST",
-        url: EDIT_POST_URL,
+        url: AJAX_POST_URL,
         data: dataObject,
         datatype: "json",
 
@@ -26,8 +26,10 @@
 
 // RESET FORM
 function ResetForm() {
+
     //Add New VendorInvoice: generating from here
-    //$('#myForm').find('#modalBoxTitle')[0].textContent = EDIT_PAGE_TITLE.replace('Edit', 'Add New');
+    $('#myForm').find('#modalBoxTitle')[0].textContent = CUR_PAGE_TITLE.replace('Edit', 'Add New');
+
     $("#myForm").find("input:hidden").each(function () {
         $(this).val("");
     });
@@ -45,7 +47,7 @@ function EditModalBox(responseData) {
 
     ResetForm();
 
-    $('#myForm').find('#modalBoxTitle')[0].textContent = EDIT_PAGE_TITLE;
+    $('#myForm').find('#modalBoxTitle')[0].textContent = CUR_PAGE_TITLE;
 
     var formData = JSON.parse(responseData);
 

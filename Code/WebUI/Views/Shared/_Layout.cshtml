@@ -10,85 +10,107 @@
     <title>@ViewBag.Title - Inventory Management System</title>
 
     @Styles.Render("~/Styles/css")
+    @*@Scripts.Render("~/bundles/bootstrap")
+        @Scripts.Render("~/bundles/jquery")*@
 
     <link href="@Url.Content("~/Styles/Gridmvc.css")" rel="stylesheet" />
     <link href="@Url.Content("~/Styles/IMS_Customs.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Styles/pageLoading.css")" rel="stylesheet" />
+    <link href="~/Styles/bootstrap-toggledSidebar.css" rel="stylesheet" />
+
     @*<script src="~/Scripts/jquery.unobtrusive-ajax.min.js"> </script>*@
+    @*<script src="https://code.jquery.com/jquery-1.10.2.js"></script>
+        <script src="//code.jquery.com/jquery-1.10.2.js"></script>
+        <script src="//code.jquery.com/ui/1.11.1/jquery-ui.js"></script>*@
 
     @*
         NOT REQUIRED
+        <!-- jQuery Libraries Loading at end of this Page -->
         @Scripts.Render("~/bundles/jquery")
         @Scripts.Render("~/bundles/bootstrap")
     *@
 </head>
 
 <body class="noscroll">
+
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-default navbar-static-top" role="navigation" style="margin-bottom: 0">
+
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+
+            <a href="#menu-toggle" id="menu-toggle" style="float: left;margin: 13px 0 0 5px;">
+                <img src="~/Content/setting.png" class="btn-sidebar" title="Toggle Sidebar" />
+            </a>
+
+            @Html.ActionLink("Bustaan ®", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+        </div>
+        <!-- /.navbar-header -->
+
+        <div class="header-reports">
+            <div class="navbar-header reports"><a class="navbar-brand" href="/">Reports</a></div>
+            @*<a href="#menu-toggle" class="btn btn-default" id="menu-toggle">Toggle Menu</a>*@
+            @*<a href="#menu-toggle" id="menu-toggle"><span class="btn-collapse-sidebar" title="Toggle Sidebar"></span></a>*@
+        </div>
+
+
+        <ul class="nav navbar-top-links navbar-right">
+            <li class="dropdown">
+                <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                    <i class="fa fa-envelope fa-fw"></i> <i class="fa fa-caret-down"></i>
+                </a>
+                @{
+                    Html.RenderPartial("_Messages");
+                }
+                <!-- /.dropdown-messages -->
+            </li>
+            <!-- /.dropdown -->
+
+            <li class="dropdown">
+                <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                    <i class="fa fa-tasks fa-fw"></i> <i class="fa fa-caret-down"></i>
+                </a>
+                @{
+                    Html.RenderPartial("_Tasks");
+                }
+                <!-- /.dropdown-tasks -->
+            </li>
+            <!-- /.dropdown -->
+
+            <li class="dropdown">
+                <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                    <i class="fa fa-bell fa-fw"></i> <i class="fa fa-caret-down"></i>
+                </a>
+                @{
+                    Html.RenderPartial("_Alerts");
+                }
+                <!-- /.dropdown-alerts -->
+            </li>
+            <!-- /.dropdown -->
+
+            <li class="dropdown">
+                <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                    <i class="fa fa-user fa-fw"></i> <i class="fa fa-caret-down"></i>
+                </a>
+                @{
+                    Html.RenderPartial("_User");
+                }
+                <!-- /.dropdown-user -->
+            </li>
+            <!-- /.dropdown -->
+        </ul>
+        <!-- /.navbar-top-links -->
+    </nav>
+
     <div id="wrapper">
 
-        <!-- Navigation -->
-        <nav class="navbar navbar-default navbar-static-top" role="navigation" style="margin-bottom: 0">
-
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-                    <span class="sr-only">Toggle navigation</span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-
-                @Html.ActionLink("Bustaan ®", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
-            </div>
-            <!-- /.navbar-header -->
-
-            <div class="header-reports"><div class="navbar-header reports"><a class="navbar-brand" href="/">Reports</a></div></div>
-
-            <ul class="nav navbar-top-links navbar-right">
-                <li class="dropdown">
-                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
-                        <i class="fa fa-envelope fa-fw"></i> <i class="fa fa-caret-down"></i>
-                    </a>
-                    @{
-                        Html.RenderPartial("_Messages");
-                    }
-                    <!-- /.dropdown-messages -->
-                </li>
-                <!-- /.dropdown -->
-
-                <li class="dropdown">
-                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
-                        <i class="fa fa-tasks fa-fw"></i> <i class="fa fa-caret-down"></i>
-                    </a>
-                    @{
-                        Html.RenderPartial("_Tasks");
-                    }
-                    <!-- /.dropdown-tasks -->
-                </li>
-                <!-- /.dropdown -->
-
-                <li class="dropdown">
-                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
-                        <i class="fa fa-bell fa-fw"></i> <i class="fa fa-caret-down"></i>
-                    </a>
-                    @{
-                        Html.RenderPartial("_Alerts");
-                    }
-                    <!-- /.dropdown-alerts -->
-                </li>
-                <!-- /.dropdown -->
-
-                <li class="dropdown">
-                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
-                        <i class="fa fa-user fa-fw"></i> <i class="fa fa-caret-down"></i>
-                    </a>
-                    @{
-                        Html.RenderPartial("_User");
-                    }
-                    <!-- /.dropdown-user -->
-                </li>
-                <!-- /.dropdown -->
-            </ul>
-            <!-- /.navbar-top-links -->
-
+        <div id="sidebar-wrapper">
             <div class="navbar-default sidebar" role="navigation">
                 <div class="sidebar-nav navbar-collapse">
                     @{
@@ -98,50 +120,121 @@
                 <!-- /.sidebar-collapse -->
             </div>
             <!-- /.navbar-static-side -->
-        </nav>
-
+        </div>
 
         <!-- Page Content -->
-        <div id="page-wrapper">
+        <div id="page-content-wrapper">
+            <div id="page-wrapper">
 
-            @*<div class="row">
-                    <div class="col-lg-12">
-                        <h1 class="page-header">@ViewBag.PageHeading</h1>
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h4 class="page-header">@ViewBag.PageHeading</h4>
+                        </div>
+                        <!-- /.col-lg-12 -->
                     </div>
-                    <!-- /.col-lg-12 -->
-                </div>
-                <!-- /.row -->*@
+                    <!-- /.row -->
+                    @* ------ PAGE BODY ------------------------------------------------------------ *@
 
+                    @{Session["User"] = "System";}
+                    @RenderBody()
 
-            <div class="container-fluid">
-                <div class="row">
-                    <div class="col-lg-12">
-                        @*<h1 class="page-header">@ViewBag.PageHeading</h1>*@
-                        @*<h3 class="page-header">@ViewBag.PageHeading</h3>*@
-                        <h4 class="page-header">@ViewBag.PageHeading</h4>
-                    </div>
-                    <!-- /.col-lg-12 -->
                 </div>
-                <!-- /.row -->
-                @* ------ PAGE BODY ------------------------------------------------------------ *@
-                @RenderBody()
+                <!-- /.container-fluid -->
 
             </div>
-            <!-- /.container-fluid -->
-
+            <!-- /#page-wrapper -->
         </div>
-        <!-- /#page-wrapper -->
     </div>
 
-    <!-- jQuery -->
+    <div class="page-footer">
+        <span>© 2016. Pakistan. The Bustaan Group of Company. All Rights Reserved.</span>
+    </div>
+
+    <div id='loading_wrap' class="pageLoading">
+        @*<span>Loading, please wait...</span>*@
+        <span><img src="~/Content/loading.gif" /></span>
+    </div>
+
+    <!-- jQuery Libraries -->
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/bootstrap")
+    <!-- jQuery Libraries -->
 
     @RenderSection("scripts", required: false)
     @RenderSection("styles", required: false)
 
     <script type="text/javascript">
 
+        $("#menu-toggle").click(function (e) {
+            e.preventDefault();
+            $("#wrapper").toggleClass("toggled");
+            $("#menu-toggle").toggleClass("toggled");
+        });
+
+        // -------------------- Page Loading
+        // Full Page Load
+        $(document).ready(function () {
+            $('#loading_wrap').delay(400).fadeOut("slow");
+        });
+
+        // Ajax Page Load
+        $body = $("body");
+        //$(document).on({
+        //    ajaxStart: function () {
+        //        $body.addClass("loading");
+        //    },
+        //    ajaxStop: function () {
+        //        $body.removeClass("loading");
+        //    }
+        //});
+        // -------------------- Page Loading
+
+        $(function () {
+
+            /* HACK # 001 : starts */
+            var ___tmpStrPageGrid = '.grid-table .grid-cell[data-name="DocStatus"]';
+            var ___tmpCtrlPageGrid = null;
+
+            if ($(___tmpStrPageGrid).length > 0)
+                ___tmpCtrlPageGrid = $(___tmpStrPageGrid);
+            else
+                ___tmpCtrlPageGrid = $(___tmpStrPageGrid.replace('DocStatus', 'DocStatusValue'));
+
+            ___tmpCtrlPageGrid.each(function () {
+
+                var newIcon = '';
+                var icon_template = '<span class="grid-col-icon-PLACEHOLDER_1" title="PLACEHOLDER_2"></span>';
+
+                switch ($(this).text()) {
+                    case "Saved":
+                        //newIcon = icon_save;
+                        newIcon = icon_template.replace('PLACEHOLDER_1', $(this).text().toLowerCase()).replace('PLACEHOLDER_2', $(this).text())
+                        break;
+                    case "Issued":
+                        //newIcon = icon_issue;
+                        newIcon = icon_template.replace('PLACEHOLDER_1', $(this).text().toLowerCase()).replace('PLACEHOLDER_2', $(this).text())
+                        break;
+                    case "Received":
+                        //newIcon = icon_receive;
+                        newIcon = icon_template.replace('PLACEHOLDER_1', $(this).text().toLowerCase()).replace('PLACEHOLDER_2', $(this).text())
+                        break;
+                }
+
+                if (newIcon.length > 0) {
+                    $(this).text('');
+                    $(this).append(newIcon);
+                }
+            });
+            /* HACK # 001 : ends */
+
+            /* HACK # 002 : starts */
+            //$('#page-wrapper').css('min-height', $('#page-wrapper').height() - 20);
+            /* HACK # 002 : ends */
+
+            $('table.grid-table th:not([style*="display:none;"]):first').css('border-radius', '8px 0 0 0')
+            $('table.grid-table th:not([style*="display:none;"]):last').css('border-radius', '0 8px 0 0')
+        });
     </script>
 </body>
 </html>

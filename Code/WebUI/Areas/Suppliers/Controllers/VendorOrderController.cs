@@ -8,21 +8,54 @@ namespace DejaVu.Areas.Suppliers.Controllers
 {
     public class VendorOrderController : UIController<VendorOrderManager>, IUIController
     {
-        public ActionResult Save(FormCollection collection)
+        public ActionResult DoProcess()
         {
+            JsonResult result = null;
+
             try
             {
-                //BusinessManager.SaveRecord(collection);
-
-                //return RedirectToAction("List");
-                BusinessManager.SaveRecord(Request.Form[0]);
-
-                return Json(new { success = true, responseText = "" }, JsonRequestBehavior.AllowGet);
+                BusinessManager.ProcessDocument(Request.Form[0]);
+                result = Json(new { success = true, responseText = "" });
             }
             catch (Exception ex)
             {
-                return View();
+                result = Json(new { success = false, responseText = ex.Message });
             }
+
+            return result;
+        }
+
+        public ActionResult UpdateStatus()
+        {
+            JsonResult result = null;
+
+            try
+            {
+                BusinessManager.UpdateStatus(Request.Form[0]);
+                result = Json(new { success = true, responseText = "" });
+            }
+            catch (Exception ex)
+            {
+                result = Json(new { success = false, responseText = ex.Message });
+            }
+
+            return result;
+        }
+        public ActionResult Save()
+        {
+            JsonResult result = null;
+
+            try
+            {
+                BusinessManager.SaveRecord(Request.Form[0], true);
+                result = Json(new { success = true, responseText = "" });
+            }
+            catch (Exception ex)
+            {
+                result = Json(new { success = false, responseText = ex.Message });
+            }
+
+            return result;
         }
 
         public ActionResult Get()
@@ -40,7 +73,12 @@ namespace DejaVu.Areas.Suppliers.Controllers
 
         public ActionResult List()
         {
-            IEnumerable<object> list = BusinessManager.ListRecords();
+            int pageIndex = 0;
+
+            if (Request["grid-page"] != null)
+                pageIndex = Int32.Parse(Request["grid-page"]);
+
+            IEnumerable <object> list = BusinessManager.ListRecords();
 
             InitView(EViewType.List, "Vendor Orders");
 

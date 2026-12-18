@@ -73,6 +73,7 @@
     </Compile>
     <Compile Include="ExtendedBusinessObject\Product.cs" />
     <Compile Include="ExtendedBusinessObject\Supplier.cs" />
+    <Compile Include="ExtendedBusinessObject\VendorInvoice.cs" />
     <Compile Include="ExtendedBusinessObject\VendorOrder.cs" />
     <Compile Include="ExtendedBusinessObject\VendorOrderDetail.cs" />
     <Compile Include="GeneralLedgerAccount.cs">
@@ -150,6 +151,21 @@
       <DependentUpon>SystemModel.tt</DependentUpon>
     </Compile>
     <Compile Include="vwEnumeration.cs">
+      <DependentUpon>SystemModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="vwGoodsReceiptNote.cs">
+      <DependentUpon>SystemModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="vwGoodsReceiptNoteDetail.cs">
+      <DependentUpon>SystemModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="vwVendorInvoice.cs">
+      <DependentUpon>SystemModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="vwVendorInvoiceDetail.cs">
+      <DependentUpon>SystemModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="vwVendorOrder.cs">
       <DependentUpon>SystemModel.tt</DependentUpon>
     </Compile>
     <Compile Include="vwVendorOrderDetail.cs">

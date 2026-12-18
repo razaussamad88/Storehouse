@@ -23,7 +23,7 @@ namespace BusinessLayer
                 case ECodeType.Product:
                     CODE_LEN = 3; break;
             }
-            
+
             retCode = seqNum.ToString("X").PadLeft(CODE_LEN, '0').Substring(0, CODE_LEN);
             retCode = ECodeTypeStr[(int)codeType] + "-" + retCode;
 

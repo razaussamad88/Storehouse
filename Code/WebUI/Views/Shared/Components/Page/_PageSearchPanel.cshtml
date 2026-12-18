@@ -2,7 +2,7 @@
 @using DejaVu.Common;
 @model IEnumerable<SearchBox>
 
-<div class="panel panel-default">
+<div class="panel panel-default custom-search-box">
     <div class="panel-heading search-box-header">
         @*<span id="modalBoxTitle">Search</span>*@
         <a data-toggle="collapse" href="#searchboxPanel"><span id="modalBoxTitle">Search</span></a>
@@ -72,7 +72,8 @@
 </div>
 <!-- FORM ENDS -->
 
-<script src="https://code.jquery.com/jquery-1.10.2.js"></script>
+@*<script src="https://code.jquery.com/jquery-1.10.2.js"></script>*@
+
 <script>
     $("#searchboxPanelArrow").click(function () {
         $('#modalBoxTitle').click();

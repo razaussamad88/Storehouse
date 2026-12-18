@@ -4,17 +4,21 @@ using Common;
 using System;
 using System.Collections.Generic;
 using System.Web.Mvc;
+using System.Collections.Specialized;
 
 namespace BusinessLayer.HousekeepingManager
 {
     public class ProductManager : BusinessManager<Product>, IBusinessManager
     {
-        public void SaveRecord(FormCollection formData)
+        public void SaveRecord(object formData, bool isJSON)
         {
+            if (!isJSON)
+            {
             Product obj = Create(formData);
             Product rec = Helper.GetEntity<Product>(obj);
 
             RepositoryManager<Product>.SaveRecord(rec, rec.PK_ProductID != 0);
+            }
         }
 
         public object GetRecord(string recordKeyJson)
@@ -48,9 +52,8 @@ namespace BusinessLayer.HousekeepingManager
 
         protected override Product Create(object form)
         {
-            Product obj = new Product();
-            FormCollection formData = form as FormCollection;
-            SetKeys(obj, formData);
+            NameValueCollection formData = form as NameValueCollection;
+            Product obj = SetKeys(formData);
 
             obj.Name = formData["Name"];
 
@@ -65,8 +68,10 @@ namespace BusinessLayer.HousekeepingManager
             return obj;
         }
 
-        private static void SetKeys(Product obj, FormCollection formData)
+        private static Product SetKeys(NameValueCollection formData)
         {
+            Product obj = new Product();
+
             if (formData["PK_ProductID"] == null || String.IsNullOrEmpty(formData["PK_ProductID"]) || formData["PK_ProductID"] == "0")
             {
                 obj.Code = CodeGenerator.GetCode(ECodeType.Product);
@@ -76,11 +81,8 @@ namespace BusinessLayer.HousekeepingManager
                 obj.PK_ProductID = Convert.ToInt32(formData["PK_ProductID"]);
                 obj.Code = formData["Code"];
             }
-        }
 
-        public void SaveRecord(object jsonFormData)
-        {
-            throw new NotImplementedException();
+            return obj;
         }
     }
 }

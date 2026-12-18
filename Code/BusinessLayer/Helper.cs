@@ -1,4 +1,5 @@
-﻿using DataLayer;
+﻿using Common;
+using DataLayer;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -28,6 +29,33 @@ namespace BusinessLayer
         {
             return BusinessLayer.DirectAccess.GetUser(username);
         }
+
+        public static object SetKeys<T>(T refObj)
+        {
+            string objType = refObj.GetType().Name;
+            object retVal = null;
+
+            switch (objType)
+            {
+                case "VendorOrder":
+                    VendorOrder vo = refObj as VendorOrder;
+
+                    if (vo.PK_VendorOrderID == 0)
+                        vo.Code = CodeGenerator.GetCode(ECodeType.VendorOrder);
+                    retVal = vo;
+                    break;
+
+                case "VendorInvoice":
+                    VendorInvoice vi = refObj as VendorInvoice;
+
+                    if (vi.PK_VendorInvoiceID == 0)
+                        vi.Code = CodeGenerator.GetCode(ECodeType.VendorInvoice);
+                    retVal = vi;
+                    break;
+            }
+
+            return retVal;
+        }
     }
 
     public class UserHelper
@@ -46,14 +74,25 @@ namespace BusinessLayer
         {
             //expected data
             //VendorOrder vo = new VendorOrder() { Code = "VO-001", FK_SupplierID = 1, FK_IssueBy = 1, PK_VendorOrderID = 1 };
+            /*
             VendorOrder vo = new VendorOrder() { Code = "", FK_SupplierID = 1, FK_IssueBy = 1, PK_VendorOrderID = 0, IssueDate = DateTime.Now };
             vo.VendorOrderDetail.Add(new VendorOrderDetail() { FK_VendorOrderID = 0, FK_ProductID = 1, Quantity = 100 });
             vo.VendorOrderDetail.Add(new VendorOrderDetail() { FK_VendorOrderID = 0, FK_ProductID = 2, Quantity = 200 });
             vo.VendorOrderDetail.Add(new VendorOrderDetail() { FK_VendorOrderID = 0, FK_ProductID = 3, Quantity = 200 });
+                                                                                                                         */
+
+            //VendorInvoice vo = new VendorInvoice() { Code = "", FK_SupplierID = 1, FK_ReceivedBy = 1, FK_VendorOrderID = 0, ReceivedDate = DateTime.Now };
+            //vo.VendorInvoiceDetail.Add(new VendorInvoiceDetail() { FK_VendorInvoiceID = 0, FK_ProductID = 1, Price = 100 });
+            //vo.VendorInvoiceDetail.Add(new VendorInvoiceDetail() { FK_VendorInvoiceID = 0, FK_ProductID = 2, Price = 200 });
+            //vo.VendorInvoiceDetail.Add(new VendorInvoiceDetail() { FK_VendorInvoiceID = 0, FK_ProductID = 3, Price = 200 });
+
+            List<Common.DocumentStatus> vo = new List<Common.DocumentStatus>();
+            vo.Add(new Common.DocumentStatus() { DocID = 1, EnmDocStatus = 2 });
+            vo.Add(new Common.DocumentStatus() { DocID = 3, EnmDocStatus = 2 });
 
             var serObj = Newtonsoft.Json.JsonConvert.SerializeObject(vo);
-            var derObj = Newtonsoft.Json.JsonConvert.DeserializeObject(serObj, typeof(VendorOrder));
-            var derObj2 = Newtonsoft.Json.JsonConvert.DeserializeObject<VendorOrder>(serObj);
+            var derObj = Newtonsoft.Json.JsonConvert.DeserializeObject(serObj, typeof(VendorInvoice));
+            var derObj2 = Newtonsoft.Json.JsonConvert.DeserializeObject<VendorInvoice>(serObj);
         }
     }
 }

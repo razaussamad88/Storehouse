@@ -2,30 +2,64 @@
 using DejaVu.Common;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Web.Mvc;
 
 namespace DejaVu.Areas.Suppliers.Controllers
 {
-    //public class VendorInvoiceController : UIController<VendorInvoiceManager>, IUIController
-    public class VendorInvoiceController : UIController<VendorInvoiceManager>//, IUIController
+    public class VendorInvoiceController : UIController<VendorInvoiceManager>, IUIController
     {
-        [HttpPost]
-        public ActionResult Save(FormCollection collection)
+        public ActionResult DoProcess()
         {
+            JsonResult result = null;
+
             try
             {
-                BusinessManager.SaveRecord(collection);
-
-                return RedirectToAction("List");
+                BusinessManager.ProcessDocument(Request.Form[0]);
+                result = Json(new { success = true, responseText = "" });
             }
-            catch
+            catch (Exception ex)
             {
-                return View();
+                result = Json(new { success = false, responseText = ex.Message });
             }
+
+            return result;
         }
 
-        [AcceptVerbs(HttpVerbs.Post)]
+        public ActionResult UpdateStatus()
+        {
+            JsonResult result = null;
+
+            try
+            {
+                BusinessManager.UpdateStatus(Request.Form[0]);
+                result = Json(new { success = true, responseText = "" });
+            }
+            catch (Exception ex)
+            {
+                result = Json(new { success = false, responseText = ex.Message });
+            }
+
+            return result;
+        }
+
+        #region UI Controller Intereface
+        public ActionResult Save()
+        {
+            JsonResult result = null;
+
+            try
+            {
+                BusinessManager.SaveRecord(Request.Form[0], true);
+                result = Json(new { success = true, responseText = "" });
+            }
+            catch (Exception ex)
+            {
+                result = Json(new { success = false, responseText = ex.Message });
+            }
+
+            return result;
+        }
+
         public ActionResult Get()
         {
             if (!Request.IsAjaxRequest() || Request.Form.Count <= 0)
@@ -48,13 +82,6 @@ namespace DejaVu.Areas.Suppliers.Controllers
             return View(list);
         }
 
-        public ActionResult Form()
-        {
-            InitView(EViewType.Add, "Create Vendor Invoice");
-
-            return View();
-        }
-
         public ActionResult Search(object obj)
         {
             IEnumerable<object> list = BusinessManager.SearchRecords(obj);
@@ -63,22 +90,39 @@ namespace DejaVu.Areas.Suppliers.Controllers
 
             return View(list);
         }
+        #endregion
 
-        public ActionResult Issue(object obj)
+        public ActionResult AddForm(string key)
         {
-            throw new NotImplementedException();
+            object obj = null;
+            //key = "4";
+
+            // it is VENDOR_ORDER_ID
+            if (!String.IsNullOrEmpty(key))
+            {
+                int iKey = Int32.Parse(key);
+                obj = BusinessManager.GetVORecord(iKey);
+
+                InitView(EViewType.Add, "Create Vendor Invoice");
+            }
+
+            return View(obj);
         }
 
-        public ActionResult Submit(object obj)
+        public ActionResult EditForm(string key)
         {
-            throw new NotImplementedException();
-        }
+            object obj = null;
 
-        protected override void Dispose(bool disposing)
-        {
-            if (disposing) { }
+            // it is VENDOR_INVOICE_ID                
+            if (!String.IsNullOrEmpty(key))
+            {
+                int iKey = Int32.Parse(key);
+                obj = BusinessManager.GetRecord(iKey);
 
-            base.Dispose(disposing);
+                InitView(EViewType.Add, "Vendor Invoice Detail");
+            }
+
+            return View(obj);
         }
     }
 }

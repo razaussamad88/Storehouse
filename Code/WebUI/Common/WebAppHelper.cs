@@ -29,6 +29,15 @@ namespace DejaVu.Common
             return tmp;
         }
 
+        public static string GetChildLink(string code, string jsMethod, string param)
+        {
+            //string tmp = MvcHtmlString.Create(String.Format("<a href='javascript:{0}({1})'>{2}</a>", jsMethod, param, code)).ToHtmlString();
+
+            string tmp = MvcHtmlString.Create(String.Format("<a href='javascript:{0}({1})'>{2}</a>", jsMethod, param, code)).ToHtmlString();
+
+            return tmp;
+        }
+
         /// <summary>
         /// Render combo column for Form Editor Panel, with source type
         /// </summary>
@@ -89,9 +98,9 @@ namespace DejaVu.Common
             return htmlCtrl;
         }
 
-        public static IEnumerable<SelectListItem> GetCombo(Type columnDataEntityType)
+        public static IEnumerable<SelectListItem> GetCombo(Type columnDataEntityType, Enumerations.EDocumentStatus docStatus = Enumerations.EDocumentStatus.None)
         {
-            dynamic items = BusinessLayer.DirectAccess.GetComboList(columnDataEntityType);
+            dynamic items = BusinessLayer.DirectAccess.GetComboList(columnDataEntityType, docStatus);
             List<SelectListItem> list = new List<SelectListItem>();
 
             list.Add(new SelectListItem() { Value = "-1", Text = "- Select -", Disabled = true, Selected = true });
@@ -104,7 +113,7 @@ namespace DejaVu.Common
             return list;
         }
 
-        public static IEnumerable<SelectListItem> GetEnumCombo(EnumerationList enumId)
+        public static IEnumerable<SelectListItem> GetEnumCombo(EnumerationComboList enumId)
         {
             dynamic items = BusinessLayer.DirectAccess.GetEnumCombo((int)enumId);
             List<SelectListItem> list = new List<SelectListItem>();

@@ -8,26 +8,62 @@ namespace BusinessLayer.Suppliers
 {
     public class VendorOrderManager : BusinessManager<VendorOrder>, IBusinessManager
     {
-        public void SaveRecord(FormCollection formData)
+        public void ProcessDocument(object formData)
         {
-            VendorOrder obj = Create(formData);
-            VendorOrder rec = Helper.GetEntity<VendorOrder>(obj);
-
-            RepositoryManager<VendorOrder>.SaveRecord(rec, rec.PK_VendorOrderID != 0);
+            PersistRecord(GetConcereteRecord(formData));
         }
 
-        public void SaveRecord(object jsonFormData)
+        public void SaveRecord(object formData, bool isJSON)
         {
-            var derObj123 = Newtonsoft.Json.JsonConvert.DeserializeObject(jsonFormData.ToString(), typeof(VendorOrder));
+            if (isJSON)
+            {
+                PersistRecord(GetConcereteRecord(formData, false));
+            }
+        }
+
+        public void UpdateStatus(object keyValue)
+        {
+            var tmp = Newtonsoft.Json.JsonConvert.DeserializeObject(keyValue.ToString(), typeof(List<DocumentStatus>));
+            List<DocumentStatus> docStatus = tmp as List<DocumentStatus>;
+            VendorOrder rec = null;
+
+            foreach (DocumentStatus doc in docStatus)
+            {
+                rec = GetRecord(doc.DocID) as VendorOrder;
+                rec.EnmDocStatus = doc.EnmDocStatus;
+                rec.IssueDate = DateTime.Now;
+
+                DataLayer.RepositoryManager<VendorOrder>.SaveRecord(rec, true);
+            }
+        }
+
+        private VendorOrder GetConcereteRecord(object formData, bool doAutoProceessed = true)
+        {
+            var derObj123 = Newtonsoft.Json.JsonConvert.DeserializeObject(formData.ToString(), typeof(VendorOrder));
             //Temp.SampleJSON();
 
             VendorOrder obj = Create(derObj123);
             VendorOrder rec = Helper.GetEntity<VendorOrder>(obj);
 
-            if (rec.PK_VendorOrderID == 0)
-                RepositoryManager<VendorOrder>.InsertTables(rec, rec.PK_VendorOrderID != 0);
+            if (doAutoProceessed)
+            {
+                obj.EnmDocStatus = (int)Enumerations.EDocumentStatus.Issued;
+                obj.IssueDate = DateTime.Now;
+            }
             else
-                DataLayer.Repository.SupplierRepository.UpdateTables(rec, rec.PK_VendorOrderID != 0);
+            {
+                obj.EnmDocStatus = (int)Enumerations.EDocumentStatus.Saved;
+            }
+
+            return obj;
+        }
+
+        private void PersistRecord(VendorOrder record)
+        {
+            if (record.PK_VendorOrderID == 0)
+                RepositoryManager<VendorOrder>.InsertTables(record);
+            else
+                DataLayer.Repository.SupplierRepository.UpdateTables(record);
         }
 
         public object GetRecord(string recordKeyJson)
@@ -40,14 +76,14 @@ namespace BusinessLayer.Suppliers
         public object GetRecord(int recordKey)
         {
             VendorOrder vo = RepositoryManager<VendorOrder>.GetRecord(recordKey);
-            vo.vwVendorOrderDetail = DataLayer.Repository.SupplierRepository.GetRecord(recordKey);
+            vo.vwVendorOrderDetail = DataLayer.Repository.SupplierRepository.GetVODRecord(recordKey);
 
             return vo;
         }
 
         public IEnumerable<object> ListRecords()
         {
-            return RepositoryManager<VendorOrder>.GetPageRecords(PAGE_SIZE, 0);
+            return DataLayer.Repository.SupplierRepository.GetVORecord(-1);
         }
 
         public IEnumerable<object> SearchRecords(object record)
@@ -57,60 +93,15 @@ namespace BusinessLayer.Suppliers
             return RepositoryManager<VendorOrder>.GetSearchRecords(rec);
         }
 
-        public bool IssueDocument(object record)
-        {
-            throw new NotImplementedException();
-        }
-
-        public bool SubmitDocument(object record)
-        {
-            throw new NotImplementedException();
-        }
-
-        /*
-        protected override VendorOrder Create(object form)
-        {
-            VendorOrder obj = new VendorOrder();
-            FormCollection formData = form as FormCollection;
-            SetKeys(obj, formData);
-
-            //obj.Name = formData["Name"];
-            //obj.CashSellMargin = Convert.ToDecimal(formData["CashSellMargin"]);
-            //obj.CreditSellMargin = Convert.ToDecimal(formData["CreditSellMargin"]);
-            //obj.IsActive = formData["IsActive"] == null ? false : true;
-
-            return obj;
-        }
-        */
-
         protected override VendorOrder Create(object obj)
         {
-            VendorOrder newObj = obj as VendorOrder;
+            //VendorOrder newObj = obj as VendorOrder;
 
-            SetKeys(newObj);
+            //SetKeys(newObj);
 
-            return newObj;
-        }
+            //return newObj;
 
-        private static void SetKeys(VendorOrder obj)
-        {
-            if (obj.PK_VendorOrderID == 0)
-            {
-                obj.Code = CodeGenerator.GetCode(ECodeType.VendorOrder);
-            }
-        }
-
-        private static void SetKeys(VendorOrder obj, FormCollection formData)
-        {
-            if (formData["PK_VendorOrderID"] == null || String.IsNullOrEmpty(formData["PK_VendorOrderID"]) || formData["PK_VendorOrderID"] == "0")
-            {
-                obj.Code = CodeGenerator.GetCode(ECodeType.VendorOrder);
-            }
-            else
-            {
-                obj.PK_VendorOrderID = Convert.ToInt32(formData["PK_VendorOrderID"]);
-                obj.Code = formData["Code"];
-            }
+            return Helper.SetKeys(obj as VendorOrder) as VendorOrder;
         }
     }
 }

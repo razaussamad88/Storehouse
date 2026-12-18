@@ -6,6 +6,8 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
+<!-- ===========================================================
+     ***** SEARCH PANEL *******************************************  -->
 @{
     Html.RenderPartial("_PageSearchPanel", new List<SearchBox>() {
         new SearchBox() { DataField="Code", FieldLabel="Code" },
@@ -13,19 +15,12 @@
     });
 
     Html.RenderPartial("_PageButtonPanel", new PageButtons() { Add = true });
-
-    //Html.RenderPartial("_PageGrid");
-
-
-    //List<MvcGridColumn> list = new List<MvcGridColumn>(){
-    //        new MvcGridColumn() {FieldName= "PK_SupplierID", FieldType = MvcGridColumnType.KeyField},
-    //        new MvcGridColumn() {FieldName= "Code", FieldType = MvcGridColumnType.LinkField, HeaderText="Code" },
-    //        new MvcGridColumn() {FieldName= "Name", FieldType = MvcGridColumnType.LinkField, HeaderText="Name" }
-    //    };
-
-    //Html.RenderPartial("_PageGrid");
 }
 
+
+
+<!-- ===========================================================
+     ***** PAGE FORM *******************************************  -->
 @using (Html.BeginForm("Save", "Supplier", FormMethod.Post, new { id = "myForm" }))
 {
     Html.AntiForgeryToken();
@@ -35,33 +30,15 @@
 }
 
 
-@*@Html.Grid(Model).Columns(columns =>
-    {
-        MvcGridHelper<DataLayer.Supplier>.GetColumn(c => c.PK_SupplierID, columns, MvcGridColumnType.KeyField);
-        MvcGridHelper<DataLayer.Supplier>.GetColumn(c => c.Code, columns, MvcGridColumnType.LinkField, "Code");
-        MvcGridHelper<DataLayer.Supplier>.GetColumn(c => c.Name, columns, MvcGridColumnType.TextField, "Name");
-        MvcGridHelper<DataLayer.Supplier>.GetColumn(c => c.Address, columns, MvcGridColumnType.TextField, "Address");
-        MvcGridHelper<DataLayer.Supplier>.GetColumn(c => c.Description, columns, MvcGridColumnType.TextField, "Description");
-        MvcGridHelper<DataLayer.Supplier>.GetColumn(c => c.Contact, columns, MvcGridColumnType.TextField, "Contact");
-        MvcGridHelper<DataLayer.Supplier>.GetColumn(c => c.Email, columns, MvcGridColumnType.TextField, "Email");
-        MvcGridHelper<DataLayer.Supplier>.GetColumn(c => c.Weblink, columns, MvcGridColumnType.TextField, "Weblink");
-
-        MvcGridHelper<DataLayer.Supplier>.GetColumn(c => c.IsActive, columns, MvcGridColumnType.CheckField, "IsActive");
-
-    }).WithPaging(3);*@
-
-@* ------ Grid.MVC -------------------------------------------------- *@
-
-@Html.Grid(Model).Columns(columns =>
+<!-- ===========================================================
+     ***** MVC GRID *******************************************  -->
+<div class="table-list form">
+    @Html.Grid(Model).Columns(columns =>
 {
     columns.Add(c => c.PK_SupplierID, true);
     columns.Add(c => c.Code).Titled("Code")
             .Sanitized(false).Encoded(false)
-            .RenderValueAs(c =>
-                Html.Raw("<a href='javascript:sendSubmissionForm("
-                    + Json.Encode(new DataLayer.Supplier() { PK_SupplierID = c.PK_SupplierID })
-                    + ")'>" + c.Code + "</a>").ToHtmlString()
-                    );
+            .RenderValueAs(c => WebAppHelper.GetChildLink(c.Code, "__ajaxShortForm", c.PK_SupplierID.ToString()));
 
     columns.Add(c => c.Name).Titled("Name");
     columns.Add(c => c.Address).Titled("Address");
@@ -74,29 +51,18 @@
     .Sanitized(false).Encoded(false)
     .RenderValueAs(o => Html.CheckBox("checked", o.IsActive, new { @disabled = "disabled" }));
 
-}).WithPaging(3);
-
-@*.Sortable(true);*@
-@* ------ Grid.MVC -------------------------------------------------- *@
+}).WithPaging((int)ViewBag.GRID_SIZE).Selectable(false);
+</div>
 
 
 
-
-
+<!-- ===========================================================
+     ***** SCRIPTING *******************************************  -->
 @section Scripts {
+    <script src="~/Scripts/Custom/HelperModelBox.js"></script>
     <script type="text/javascript">
 
-        var CONTROLLER_NAME = 'Supplier';
-        var EDIT_POST_URL = '/Housekeeping/' + CONTROLLER_NAME + '/Get';
-        var EDIT_PAGE_TITLE = 'Edit ' + CONTROLLER_NAME;
-
-        //$(document).on("click", "[type='checkbox']", function (e) {
-        //    if (this.checked) {
-        //        $(this).attr("checked", true);
-        //    } else {
-        //        $(this).attr("checked", false);
-        //    }
-        //});
+        var AJAX_POST_URL = '@Url.Action("Get")';
+        var CUR_PAGE_TITLE = 'Edit ' + '@ViewContext.RouteData.Values["Controller"]';
     </script>
-    <script src="~/Scripts/Custom/HelperModelBox.js"></script>
 }

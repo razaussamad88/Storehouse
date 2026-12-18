@@ -14,13 +14,11 @@ namespace DataLayer
     
     public partial class vwVendorOrderDetail
     {
-        public int PK_VendorOrderID { get; set; }
-        public string Code { get; set; }
-        public string Name { get; set; }
         public decimal Quantity { get; set; }
-        public System.DateTime IssueDate { get; set; }
-        public string MessageText { get; set; }
-        public int EnmDocStatus { get; set; }
+        public int FK_VendorOrderID { get; set; }
         public int FK_ProductID { get; set; }
+        public string ProductFullName { get; set; }
+        public string ProductCode { get; set; }
+        public int RESERVED_1 { get; set; }
     }
 }

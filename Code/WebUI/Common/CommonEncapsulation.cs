@@ -1,11 +1,5 @@
 ﻿using Common;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using GridMvc;
-using GridMvc.Filtering;
-using GridMvc.Sorting;
 
 namespace DejaVu.Common
 {
@@ -20,10 +14,12 @@ namespace DejaVu.Common
 
         public bool Issue;
         public bool Return;
+        public bool Receive;
         public bool Cancel;
         public bool Close;
 
         public string URL = String.Empty;
+        public string MethodHandler = String.Empty;
     }
 
     public class SearchBox
@@ -32,7 +28,6 @@ namespace DejaVu.Common
         public string FieldLabel;
     }
 
-    //public enum MvcGridColumnType { KeyField = 0, LinkField, TextField, CheckField }
     public class MvcGridColumn
     {
         public MvcGridColumnType FieldType;

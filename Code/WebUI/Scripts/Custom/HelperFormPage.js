@@ -36,13 +36,15 @@ function createCell(dataName, value, type) {
     return td;
 }
 
-function submitHandler(e) {
-    debugger
+function submitHandler(sender, doProcessed) {
+
+    $(sender).attr('disabled', true);
+
     var dataObject = JSON.stringify(createJSON());
 
     $.ajax({
         type: "POST",
-        url: EDIT_POST_URL,
+        url: doProcessed ? PROCESS_POST_URL : EDIT_POST_URL,
         data: dataObject,
         datatype: "json",
 
@@ -51,15 +53,80 @@ function submitHandler(e) {
 
                 //EditModalBox(response.responseText);    // Populate modal
                 //$("#myModal").modal('show');            // Show modal
+                alert("Success : " + response.responseText);
             }
             else {
-                alert(response.responseText);
+                alert("Failed : " + response.responseText);
             }
+
+            $(sender).attr('disabled', false);
         },
         error: function (response) {
             alert(response + "error!");
         }
     });
+}
+
+function quickProcessHandler() {
+
+    //$(sender).attr('disabled', true);
+
+    var dataObject = JSON.stringify(createDocStatusJSON());
+
+    $.ajax({
+        type: "POST",
+        url: QUICK_PROCESS_POST_URL,
+        data: dataObject,
+        datatype: "json",
+
+        success: function (response) {
+            if (response != null && response.success) {
+
+                //EditModalBox(response.responseText);    // Populate modal
+                //$("#myModal").modal('show');            // Show modal
+                alert("Success : " + response.responseText);
+            }
+            else {
+                alert("Failed : " + response.responseText);
+            }
+
+            $(sender).attr('disabled', false);
+        },
+        error: function (response) {
+            alert(response + "error!");
+        }
+    });
+}
+
+function _libSet_StatusJSON(docID, enmDocStatus) {
+
+    docStatus = {
+        "DocID": docID,
+        "EnmDocStatus": enmDocStatus
+    };
+
+    return docStatus;
+}
+
+
+
+function createJSON() {
+
+    var parent = createParentJSON();
+
+    // creating child records (parsing from MVC Grid Columns)
+    if ($('.grid-mvc table > tbody > tr[id="nullRow"]').length != 1 && $('.grid-mvc table > tbody > tr').length > 0) {
+        $('.grid-table tr').each(function () {
+
+            if ($(this).find("td").length > 0) {
+
+                parent = createChildJSON(this, parent);
+            }
+        });
+    }
+    // creating child records
+
+    return parent;
 }
 
 function SetValue(src, trg, type) {
@@ -125,15 +192,6 @@ $(function () {
 
 
     var sender;
-
-    //$("a[name='delete-record']").click(function () {
-    //    sender = this;
-    //    $("#dialog-confirm").removeClass('hide');
-    //    $("#dialog-confirm").dialog("open");
-
-    //    return false;
-    //});
-
     $(document).on('click', 'a[name="delete-record"]', function () {
         sender = this;
         $("#dialog-confirm").removeClass('hide');

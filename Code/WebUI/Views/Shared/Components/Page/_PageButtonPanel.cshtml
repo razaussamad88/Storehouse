@@ -1,36 +1,43 @@
 ﻿@using DejaVu.Common;
 @model PageButtons
 
-@{
-    if (Model.Create)
-    {
-        <button id="btnAddRecord" type="button" class="btn btn-default" onclick="location.href='@Model.URL'">Create</button>
-    }
+<div class="page-btn-panel">
+    @{
+        if (Model.Create)
+        {
+            <button type="button" class="btn btn-default" onclick="location.href='@Model.URL'">Create</button>
+        }
 
-    if (Model.Add)
-    {
-        <button id="btnAddRecord" type="button" class="btn btn-default" data-toggle="modal" data-target="#myModal" data-backdrop="false">Add</button>
-    }
+        if (Model.Add)
+        {
+            <button id="btnAddRecord" type="button" class="btn btn-default" data-toggle="modal" data-target="#myModal" data-backdrop="false">Add</button>
+        }
 
-    if (Model.Issue)
-    {
-        <button id="btnIssueDoc" type="button" class="btn btn-default" onclick="javascript:void(0)">Issue</button>
-    }
+        if (Model.Issue)
+        {
+            <button type="button" class="btn btn-default" onclick="quickProcessHandler()">Issue</button>
+        }
 
-    if (Model.Return)
-    {
-        <button id="btnIssueDoc" type="button" class="btn btn-default" onclick="javascript:void(0)">Return</button>
-    }
+        if (Model.Receive)
+        {
+            <button type="button" class="btn btn-default" onclick="quickProcessHandler()">Receive</button>
+        }
 
-    if (Model.Cancel)
-    {
-        <button id="btnIssueDoc" type="button" class="btn btn-default" onclick="javascript:void(0)">Cancel</button>
-    }
+        if (Model.Return)
+        {
+            <button type="button" class="btn btn-default" onclick="javascript:void(0)">Return</button>
+        }
 
-    if (Model.Close)
-    {
-        <button id="btnIssueDoc" type="button" class="btn btn-default" onclick="javascript:void(0)">Close</button>
+        if (Model.Cancel)
+        {
+            <button type="button" class="btn btn-default" onclick="javascript:void(0)">Cancel</button>
+        }
+
+        if (Model.Close)
+        {
+            <button type="button" class="btn btn-default" onclick="javascript:void(0)">Close</button>
+        }
     }
-}
+</div>
 
 <br /><br />

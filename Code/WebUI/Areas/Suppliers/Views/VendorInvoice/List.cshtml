@@ -1,6 +1,6 @@
 ﻿@using DejaVu.Common;
 @using GridMvc.Html;
-@model IEnumerable<DataLayer.VendorInvoice>
+@model IEnumerable<DataLayer.vwVendorInvoice>
 
 
 @{
@@ -8,50 +8,73 @@
 }
 
 @{
+    <!-- ===========================================================
+         ***** SEARCH PANEL ****************************************  -->
     Html.RenderPartial("_PageSearchPanel", new List<SearchBox>() {
         new SearchBox() { DataField="Code", FieldLabel="Code" },
         new SearchBox() { DataField="Name", FieldLabel="Name" }
     });
 
-    //Html.RenderPartial("_PageButtonPanel", new PageButtons() { Add = true });
-    Html.RenderPartial("_PageButtonPanel", new PageButtons() { Create = true, URL = @Url.Action("Form") });
+    <!-- ===========================================================
+         ***** BUTTON PANEL ****************************************  -->
+    Html.RenderPartial("_PageButtonPanel", new PageButtons()
+    {
+        Create = true,
+        URL = @Url.Action("AddForm"),
+        Receive = true
+    });
+
+    @Html.Hidden("selectedRows");
 }
 
-@using (Html.BeginForm("Save", "VendorInvoice", FormMethod.Post, new { id = "myForm" }))
-{
-    Html.AntiForgeryToken();
 
-    Html.Partial("FormModalBox", new DataLayer.VendorInvoice());
-    Html.RenderPartial("FormModalBox", new DataLayer.VendorInvoice());
-}
+<!-- ===========================================================
+     ***** MVC GRID ********************************************  -->
+<div class="table-list form">
+    @Html.Grid(Model).Named("pageGrid").Columns(columns =>
+    {
+        // Select
+        columns.Add().Encoded(false).Sanitized(false).SetWidth(30).RenderValueAs(o => Html.CheckBox("chbxSelectRow", false));
 
-@Html.Grid(Model).Columns(columns =>
-{
-    columns.Add(c => c.PK_VendorInvoiceID, true);
-    columns.Add(c => c.Code).Titled("Code")
-            .Sanitized(false).Encoded(false)
-            .RenderValueAs(c =>
-                Html.Raw("<a href='javascript:sendSubmissionForm("
-                    + Json.Encode(new DataLayer.VendorInvoice() { PK_VendorInvoiceID = c.PK_VendorInvoiceID })
-                    + ")'>" + c.Code + "</a>").ToHtmlString()
-                    );
+        columns.Add(c => c.PK_VendorInvoiceID, true);
+        columns.Add(c => c.Code).Titled("Code")
+                .Sanitized(false).Encoded(false)
+                .RenderValueAs(c => WebAppHelper.GetChildLink(c.Code, Url.Action("EditForm") + "/" + c.PK_VendorInvoiceID));
 
-    columns.Add(c => c.ReceivedDate).Titled("Received Date");
-    columns.Add(c => c.Amount).Titled("Amount");
-    columns.Add(c => c.FK_ReceivedBy).Titled("Received By");
-    columns.Add(c => c.FK_SupplierID).Titled("Supplier");
-    columns.Add(c => c.FK_VendorOrderID).Titled("Vendor Order");
-    columns.Add(c => c.EnmDocStatus).Titled("Doc Status");
+        columns.Add(c => c.SupplierFullName).Titled("Supplier");
+        columns.Add(c => c.ReceiverName).Titled("Receiver");
+        columns.Add(c => c.DocStatusValue).Titled("Doc Status");
+        columns.Add(c => c.ReceivedDate).Titled("Received Date");
 
-}).WithPaging(3);
+    }).WithPaging((int)ViewBag.GRID_SIZE);
+</div>
 
 
+
+
+<!-- ===========================================================
+     ***** SCRIPTING *******************************************  -->
 @section Scripts {
-    <script type="text/javascript">
+    <script src="~/Scripts/gridmvc.min.js"></script>
+    <script src="~/Scripts/Custom/HelperFormPage.js"></script>
+    <script src="~/Scripts/Custom/Common.js"></script>
 
-        var CONTROLLER_NAME = 'VendorInvoice';
-        var EDIT_POST_URL = '/Supplier/' + CONTROLLER_NAME + '/Get';
-        var EDIT_PAGE_TITLE = 'Edit ' + CONTROLLER_NAME;
+    <script type="text/javascript">
+        var QUICK_PROCESS_POST_URL = '@Url.Action("UpdateStatus")';
+
+        function createDocStatusJSON() {
+            var statusList = [];
+            for (var i = 0; i < arrSelectedIds.length; i++) {
+                var PK_VendorInvoiceID = arrSelectedIds[i];
+                item = _libSet_StatusJSON(PK_VendorInvoiceID, ENM_DOCUMENT_STATUS.Received);
+                statusList.push(item);
+            }
+
+            return statusList;
+        }
+
+        function _SetPrimaryKey(eventArg) {
+            return eventArg.row.PK_VendorInvoiceID;
+        }
     </script>
-    <script src="~/Scripts/Custom/HelperModelBox.js"></script>
 }

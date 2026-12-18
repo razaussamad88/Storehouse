@@ -6,6 +6,8 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
+<!-- ===========================================================
+     ***** SEARCH PANEL *******************************************  -->
 @{
     Html.RenderPartial("_PageSearchPanel", new List<SearchBox>() {
         new SearchBox() { DataField="Code", FieldLabel="Code" },
@@ -15,6 +17,10 @@
     Html.RenderPartial("_PageButtonPanel", new PageButtons() { Add = true });
 }
 
+
+
+<!-- ===========================================================
+     ***** PAGE FORM *******************************************  -->
 @using (Html.BeginForm("Save", "Product", FormMethod.Post, new { id = "myForm" }))
 {
     Html.AntiForgeryToken();
@@ -23,16 +29,16 @@
     Html.RenderPartial("FormModalBox", new DataLayer.Product());
 }
 
-@Html.Grid(Model).Columns(columns =>
+
+<!-- ===========================================================
+     ***** MVC GRID *******************************************  -->
+<div class="table-list form">
+    @Html.Grid(Model).Columns(columns =>
 {
     columns.Add(c => c.PK_ProductID, true);
     columns.Add(c => c.Code).Titled("Code")
             .Sanitized(false).Encoded(false)
-            .RenderValueAs(c =>
-                Html.Raw("<a href='javascript:sendSubmissionForm("
-                    + Json.Encode(new DataLayer.Product() { PK_ProductID = c.PK_ProductID })
-                    + ")'>" + c.Code + "</a>").ToHtmlString()
-                    );
+            .RenderValueAs(c => WebAppHelper.GetChildLink(c.Code, "__ajaxShortForm", c.PK_ProductID.ToString()));
 
     columns.Add(c => c.Name).Titled("Name");
     columns.Add(c => c.CashSellMargin).Titled("Cash Sell Margin");
@@ -41,18 +47,20 @@
         .Sanitized(false).Encoded(false)
         .RenderValueAs(o => Html.CheckBox("checked", o.IsActive, new { @disabled = "disabled" }));
 
-}).WithPaging(3);
+}).WithPaging((int)ViewBag.GRID_SIZE);
+</div>
 
 
 
 
+<!-- ===========================================================
+     ***** SCRIPTING *******************************************  -->
 @section Scripts {
-    
+
+    <script src="~/Scripts/Custom/HelperModelBox.js"></script>
     <script type="text/javascript">
 
-        var CONTROLLER_NAME = 'Product';
-        var EDIT_POST_URL = '/Housekeeping/' + CONTROLLER_NAME + '/Get';
-        var EDIT_PAGE_TITLE = 'Edit ' + CONTROLLER_NAME;
+        var AJAX_POST_URL = '@Url.Action("Get")';
+        var CUR_PAGE_TITLE = 'Edit ' + '@ViewContext.RouteData.Values["Controller"]';
     </script>
-    <script src="~/Scripts/Custom/HelperModelBox.js"></script>
 }

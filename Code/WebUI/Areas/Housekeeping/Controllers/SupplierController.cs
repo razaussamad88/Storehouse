@@ -9,19 +9,20 @@ namespace DejaVu.Areas.Housekeeping.Controllers
     //[BusinessModule("Supplier")]
     public class SupplierController : UIController<SupplierManager>, IUIController
     {
-        [HttpPost]
-        public ActionResult Save(FormCollection collection)
+        //public ActionResult Save(FormCollection collection)
+        public ActionResult Save()
         {
             try
             {
-                BusinessManager.SaveRecord(collection);
-
-                return RedirectToAction("List");
+                BusinessManager.SaveRecord(Request.Form, false);
             }
+            //catch (Exception ex)
             catch
             {
-                return View();
+
             }
+
+            return RedirectToAction("List");
         }
 
         [AcceptVerbs(HttpVerbs.Post)]
@@ -32,9 +33,8 @@ namespace DejaVu.Areas.Housekeeping.Controllers
 
             object obj = null;
             string jsonStr = Request.Form[0].ToString();
-            //BusinessManager.SaveRecord(null);
+            jsonStr = String.Format("{{ \"PK_SupplierID\" : {0}}}", jsonStr);
 
-            //obj = BusinessManager.GetRecord(HttpUtility.HtmlDecode(jsonStr));
             obj = BusinessManager.GetRecord(jsonStr);
 
             InitView(EViewType.Edit);

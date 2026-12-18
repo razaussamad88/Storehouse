@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Common;
+using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Data.Entity.Core.Objects;
@@ -16,7 +17,7 @@ namespace DataLayer
 
     public abstract class ComboHelper : RepositoryManager
     {
-        public static IEnumerable<ComboItem> GetComboList(string objType)
+        public static IEnumerable<ComboItem> GetComboList(string objType, Enumerations.EDocumentStatus docStatus = Enumerations.EDocumentStatus.None)
         {
             IEnumerable<ComboItem> list = null;
 
@@ -30,6 +31,7 @@ namespace DataLayer
                     {
                         case "Supplier":
                             list = (from x in dbContext.Supplier
+                                    where x.IsActive == true
                                     select new ComboItem
                                     {
                                         Code = x.Code,
@@ -39,6 +41,7 @@ namespace DataLayer
 
                         case "GoodsReceiptNote":
                             list = (from x in dbContext.GoodsReceiptNote
+                                    where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
                                     select new ComboItem
                                     {
                                         Code = x.Code,
@@ -66,6 +69,7 @@ namespace DataLayer
 
                         case "PurchaseReturn":
                             list = (from x in dbContext.PurchaseReturn
+                                    where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
                                     select new ComboItem
                                     {
                                         Code = x.Code,
@@ -75,6 +79,7 @@ namespace DataLayer
 
                         case "VendorInvoice":
                             list = (from x in dbContext.VendorInvoice
+                                    where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
                                     select new ComboItem
                                     {
                                         Code = x.Code,
@@ -84,6 +89,7 @@ namespace DataLayer
 
                         case "VendorOrder":
                             list = (from x in dbContext.VendorOrder
+                                    where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
                                     select new ComboItem
                                     {
                                         Code = x.Code,
@@ -93,6 +99,7 @@ namespace DataLayer
 
                         case "Product":
                             list = (from x in dbContext.Product
+                                    where x.IsActive == true
                                     select new ComboItem
                                     {
                                         Code = x.Code,

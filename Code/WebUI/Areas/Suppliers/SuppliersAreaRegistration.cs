@@ -16,8 +16,8 @@ namespace DejaVu.Areas.Suppliers
         {
             context.MapRoute(
                 "Suppliers_default",
-                "Suppliers/{controller}/{action}/{id}",
-                new { action = "List", id = UrlParameter.Optional }
+                "Suppliers/{controller}/{action}/{key}",
+                new { action = "List", key = UrlParameter.Optional }
             );
         }
     }

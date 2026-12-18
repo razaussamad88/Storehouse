@@ -2,18 +2,69 @@
 using DataLayer;
 using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.Web.Mvc;
 
 namespace BusinessLayer.Suppliers
 {
     public class VendorInvoiceManager : BusinessManager<VendorInvoice>, IBusinessManager
     {
-        public void SaveRecord(FormCollection formData)
+        public void ProcessDocument(object formData)
         {
-            VendorInvoice obj = Create(formData);
+            PersistRecord(GetConcereteRecord(formData));
+        }
+
+        public void SaveRecord(object formData, bool isJSON)
+        {
+            if (isJSON)
+            {
+                PersistRecord(GetConcereteRecord(formData, false));
+            }
+        }
+
+        public void UpdateStatus(object keyValue)
+        {
+            var tmp = Newtonsoft.Json.JsonConvert.DeserializeObject(keyValue.ToString(), typeof(List<DocumentStatus>));
+            List<DocumentStatus> docStatus = tmp as List<DocumentStatus>;
+            VendorInvoice rec = null;
+
+            foreach (DocumentStatus doc in docStatus)
+            {
+                rec = GetRecord(doc.DocID) as VendorInvoice;
+                rec.EnmDocStatus = doc.EnmDocStatus;
+                rec.ReceivedDate = DateTime.Now;
+
+                DataLayer.RepositoryManager<VendorInvoice>.SaveRecord(rec, true);
+            }
+        }
+
+        private VendorInvoice GetConcereteRecord(object formData, bool doAutoProceessed = true)
+        {
+            var derObj123 = Newtonsoft.Json.JsonConvert.DeserializeObject(formData.ToString(), typeof(VendorInvoice));
+            //Temp.SampleJSON();
+
+            VendorInvoice obj = Create(derObj123);
             VendorInvoice rec = Helper.GetEntity<VendorInvoice>(obj);
 
-            RepositoryManager<VendorInvoice>.SaveRecord(rec, rec.PK_VendorInvoiceID != 0);
+            if (doAutoProceessed)
+            {
+                obj.EnmDocStatus = (int)Enumerations.EDocumentStatus.Received;
+                obj.ReceivedDate = DateTime.Now;
+            }
+            else
+            {
+                obj.EnmDocStatus = (int)Enumerations.EDocumentStatus.Saved;
+            }
+
+            return obj;
+        }
+
+        private void PersistRecord(VendorInvoice record)
+        {
+            if (record.PK_VendorInvoiceID == 0)
+                RepositoryManager<VendorInvoice>.InsertTables(record);
+            else
+                DataLayer.Repository.SupplierRepository.UpdateTables(record);
         }
 
         public object GetRecord(string recordKeyJson)
@@ -23,9 +74,25 @@ namespace BusinessLayer.Suppliers
             return RepositoryManager<VendorInvoice>.GetRecord(record.PK_VendorInvoiceID);
         }
 
+        public object GetRecord(int recordKey)
+        {
+            VendorInvoice vo = RepositoryManager<VendorInvoice>.GetRecord(recordKey);
+            vo.vwVendorInvoiceDetail = DataLayer.Repository.SupplierRepository.GetVIDRecord(recordKey);
+
+            return vo;
+        }
+
+        public object GetVORecord(int recordKey)
+        {
+            VendorOrder vo = RepositoryManager<VendorOrder>.GetRecord(recordKey);
+            vo.vwVendorOrderDetail = DataLayer.Repository.SupplierRepository.GetVODRecord(recordKey);
+
+            return vo;
+        }
+
         public IEnumerable<object> ListRecords()
         {
-            return RepositoryManager<VendorInvoice>.GetPageRecords(PAGE_SIZE, 0);
+            return DataLayer.Repository.SupplierRepository.GetVIRecord(-1);
         }
 
         public IEnumerable<object> SearchRecords(object record)
@@ -35,46 +102,9 @@ namespace BusinessLayer.Suppliers
             return RepositoryManager<VendorInvoice>.GetSearchRecords(rec);
         }
 
-        public bool IssueDocument(object record)
+        protected override VendorInvoice Create(object obj)
         {
-            throw new NotImplementedException();
-        }
-
-        public bool SubmitDocument(object record)
-        {
-            throw new NotImplementedException();
-        }
-
-        protected override VendorInvoice Create(object form)
-        {
-            VendorInvoice obj = new VendorInvoice();
-            FormCollection formData = form as FormCollection;
-            SetKeys(obj, formData);
-
-            //obj.Name = formData["Name"];
-            //obj.CashSellMargin = Convert.ToDecimal(formData["CashSellMargin"]);
-            //obj.CreditSellMargin = Convert.ToDecimal(formData["CreditSellMargin"]);
-            //obj.IsActive = formData["IsActive"] == null ? false : true;
-
-            return obj;
-        }
-
-        private static void SetKeys(VendorInvoice obj, FormCollection formData)
-        {
-            if (formData["PK_VendorInvoiceID"] == null || String.IsNullOrEmpty(formData["PK_VendorInvoiceID"]) || formData["PK_VendorInvoiceID"] == "0")
-            {
-                obj.Code = CodeGenerator.GetCode(ECodeType.VendorInvoice);
-            }
-            else
-            {
-                obj.PK_VendorInvoiceID = Convert.ToInt32(formData["PK_VendorInvoiceID"]);
-                obj.Code = formData["Code"];
-            }
-        }
-
-        public void SaveRecord(object jsonFormData)
-        {
-            throw new NotImplementedException();
+            return Helper.SetKeys(obj as VendorInvoice) as VendorInvoice;
         }
     }
 }

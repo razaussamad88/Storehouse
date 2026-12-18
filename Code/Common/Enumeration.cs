@@ -15,10 +15,29 @@ namespace Common
 
     public class Global
     {
-        public const int DEFAULT_PAGE_SIZE = 10;
+        public const int DEFAULT_PAGE_SIZE = 8;
     }
 
-    public enum EnumerationList
+    public class Enumerations
+    {
+        /// <summary>
+        /// This enum list is according to Database Table entry of Enumeration
+        /// </summary>
+        public enum EDocumentStatus
+        {
+            // must be in similar order with database
+            None = 0,
+            Saved = 1,
+            Issued,
+            Cancelled,
+            Returned,
+            Closed,
+            Completed,
+            Received
+        }
+    }
+
+    public enum EnumerationComboList
     {
         DocumentStatus = 1
     }
