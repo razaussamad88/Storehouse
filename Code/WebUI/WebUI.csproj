@@ -179,9 +179,18 @@
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Areas\Accounts\AccountsAreaRegistration.cs" />
+    <Compile Include="Areas\Housekeeping\Controllers\ProductController.cs" />
+    <Compile Include="Areas\Housekeeping\Controllers\SupplierController.cs" />
+    <Compile Include="Areas\Housekeeping\HousekeepingAreaRegistration.cs" />
+    <Compile Include="Areas\Inventory\InventoryAreaRegistration.cs" />
+    <Compile Include="Areas\Suppliers\Controllers\VendorInvoiceController.cs" />
+    <Compile Include="Areas\Suppliers\Controllers\VendorOrderController.cs" />
+    <Compile Include="Areas\Suppliers\SupplierAreaRegistration.cs" />
+    <Compile Include="Common\CommonEncapsulation.cs" />
     <Compile Include="Controllers\HomeController.cs" />
-    <Compile Include="Controllers\BaseViewController.cs" />
-    <Compile Include="Controllers\SupplierController.cs" />
+    <Compile Include="Common\UIController.cs" />
+    <Compile Include="Common\IUIController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -189,6 +198,9 @@
     <Compile Include="Startup.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Areas\Suppliers\Views\VendorInvoice\List.cshtml" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
     <Content Include="Styles\Gridmvc.css" />
     <Content Include="favicon.ico" />
     <Content Include="fonts\fontawesome-webfont.svg" />
@@ -209,6 +221,7 @@
     <Content Include="Styles\bootstrap.min.css" />
     <Content Include="Styles\font-awesome.css" />
     <Content Include="Styles\font-awesome.min.css" />
+    <Content Include="Styles\IMS_Customs.css" />
     <Content Include="Styles\metisMenu.css" />
     <Content Include="Styles\metisMenu.min.css" />
     <Content Include="Styles\morris.css" />
@@ -224,10 +237,20 @@
     <Content Include="Views\Web.config" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Views\Shared\Error.cshtml" />
-    <Content Include="Views\Supplier\Index.cshtml" />
+    <Content Include="Areas\Housekeeping\Views\Supplier\Index.cshtml" />
     <Content Include="Views\Shared\_Layout.cshtml" />
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="Areas\Accounts\Controllers\" />
+    <Folder Include="Areas\Accounts\Models\" />
+    <Folder Include="Areas\Accounts\Views\Shared\" />
+    <Folder Include="Areas\Housekeeping\Models\" />
+    <Folder Include="Areas\Housekeeping\Views\Shared\" />
+    <Folder Include="Areas\Inventory\Controllers\" />
+    <Folder Include="Areas\Inventory\Models\" />
+    <Folder Include="Areas\Inventory\Views\Shared\" />
+    <Folder Include="Areas\Suppliers\Models\" />
+    <Folder Include="Areas\Suppliers\Views\Shared\" />
     <Folder Include="Views\General-Ledger\" />
     <Folder Include="Views\GRN\" />
     <Folder Include="Views\Housekeeping\" />
@@ -243,6 +266,7 @@
     <Folder Include="Views\Receivables\" />
     <Folder Include="Views\Return-Note\" />
     <Folder Include="Views\Return-Slip\" />
+    <Folder Include="Views\Supplier\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="fonts\glyphicons-halflings-regular.woff" />
@@ -261,6 +285,12 @@
     <Content Include="fonts\fontawesome-webfont.woff2" />
     <Content Include="fonts\FontAwesome.otf" />
     <Content Include="Grid.mvc.readme" />
+    <Content Include="Areas\Housekeeping\Views\Edit.cshtml" />
+    <Content Include="Areas\Housekeeping\Views\Index.cshtml" />
+    <Content Include="Areas\Housekeeping\Views\Product\Add.cshtml" />
+    <Content Include="Areas\Housekeeping\Views\Product\List.cshtml" />
+    <Content Include="Areas\Suppliers\Views\VendorOrder\List.cshtml" />
+    <Content Include="Areas\Housekeeping\Views\Supplier\FormModalBox.cshtml" />
     <None Include="Project_Readme.html" />
     <Content Include="Views\Shared\_Tasks.cshtml" />
     <Content Include="Views\Shared\_User.cshtml" />
@@ -268,13 +298,17 @@
     <Content Include="Views\Shared\_LeftNavigation.cshtml" />
     <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Views\Shared\_Messages.cshtml" />
-    <Content Include="Views\Supplier\Add.cshtml" />
+    <Content Include="Areas\Housekeeping\Views\Supplier\Add.cshtml" />
     <Content Include="Styles\font-awesome.css.map" />
-    <Content Include="Views\Supplier\Edit.cshtml" />
-    <Content Include="Views\Supplier\WebGrid_List.cshtml" />
+    <Content Include="Areas\Housekeeping\Views\Supplier\Edit.cshtml" />
     <Content Include="Views\Shared\_GridPager.cshtml" />
     <Content Include="Views\Shared\_Grid.cshtml" />
-    <Content Include="Views\Supplier\List.cshtml" />
+    <Content Include="Areas\Housekeeping\Views\Supplier\List.cshtml" />
+    <Content Include="Views\Shared\Components\HtmlForm.cshtml" />
+    <Content Include="Views\Shared\__Layout.BK.cshtml" />
+    <Content Include="Views\Shared\_PageButtonList.cshtml" />
+    <Content Include="Views\Shared\_PageGrid.cshtml" />
+    <Content Include="Views\Shared\_PageSearchBox.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\BusinessLayer\BusinessLayer.csproj">
@@ -296,13 +330,10 @@
   <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
     <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
   </Target>
-  
   <Target Name="RestoreNpmPkgs">
     <Message Text="Restoring npm packages using installed Node.js/npm..." />
-    <Exec Command="&quot;C:\nvm4w\nodejs\npm.cmd&quot; install"
-          Condition="'$(DONT_INSTALL_NPM)' == ''" />
-    <Message Text="NPM package installation skipped."
-             Condition="'$(DONT_INSTALL_NPM)' != ''" />
+    <Exec Command="&quot;C:\nvm4w\nodejs\npm.cmd&quot; install" Condition="'$(DONT_INSTALL_NPM)' == ''" />
+    <Message Text="NPM package installation skipped." Condition="'$(DONT_INSTALL_NPM)' != ''" />
   </Target>
   <ProjectExtensions>
     <VisualStudio>

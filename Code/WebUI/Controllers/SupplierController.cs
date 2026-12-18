@@ -6,7 +6,7 @@ using System.Web.Mvc;
 namespace DejaVu.Controllers
 {
     //[BusinessModule("Supplier")]
-    public class SupplierController : BaseViewController<SupplierManager>, IBaseViewController
+    public class SupplierController : UIController<SupplierManager>, IUIController
     {
         public ActionResult Index()
         {
@@ -32,9 +32,13 @@ namespace DejaVu.Controllers
             return View();
         }
 
-        public ActionResult Add()
+        public ActionResult Add(object obj)
         {
-            return base.Add();
+            BusinessManager.Create(obj);
+
+            InitView(EViewType.Add);
+
+            return View();
         }
 
         public ActionResult Edit()
@@ -42,13 +46,32 @@ namespace DejaVu.Controllers
             return base.Edit();
         }
 
-        public ActionResult List()
+        public ActionResult List(object obj)
         {
-            IEnumerable<object> suppliers = ModuleManager.GetPageRecords();
+            IEnumerable<object> suppliers = BusinessManager.GetPageRecords();
 
-            base.List();
+            InitView(EViewType.List);
 
             return View(suppliers);
+        }
+
+        public ActionResult Search(object obj)
+        {
+            IEnumerable<object> suppliers = BusinessManager.GetPageRecords(10, 1);
+
+            InitView(EViewType.List);
+
+            return View(suppliers);
+        }
+
+        public ActionResult Issue(object obj)
+        {
+            throw new NotImplementedException();
+        }
+
+        public ActionResult Submit(object obj)
+        {
+            throw new NotImplementedException();
         }
 
         protected override void Dispose(bool disposing)

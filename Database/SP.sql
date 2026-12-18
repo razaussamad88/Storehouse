@@ -1,27 +1,34 @@
 USE [Storehouse]
 GO
-/****** Object:  StoredProcedure [dbo].[usp_GET_NextSequence]    Script Date: 09/12/2016 03:54:00 ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
 
-CREATE
---ALTER 
-PROCEDURE [dbo].[usp_GET_NextSequence] 
-	@rName varchar(50)
+ALTER PROCEDURE [dbo].[usp_GET_NextSequence]
+    @rName VARCHAR(100)
 AS
 BEGIN
-	
-	SET NOCOUNT ON;
-	Declare @ret int
-	
-	SELECT @ret = NEXTVALUE FROM METACOUNTER
-	WHERE NAME = @rName
-	
-	UPDATE METACOUNTER
-	SET NEXTVALUE = @ret+1,
-		CURRENTVALUE = @ret
-	WHERE NAME = @rName;
-	
+    SET NOCOUNT ON;
+
+    DECLARE @ret NUMERIC(20,0);
+
+    BEGIN TRANSACTION;
+
+    SELECT @ret = CAST(NextValue AS NUMERIC(20,0))
+    FROM dbo.METACOUNTER WITH (UPDLOCK, HOLDLOCK)
+    WHERE Name = @rName;
+
+    IF @ret IS NULL
+    BEGIN
+        ROLLBACK TRANSACTION;
+        THROW 50001, 'Counter name does not exist.', 1;
+    END;
+
+    UPDATE dbo.METACOUNTER
+    SET
+        CurrentValue = CAST(@ret AS VARCHAR(50)),
+        NextValue = CAST(@ret + 1 AS VARCHAR(50))
+    WHERE Name = @rName;
+
+    COMMIT TRANSACTION;
+
+    SELECT @ret AS NextSequence;
 END
+GO

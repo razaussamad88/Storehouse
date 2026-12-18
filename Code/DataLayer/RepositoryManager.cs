@@ -12,6 +12,8 @@ namespace DataLayer
     {
         private static object locker = new object();
 
+        protected const int PAGE_SIZE = 10;
+
         protected static void EFTrick(SystemContext dbContext)
         {
             dbContext.Configuration.AutoDetectChangesEnabled = false;
@@ -31,10 +33,11 @@ namespace DataLayer
                     {
                         //x = dbContext.usp_GET_NextSequence(CounterName, x);
 
-                        var nextValue = new ObjectParameter("rNextVal", typeof(int));
-                        var result = dbContext.usp_GET_NextSequence(CounterName, nextValue);
+                        //var nextValue = new ObjectParameter("rNextVal", typeof(int));
+                        var result = dbContext.usp_GET_NextSequence(CounterName).FirstOrDefault();
 
-                        return (int)nextValue.Value;
+                        //return (int)nextValue.Value;
+                        return result.HasValue ? Convert.ToInt32(result.Value) : 0;
                     }
                 }
                 catch (Exception ex)
@@ -49,8 +52,6 @@ namespace DataLayer
             }
         }
     }
-
-
 
     public abstract class RepositoryManager<T> : RepositoryManager
         where T : class
@@ -84,14 +85,10 @@ namespace DataLayer
             }
         }
 
-        public static IEnumerable<T> GetPageRecords()
-        {
-            return GetPageRecords(-1, 0);
-        }
-
-        public static IEnumerable<T> GetPageRecords(int pageSize = 10, int startingPageIndex = 1)
+        public static IEnumerable<T> GetPageRecords(uint pageSize = PAGE_SIZE, uint startingPageIndex = 1)
         {
             IEnumerable<T> list = null;
+            int recordCount = (int)(startingPageIndex * pageSize);
 
             using (SystemContext dbContext = new SystemContext())
             {
@@ -99,10 +96,12 @@ namespace DataLayer
                 {
                     EFTrick(dbContext);
 
-                    if (pageSize * startingPageIndex <= 0)
-                        list = dbContext.Set<T>().AsNoTracking().Distinct().ToList();
+                    if (recordCount > 0)
+                        //list = dbContext.Set<T>().AsNoTracking().Take((int)pageSize).Skip(recordCount).ToList();
+                        list = dbContext.Set<T>().AsNoTracking().OrderBy(x => 1).Take((int)pageSize).Skip(recordCount).ToList();
                     else
-                        list = dbContext.Set<T>().AsNoTracking().Take(pageSize).Skip(startingPageIndex * pageSize).ToList();
+                        //list = dbContext.Set<T>().AsNoTracking().Distinct().Take(PAGE_SIZE).ToList();
+                        list = dbContext.Set<T>().AsNoTracking().Distinct().OrderBy(x => 1).Take(PAGE_SIZE).ToList();
 
                     return list;
                 }
@@ -118,6 +117,24 @@ namespace DataLayer
             }
         }
 
+        public static IEnumerable<T> GetSearchRecords(T record)
+        {
+            throw new NotImplementedException();
+
+            // Create a custom WHERE clause, and call that from out of "GetSearchRecords()".
+
+            //using (SystemContext dbContext = new SystemContext)
+            //{
+            //    //dbContext.Set<Supplier>().Where<Supplier>()
+            //}
+        }
+
+        /// <summary>
+        /// For insertion PrimaryKey is always 0 [isUpdate is false]
+        /// </summary>
+        /// <param name="record"></param>
+        /// <param name="isUpdate"></param>
+        /// <returns></returns>
         public static bool SaveRecord(T record, bool isUpdate = false)
         {
             int recordCount = -1;

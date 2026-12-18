@@ -7,11 +7,11 @@ using System.Threading.Tasks;
 
 namespace BusinessLayer
 {
-    public enum ECodeType { Product = 0, SUP, VO, VI, GRN, PurchaseReturn, VPS, VPR }
+    public enum ECodeType { Product = 0, Supplier, VO, VI, GRN, PurchaseReturn, VPS, VPR }
 
     public static class CodeGenerator
     {
-        public static string[] ECodeTypeStr = { "P", "SUP", "VO", "VI", "GRN", "PR", "VPS", "VPB" };
+        public static string[] ECodeTypeStr = { "P", "S", "VO", "VI", "GRN", "PR", "VPS", "VPB" };
         public static string[] SequenceName = { "PURCHASE_ORDER_CODE", "SUPPLIER_CODE", "VENDOR_ORDER_CODE" };
 
         public static string GetCode(ECodeType codeType)

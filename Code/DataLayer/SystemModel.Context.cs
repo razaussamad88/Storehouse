@@ -37,6 +37,7 @@ namespace DataLayer
         public virtual DbSet<GoodsReceiptNoteDetail> GoodsReceiptNoteDetail { get; set; }
         public virtual DbSet<Inventory> Inventory { get; set; }
         public virtual DbSet<MessageTemplate> MessageTemplate { get; set; }
+        public virtual DbSet<MetaCounter> MetaCounter { get; set; }
         public virtual DbSet<Product> Product { get; set; }
         public virtual DbSet<ProductPricing> ProductPricing { get; set; }
         public virtual DbSet<PurchaseReturn> PurchaseReturn { get; set; }
@@ -49,15 +50,14 @@ namespace DataLayer
         public virtual DbSet<VendorInvoiceDetail> VendorInvoiceDetail { get; set; }
         public virtual DbSet<VendorOrder> VendorOrder { get; set; }
         public virtual DbSet<VendorOrderDetail> VendorOrderDetail { get; set; }
-        public virtual DbSet<MetaCounter> MetaCounter { get; set; }
     
-        public virtual int usp_GET_NextSequence(string rName, ObjectParameter rNextVal)
+        public virtual ObjectResult<Nullable<decimal>> usp_GET_NextSequence(string rName)
         {
             var rNameParameter = rName != null ?
                 new ObjectParameter("rName", rName) :
                 new ObjectParameter("rName", typeof(string));
     
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_GET_NextSequence", rNameParameter, rNextVal);
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Nullable<decimal>>("usp_GET_NextSequence", rNameParameter);
         }
     }
 }
