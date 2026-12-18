@@ -1,30 +1,30 @@
-﻿using BusinessLayer;
-using DataLayer;
+﻿using DataLayer;
 using System;
 using System.Collections.Generic;
+using System.Web.Mvc;
 
 namespace BusinessLayer.HousekeepingManager
 {
-    public class ProductManager : BusinessManager, IBusinessManager
+    public class ProductManager : BusinessManager<Product>, IBusinessManager
     {
-        public bool SaveRecord(object record)
+        public void SaveRecord(FormCollection formData)
         {
-            Product rec = Helper.GetEntity<Product>(record);
+            Product obj = Create(formData);
+            Product rec = Helper.GetEntity<Product>(obj);
 
-            // for insert PrimaryKey is always 0
-            return RepositoryManager<Product>.SaveRecord(rec, rec.PK_ProductID != 0);
+            RepositoryManager<Product>.SaveRecord(rec, rec.PK_ProductID != 0);
         }
 
-        public bool EditRecord(object record)
+        public object GetRecord(string recordKeyJson)
         {
-            Product rec = Helper.GetEntity<Product>(record);
+            Product record = Newtonsoft.Json.JsonConvert.DeserializeObject<Product>(recordKeyJson);
 
-            return RepositoryManager<Product>.SaveRecord(rec, rec.PK_ProductID != 0);
+            return RepositoryManager<Product>.GetRecord(record.PK_ProductID);
         }
 
         public IEnumerable<object> ListRecords()
         {
-            return RepositoryManager<Product>.GetPageRecords(PAGE_SIZE, 1);
+            return RepositoryManager<Product>.GetPageRecords(PAGE_SIZE, 0);
         }
 
         public IEnumerable<object> SearchRecords(object record)
@@ -42,6 +42,38 @@ namespace BusinessLayer.HousekeepingManager
         public bool SubmitDocument(object record)
         {
             throw new NotImplementedException();
+        }
+
+        protected override Product Create(object form)
+        {
+            Product obj = new Product();
+            FormCollection formData = form as FormCollection;
+            SetKeys(obj, formData);
+
+            obj.Name = formData["Name"];
+
+            decimal tmp = Convert.ToDecimal(formData["CashSellMargin"]);
+            obj.CashSellMargin = tmp > 0 ? tmp : 5;
+
+            tmp = Convert.ToDecimal(formData["CreditSellMargin"]);
+            obj.CreditSellMargin = tmp > 0 ? tmp : 5;
+
+            obj.IsActive = formData["IsActive"] == null ? false : true;
+
+            return obj;
+        }
+
+        private static void SetKeys(Product obj, FormCollection formData)
+        {
+            if (formData["PK_ProductID"] == null || String.IsNullOrEmpty(formData["PK_ProductID"]) || formData["PK_ProductID"] == "0")
+            {
+                obj.Code = CodeGenerator.GetCode(ECodeType.Product);
+            }
+            else
+            {
+                obj.PK_ProductID = Convert.ToInt32(formData["PK_ProductID"]);
+                obj.Code = formData["Code"];
+            }
         }
     }
 }

@@ -2,12 +2,32 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using GridMvc;
+using GridMvc.Filtering;
+using GridMvc.Sorting;
 
 namespace DejaVu.Common
 {
-    public class PageButtonList
+    public class PageButtons
     {
-        public bool IsIssue;
-        public bool IsAdd;
+        public bool Add;
+        public bool Issue;
+        public bool Return;
+        public bool Cancel;
+        public bool Close;
+    }
+
+    public class SearchBox
+    {
+        public string DataField;
+        public string FieldLabel;
+    }
+
+    public enum MvcGridColumnType { KeyField = 0, LinkField, TextField, CheckField }
+    public class MvcGridColumn
+    {
+        public MvcGridColumnType FieldType;
+        public string HeaderText;
+        public string FieldName;
     }
 }

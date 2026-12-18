@@ -1,5 +1,5 @@
 ﻿@using DejaVu.Common;
-@using GridMvc.Html
+@using GridMvc.Html;
 @model IEnumerable<DataLayer.Supplier>
 
 @{
@@ -7,15 +7,26 @@
 }
 
 @{
-    //Html.RenderAction("_PageSearchBox");
+    Html.RenderPartial("_PageSearchPanel", new List<SearchBox>() {
+        new SearchBox() { DataField="Code", FieldLabel="Code" },
+        new SearchBox() { DataField="Name", FieldLabel="Name" }
+    });
 
-    Html.Partial("_PageButtonList", new PageButtonList() { IsAdd = true });
-    Html.RenderPartial("_PageButtonList", new PageButtonList() { IsAdd = true });
+    Html.RenderPartial("_PageButtonPanel", new PageButtons() { Add = true });
 
-    //Html.RenderAction("_PageGrid");
+    //Html.RenderPartial("_PageGrid");
+
+
+    //List<MvcGridColumn> list = new List<MvcGridColumn>(){
+    //        new MvcGridColumn() {FieldName= "PK_SupplierID", FieldType = MvcGridColumnType.KeyField},
+    //        new MvcGridColumn() {FieldName= "Code", FieldType = MvcGridColumnType.LinkField, HeaderText="Code" },
+    //        new MvcGridColumn() {FieldName= "Name", FieldType = MvcGridColumnType.LinkField, HeaderText="Name" }
+    //    };
+
+    //Html.RenderPartial("_PageGrid");
 }
 
-@using (Html.BeginForm("Add", "Supplier", FormMethod.Post, new { id = "myForm" }))
+@using (Html.BeginForm("Save", "Supplier", FormMethod.Post, new { id = "myForm" }))
 {
     Html.AntiForgeryToken();
 
@@ -24,12 +35,23 @@
 }
 
 
-@helper CustomRenderingOfColumn(DataLayer.Supplier obj)
-{
-    < input disabled checked= "checked" id = "checked" name = "checked" type = "checkbox" value ={ obj.IsActive} />
-}
+@*@Html.Grid(Model).Columns(columns =>
+    {
+        MvcGridHelper<DataLayer.Supplier>.GetColumn(c => c.PK_SupplierID, columns, MvcGridColumnType.KeyField);
+        MvcGridHelper<DataLayer.Supplier>.GetColumn(c => c.Code, columns, MvcGridColumnType.LinkField, "Code");
+        MvcGridHelper<DataLayer.Supplier>.GetColumn(c => c.Name, columns, MvcGridColumnType.TextField, "Name");
+        MvcGridHelper<DataLayer.Supplier>.GetColumn(c => c.Address, columns, MvcGridColumnType.TextField, "Address");
+        MvcGridHelper<DataLayer.Supplier>.GetColumn(c => c.Description, columns, MvcGridColumnType.TextField, "Description");
+        MvcGridHelper<DataLayer.Supplier>.GetColumn(c => c.Contact, columns, MvcGridColumnType.TextField, "Contact");
+        MvcGridHelper<DataLayer.Supplier>.GetColumn(c => c.Email, columns, MvcGridColumnType.TextField, "Email");
+        MvcGridHelper<DataLayer.Supplier>.GetColumn(c => c.Weblink, columns, MvcGridColumnType.TextField, "Weblink");
+
+        MvcGridHelper<DataLayer.Supplier>.GetColumn(c => c.IsActive, columns, MvcGridColumnType.CheckField, "IsActive");
+
+    }).WithPaging(3);*@
 
 @* ------ Grid.MVC -------------------------------------------------- *@
+
 @Html.Grid(Model).Columns(columns =>
 {
     columns.Add(c => c.PK_SupplierID, true);
@@ -48,11 +70,12 @@
     columns.Add(c => c.Email).Titled("Email");
     columns.Add(c => c.Weblink).Titled("Weblink");
 
-    columns.Add(c => c.IsActive).Titled("IsActive")
+    columns.Add(c => c.IsActive).Titled("Active")
     .Sanitized(false).Encoded(false)
     .RenderValueAs(o => Html.CheckBox("checked", o.IsActive, new { @disabled = "disabled" }));
 
 }).WithPaging(3);
+
 @*.Sortable(true);*@
 @* ------ Grid.MVC -------------------------------------------------- *@
 
@@ -63,101 +86,17 @@
 @section Scripts {
     <script type="text/javascript">
 
-        var EDIT_POST_URL = '/Housekeeping/Supplier/Get';
-        var EDIT_PAGE_TITLE = 'Edit Supplier';
+        var CONTROLLER_NAME = 'Supplier';
+        var EDIT_POST_URL = '/Housekeeping/' + CONTROLLER_NAME + '/Get';
+        var EDIT_PAGE_TITLE = 'Edit ' + CONTROLLER_NAME;
 
-        var sampleJson = { Make: 'Audi', Model: 'A4 Avant', Colour: 'Black', Registered: 2013 };
-
-
-        $(document).on("click", "[type='checkbox']", function (e) {
-            if (this.checked) {
-                //$(this).attr("value", "true");
-                $(this).attr("checked", true);
-            } else {
-                //$(this).attr("value", "false");
-                $(this).attr("checked", false);
-            }
-        });
-
-
-        // RESET FORM
-        function ResetForm() {
-            $('#myForm').find('#modalBoxTitle')[0].textContent = EDIT_PAGE_TITLE.replace('Edit', 'Add New');
-            $("#myForm").find("input:hidden").each(function () {
-                $(this).val("");
-            });
-            //$('#myForm').reset();
-            document.getElementById("myForm").reset();
-        }
-
-        $("#btnAddRecord").bind("click", function () {
-            ResetForm();
-        });
-        // RESET FORM
-
-
-        function EditModalBox(responseData) {
-
-            ResetForm();
-
-            $('#myForm').find('#modalBoxTitle')[0].textContent = EDIT_PAGE_TITLE;
-
-            var formData = JSON.parse(responseData);
-
-            var textboxControls = document.querySelectorAll("#myForm input[type=text]");
-            var textareaControls = document.querySelectorAll("#myForm textarea");
-            var checkboxControls = document.querySelectorAll("#myForm input[type=checkbox]");
-            var hiddenControls = document.querySelectorAll("#myForm input[type=hidden]");
-
-            LoadControls(textboxControls, formData);
-            LoadControls(textareaControls, formData);
-            LoadControls(checkboxControls, formData);
-            LoadControls(hiddenControls, formData);
-        }
-
-        function LoadControls(elements, dataObject) {
-            for (var i = 0; i < elements.length; i++) {
-
-                switch (elements[i].type) {
-                    case 'text':
-                    case 'textarea':
-                    case 'hidden':
-                        elements[i].value = dataObject[elements[i].name];
-                        break;
-                    case 'checkbox':
-                        elements[i].checked = dataObject[elements[i].name];
-                        break;
-                }
-
-                //$(elements[i].name).val(dataObject[elements[i].name]);
-                //$('#myForm').find(elements[i].name).val(dataObject[elements[i].name]);
-            }
-        }
-
-        function sendSubmissionForm(entityObj) {
-            var dataObject = JSON.stringify(entityObj);
-
-            $.ajax({
-                type: "POST",
-                url: EDIT_POST_URL,
-                data: dataObject,
-                datatype: "json",
-
-                success: function (response) {
-                    if (response != null && response.success) {
-
-                        EditModalBox(response.responseText);    // Populate modal
-                        $("#myModal").modal('show');            // Show modal
-                    }
-                    else {
-                        alert(response.responseText);
-                    }
-                },
-                error: function (response) {
-                    alert(response + "error!");
-                }
-            });
-        }
-
+        //$(document).on("click", "[type='checkbox']", function (e) {
+        //    if (this.checked) {
+        //        $(this).attr("checked", true);
+        //    } else {
+        //        $(this).attr("checked", false);
+        //    }
+        //});
     </script>
+    <script src="~/Scripts/Custom/HelperModelBox.js"></script>
 }

@@ -6,31 +6,42 @@ using System.Web.Mvc;
 
 namespace DejaVu.Areas.Suppliers.Controllers
 {
-    public class VendorInvoiceController : UIController<VendorInvoiceManager>
+    public class VendorInvoiceController : UIController<VendorInvoiceManager>, IUIController
     {
-        public ActionResult Add(object obj)
+        [HttpPost]
+        public ActionResult Save(FormCollection collection)
         {
-            BusinessManager.SaveRecord(obj);
+            try
+            {
+                BusinessManager.SaveRecord(collection);
 
-            InitView(EViewType.Add);
-
-            return View();
+                return RedirectToAction("List");
+            }
+            catch
+            {
+                return View();
+            }
         }
 
-        public ActionResult Edit(object obj)
+        [AcceptVerbs(HttpVerbs.Post)]
+        public ActionResult Get()
         {
-            bool isUpdate = BusinessManager.EditRecord(obj);
+            if (!Request.IsAjaxRequest() || Request.Form.Count <= 0)
+                throw new Exception("Ajax and Form fields required");
+
+            string jsonStr = Request.Form[0].ToString();
+            object obj = BusinessManager.GetRecord(jsonStr);
 
             InitView(EViewType.Edit);
 
-            return View();
+            return Json(new { success = true, responseText = Newtonsoft.Json.JsonConvert.SerializeObject(obj) }, JsonRequestBehavior.AllowGet);
         }
 
         public ActionResult List()
         {
             IEnumerable<object> list = BusinessManager.ListRecords();
 
-            InitView(EViewType.List);
+            InitView(EViewType.List, "Vendor Invoices");
 
             return View(list);
         }

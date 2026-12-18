@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="8346b7fef6c746788660277d108283d9" Name="Diagram1">
+      <Diagram DiagramId="0544c334138948e59223c17eab499bf5" Name="Diagram1">
         <EntityTypeShape EntityType="SystemContextModel.AccountPayable" Width="1.5" PointX="10.75" PointY="9.25" IsExpanded="true" />
         <EntityTypeShape EntityType="SystemContextModel.AccountReceivable" Width="1.5" PointX="10.75" PointY="13.25" IsExpanded="true" />
         <EntityTypeShape EntityType="SystemContextModel.BuyingLot" Width="1.5" PointX="0.75" PointY="20.875" IsExpanded="true" />

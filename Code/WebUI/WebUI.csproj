@@ -124,6 +124,10 @@
       <Private>True</Private>
       <HintPath>..\packages\Antlr.3.4.1.9004\lib\Antlr3.Runtime.dll</HintPath>
     </Reference>
+    <Reference Include="ZetaLongPaths, Version=1.0.0.14, Culture=neutral, PublicKeyToken=b764f59068f31f38, processorArchitecture=MSIL">
+      <HintPath>..\packages\ZetaLongPaths.1.0.0.14\lib\net40-full\ZetaLongPaths.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Reference Include="Newtonsoft.Json">
@@ -186,8 +190,10 @@
     <Compile Include="Areas\Inventory\InventoryAreaRegistration.cs" />
     <Compile Include="Areas\Suppliers\Controllers\VendorInvoiceController.cs" />
     <Compile Include="Areas\Suppliers\Controllers\VendorOrderController.cs" />
-    <Compile Include="Areas\Suppliers\SupplierAreaRegistration.cs" />
+    <Compile Include="Areas\Suppliers\SuppliersAreaRegistration.cs" />
     <Compile Include="Common\CommonEncapsulation.cs" />
+    <Compile Include="Common\Helper.cs" />
+    <Compile Include="Common\CustomRazorEngine.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Common\UIController.cs" />
     <Compile Include="Common\IUIController.cs" />
@@ -199,6 +205,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Areas\Suppliers\Views\VendorInvoice\List.cshtml" />
+    <Content Include="Scripts\Custom\HelperModelBox.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
     <Content Include="Styles\Gridmvc.css" />
@@ -237,7 +244,6 @@
     <Content Include="Views\Web.config" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Views\Shared\Error.cshtml" />
-    <Content Include="Areas\Housekeeping\Views\Supplier\Index.cshtml" />
     <Content Include="Views\Shared\_Layout.cshtml" />
   </ItemGroup>
   <ItemGroup>
@@ -251,21 +257,6 @@
     <Folder Include="Areas\Inventory\Views\Shared\" />
     <Folder Include="Areas\Suppliers\Models\" />
     <Folder Include="Areas\Suppliers\Views\Shared\" />
-    <Folder Include="Views\General-Ledger\" />
-    <Folder Include="Views\GRN\" />
-    <Folder Include="Views\Housekeeping\" />
-    <Folder Include="Views\Inventory\" />
-    <Folder Include="Views\Invoice\" />
-    <Folder Include="Views\Lot-Info\" />
-    <Folder Include="Views\Message-Temp\" />
-    <Folder Include="Views\Order\" />
-    <Folder Include="Views\Payables\" />
-    <Folder Include="Views\Payment-Slip\" />
-    <Folder Include="Views\Price\" />
-    <Folder Include="Views\Product\" />
-    <Folder Include="Views\Receivables\" />
-    <Folder Include="Views\Return-Note\" />
-    <Folder Include="Views\Return-Slip\" />
     <Folder Include="Views\Supplier\" />
   </ItemGroup>
   <ItemGroup>
@@ -285,12 +276,18 @@
     <Content Include="fonts\fontawesome-webfont.woff2" />
     <Content Include="fonts\FontAwesome.otf" />
     <Content Include="Grid.mvc.readme" />
-    <Content Include="Areas\Housekeeping\Views\Edit.cshtml" />
-    <Content Include="Areas\Housekeeping\Views\Index.cshtml" />
-    <Content Include="Areas\Housekeeping\Views\Product\Add.cshtml" />
-    <Content Include="Areas\Housekeeping\Views\Product\List.cshtml" />
     <Content Include="Areas\Suppliers\Views\VendorOrder\List.cshtml" />
     <Content Include="Areas\Housekeeping\Views\Supplier\FormModalBox.cshtml" />
+    <Content Include="Areas\Housekeeping\Views\Product\List.cshtml" />
+    <Content Include="Areas\Housekeeping\Views\Product\FormModalBox.cshtml" />
+    <Content Include="Areas\Housekeeping\Views\web.config" />
+    <Content Include="Areas\Housekeeping\Views\Product\Save.cshtml" />
+    <Content Include="Areas\Housekeeping\Views\Supplier\Save.cshtml" />
+    <Content Include="Areas\Suppliers\Views\VendorInvoice\Save.cshtml" />
+    <Content Include="Areas\Suppliers\Views\VendorOrder\Save.cshtml" />
+    <Content Include="Areas\Suppliers\Views\VendorInvoice\FormModalBox.cshtml" />
+    <Content Include="Areas\Suppliers\Views\VendorOrder\FormModalBox.cshtml" />
+    <Content Include="Areas\Suppliers\Views\web.config" />
     <None Include="Project_Readme.html" />
     <Content Include="Views\Shared\_Tasks.cshtml" />
     <Content Include="Views\Shared\_User.cshtml" />
@@ -298,17 +295,14 @@
     <Content Include="Views\Shared\_LeftNavigation.cshtml" />
     <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Views\Shared\_Messages.cshtml" />
-    <Content Include="Areas\Housekeeping\Views\Supplier\Add.cshtml" />
     <Content Include="Styles\font-awesome.css.map" />
-    <Content Include="Areas\Housekeeping\Views\Supplier\Edit.cshtml" />
-    <Content Include="Views\Shared\_GridPager.cshtml" />
-    <Content Include="Views\Shared\_Grid.cshtml" />
+    <Content Include="Views\Shared\Components\Grid\_GridPager.cshtml" />
+    <Content Include="Views\Shared\Components\Grid\_Grid.cshtml" />
     <Content Include="Areas\Housekeeping\Views\Supplier\List.cshtml" />
-    <Content Include="Views\Shared\Components\HtmlForm.cshtml" />
-    <Content Include="Views\Shared\__Layout.BK.cshtml" />
-    <Content Include="Views\Shared\_PageButtonList.cshtml" />
-    <Content Include="Views\Shared\_PageGrid.cshtml" />
-    <Content Include="Views\Shared\_PageSearchBox.cshtml" />
+    <Content Include="Views\Shared\Components\SampleHtmlForm.cshtml" />
+    <Content Include="Views\Shared\Components\Page\_PageButtonPanel.cshtml" />
+    <Content Include="Views\Shared\Components\Page\_PageGrid.cshtml" />
+    <Content Include="Views\Shared\Components\Page\_PageSearchPanel.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\BusinessLayer\BusinessLayer.csproj">

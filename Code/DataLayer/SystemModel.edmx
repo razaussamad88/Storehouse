@@ -190,7 +190,7 @@
           <Property Name="Code" Type="varchar" MaxLength="10" Nullable="false" />
           <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="Address" Type="varchar" MaxLength="200" />
-          <Property Name="Contact" Type="numeric" Precision="18" Scale="0" />
+          <Property Name="Contact" Type="varchar" MaxLength="50" />
           <Property Name="Description" Type="varchar(max)" />
           <Property Name="Email" Type="varchar" MaxLength="50" />
           <Property Name="Weblink" Type="varchar" MaxLength="50" />
@@ -207,9 +207,9 @@
         </EntityType>
         <EntityType Name="VendorInvoice">
           <Key>
-            <PropertyRef Name="PK_VendorInvoice" />
+            <PropertyRef Name="PK_VendorInvoiceID" />
           </Key>
-          <Property Name="PK_VendorInvoice" Type="int" Nullable="false" />
+          <Property Name="PK_VendorInvoiceID" Type="int" Nullable="false" />
           <Property Name="Code" Type="varchar" MaxLength="10" Nullable="false" />
           <Property Name="ReceivedDate" Type="datetime" Nullable="false" />
           <Property Name="FK_ReceivedBy" Type="int" Nullable="false" />
@@ -220,10 +220,10 @@
         </EntityType>
         <EntityType Name="VendorInvoiceDetail">
           <Key>
-            <PropertyRef Name="FK_VendorInvoice" />
+            <PropertyRef Name="FK_VendorInvoiceID" />
             <PropertyRef Name="FK_ProductID" />
           </Key>
-          <Property Name="FK_VendorInvoice" Type="int" Nullable="false" />
+          <Property Name="FK_VendorInvoiceID" Type="int" Nullable="false" />
           <Property Name="FK_ProductID" Type="int" Nullable="false" />
           <Property Name="Price" Type="numeric" Precision="18" Scale="0" Nullable="false" />
         </EntityType>
@@ -554,10 +554,10 @@
           <End Role="VendorInvoiceDetail" Type="Self.VendorInvoiceDetail" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="VendorInvoice">
-              <PropertyRef Name="PK_VendorInvoice" />
+              <PropertyRef Name="PK_VendorInvoiceID" />
             </Principal>
             <Dependent Role="VendorInvoiceDetail">
-              <PropertyRef Name="FK_VendorInvoice" />
+              <PropertyRef Name="FK_VendorInvoiceID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -1021,7 +1021,7 @@
           <Property Name="Code" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="Address" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="Contact" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="Contact" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="Weblink" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
@@ -1044,9 +1044,9 @@
         </EntityType>
         <EntityType Name="VendorInvoice">
           <Key>
-            <PropertyRef Name="PK_VendorInvoice" />
+            <PropertyRef Name="PK_VendorInvoiceID" />
           </Key>
-          <Property Name="PK_VendorInvoice" Type="Int32" Nullable="false" />
+          <Property Name="PK_VendorInvoiceID" Type="Int32" Nullable="false" />
           <Property Name="Code" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="ReceivedDate" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="FK_ReceivedBy" Type="Int32" Nullable="false" />
@@ -1062,10 +1062,10 @@
         </EntityType>
         <EntityType Name="VendorInvoiceDetail">
           <Key>
-            <PropertyRef Name="FK_VendorInvoice" />
+            <PropertyRef Name="FK_VendorInvoiceID" />
             <PropertyRef Name="FK_ProductID" />
           </Key>
-          <Property Name="FK_VendorInvoice" Type="Int32" Nullable="false" />
+          <Property Name="FK_VendorInvoiceID" Type="Int32" Nullable="false" />
           <Property Name="FK_ProductID" Type="Int32" Nullable="false" />
           <Property Name="Price" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
           <NavigationProperty Name="Product" Relationship="Self.FK_VendorInvoiceDetail_Product" FromRole="VendorInvoiceDetail" ToRole="Product" />
@@ -1468,10 +1468,10 @@
           <End Role="VendorInvoiceDetail" Type="Self.VendorInvoiceDetail" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="VendorInvoice">
-              <PropertyRef Name="PK_VendorInvoice" />
+              <PropertyRef Name="PK_VendorInvoiceID" />
             </Principal>
             <Dependent Role="VendorInvoiceDetail">
-              <PropertyRef Name="FK_VendorInvoice" />
+              <PropertyRef Name="FK_VendorInvoiceID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -1869,7 +1869,7 @@
           <EntitySetMapping Name="VendorInvoice">
             <EntityTypeMapping TypeName="SystemContextModel.VendorInvoice">
               <MappingFragment StoreEntitySet="VendorInvoice">
-                <ScalarProperty Name="PK_VendorInvoice" ColumnName="PK_VendorInvoice" />
+                <ScalarProperty Name="PK_VendorInvoiceID" ColumnName="PK_VendorInvoiceID" />
                 <ScalarProperty Name="Code" ColumnName="Code" />
                 <ScalarProperty Name="ReceivedDate" ColumnName="ReceivedDate" />
                 <ScalarProperty Name="FK_ReceivedBy" ColumnName="FK_ReceivedBy" />
@@ -1883,7 +1883,7 @@
           <EntitySetMapping Name="VendorInvoiceDetail">
             <EntityTypeMapping TypeName="SystemContextModel.VendorInvoiceDetail">
               <MappingFragment StoreEntitySet="VendorInvoiceDetail">
-                <ScalarProperty Name="FK_VendorInvoice" ColumnName="FK_VendorInvoice" />
+                <ScalarProperty Name="FK_VendorInvoiceID" ColumnName="FK_VendorInvoiceID" />
                 <ScalarProperty Name="FK_ProductID" ColumnName="FK_ProductID" />
                 <ScalarProperty Name="Price" ColumnName="Price" />
               </MappingFragment>

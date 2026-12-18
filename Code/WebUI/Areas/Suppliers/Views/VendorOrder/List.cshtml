@@ -1,81 +1,56 @@
-﻿@using GridMvc.Html
-@model IEnumerable<DataLayer.Supplier>
+﻿@using DejaVu.Common;
+@using GridMvc.Html;
+@model IEnumerable<DataLayer.VendorOrder>
+
 
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-@using (Html.BeginForm())
-{
-    @Html.AntiForgeryToken()
+@{
+    Html.RenderPartial("_PageSearchPanel", new List<SearchBox>() {
+        new SearchBox() { DataField="Code", FieldLabel="Code" },
+        new SearchBox() { DataField="Name", FieldLabel="Name" }
+    });
 
-    <div class="form-horizontal">
-        <hr />
-        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-        <div class="form-group">
-            <div class="col-md-offset-2 col-md-10">
-                <input type="submit" value="Create" class="btn btn-default" />
-            </div>
-        </div>
-    </div>
+    Html.RenderPartial("_PageButtonPanel", new PageButtons() { Add = true });
 }
 
-
-@*
-    public string Address { get; set; }
-    public string Code { get; set; }
-    public decimal? Contact { get; set; }
-    public string Description { get; set; }
-    public string Email { get; set; }
-    public bool IsActive { get; set; }
-    public string Name { get; set; }
-    public int PK_SupplierID { get; set; }
-    VendorInvoice { get; set; }
-    VendorOrder { get; set; }
-    public string Weblink { get; set; }
-*@
-
-
-@helper CustomRenderingOfColumn(DataLayer.Supplier obj)
+@using (Html.BeginForm("Save", "VendorOrder", FormMethod.Post, new { id = "myForm" }))
 {
-    <input disabled checked="checked" id="checked" name="checked" type="checkbox" value={obj.IsActive} />
+    Html.AntiForgeryToken();
+
+    Html.Partial("FormModalBox", new DataLayer.VendorOrder());
+    Html.RenderPartial("FormModalBox", new DataLayer.VendorOrder());
 }
 
-@* ------ Grid.MVC -------------------------------------------------- *@
 @Html.Grid(Model).Columns(columns =>
 {
-    columns.Add(c => c.PK_SupplierID, true);
-
-    //columns.Add(c => c.Code).Titled("Code");
+    columns.Add(c => c.PK_VendorOrderID, true);
     columns.Add(c => c.Code).Titled("Code")
-    .Sanitized(false).Encoded(false)
-    .RenderValueAs(c => Html.ActionLink(c.Code, "List", "Supplier", new { id = c.Code }, null));
-
-    columns.Add(c => c.Name).Titled("Name");
-    columns.Add(c => c.Address).Titled("Address");
-    columns.Add(c => c.Description).Titled("Description");
-    columns.Add(c => c.Contact).Titled("Contact");
-    columns.Add(c => c.Email).Titled("Email");
-    columns.Add(c => c.Weblink).Titled("Weblink");
-
-    //columns.Add(c => c.IsActive).Titled("IsActive")
-    //.Sanitized(false).Encoded(false)
-    //.RenderValueAs(c => Html.ActionLink(c.Code, "ViewProduct", "Showcase", new { productID = c.IsActive }, null)
-    //.ToHtmlString());
-
-    columns.Add(c => c.IsActive).Titled("IsActive")
-    .Sanitized(false).Encoded(false)
-    .RenderValueAs(o => Html.CheckBox("checked", o.IsActive, new { @disabled = "disabled" }));
-
-    //.RenderValueAs(o => CustomRenderingOfColumn(o));
+            .Sanitized(false).Encoded(false)
+            .RenderValueAs(c =>
+                Html.Raw("<a href='javascript:sendSubmissionForm("
+                    + Json.Encode(new DataLayer.VendorOrder() { PK_VendorOrderID = c.PK_VendorOrderID })
+                    + ")'>" + c.Code + "</a>").ToHtmlString()
+                    );
 
 
-}).WithPaging(3).Sortable(true);
+    columns.Add(c => c.IssueDate).Titled("Issue Date");
+    columns.Add(c => c.FK_SupplierID).Titled("Supplier");
+    columns.Add(c => c.FK_IssueBy).Titled("Vendor Order");
+    columns.Add(c => c.EnmDocStatus).Titled("Doc Status");
 
-<div>
-    @Html.ActionLink("Back to List", "Index")
-</div>
+}).WithPaging(3);
+        
+
 
 @section Scripts {
-    @Scripts.Render("~/bundles/jqueryval")
+    <script type="text/javascript">
+
+        var CONTROLLER_NAME = 'VendorOrder';
+        var EDIT_POST_URL = '/Supplier/' + CONTROLLER_NAME + '/Get';
+        var EDIT_PAGE_TITLE = 'Edit ' + CONTROLLER_NAME;
+    </script>
+    <script src="~/Scripts/Custom/HelperModelBox.js"></script>
 }

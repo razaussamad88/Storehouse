@@ -3,14 +3,16 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web.Mvc;
 
 namespace BusinessLayer
 {
     public interface IBusinessManager
     {
-        bool SaveRecord(object record);
+        // for insert PrimaryKey is always 0
+        void SaveRecord(FormCollection formData);
 
-        bool EditRecord(object record);
+        object GetRecord(string recordKeyJson);
 
         IEnumerable<object> ListRecords();
 
@@ -31,11 +33,16 @@ namespace BusinessLayer
         bool SubmitDocument(object record);
     }
 
-    public abstract class BusinessManager
+    public abstract class BusinessManager<T>
     {
         protected const int PAGE_SIZE = 10;
 
         public BusinessManager()
         { }
+
+        protected virtual T Create(object form)
+        {
+            return default(T);
+        }
     }
 }

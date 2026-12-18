@@ -7,48 +7,10 @@ using System.Web.Mvc;
 namespace DejaVu.Areas.Housekeeping.Controllers
 {
     //[BusinessModule("Supplier")]
-    public class SupplierController : UIController<SupplierManager>//, IUIController
+    public class SupplierController : UIController<SupplierManager>, IUIController
     {
-        /*
-        public ActionResult Index()
-        {
-            ViewBag.Title = "Landing Page";
-
-            SupplierManager mgr = new SupplierManager();
-
-            try
-            {
-                // inserting
-                for (int i = 1; i <= 20; i++)
-                {
-                    mgr.SaveRecord(mgr.Create(i.ToString(), i.ToString(), null, 0, "", "", "", true));
-                }
-
-                mgr.GetPageRecords();
-            }
-            catch (Exception ex)
-            {
-                ViewBag.Error = ex.Message + "\r\n" + ex.InnerException;
-            }
-
-            return View();
-        }
-        */
-
-        // POST: Housekeeping/Product/Add
         [HttpPost]
-        public ActionResult Add(FormCollection collection)
-        {
-            return Save(collection);
-        }
-
-        [HttpPost]
-        public ActionResult Edit(FormCollection collection)
-        {
-            return Save(collection);
-        }
-
-        private ActionResult Save(FormCollection collection)
+        public ActionResult Save(FormCollection collection)
         {
             try
             {

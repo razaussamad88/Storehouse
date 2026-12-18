@@ -14,7 +14,7 @@ namespace DataLayer
     
     public partial class VendorInvoiceDetail
     {
-        public int FK_VendorInvoice { get; set; }
+        public int FK_VendorInvoiceID { get; set; }
         public int FK_ProductID { get; set; }
         public decimal Price { get; set; }
     

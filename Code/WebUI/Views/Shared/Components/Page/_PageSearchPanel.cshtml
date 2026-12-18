@@ -1,0 +1,85 @@
+﻿@using System.Web.UI.WebControls;
+@using DejaVu.Common;
+@model IEnumerable<SearchBox>
+
+<div class="panel panel-default">
+    <div class="panel-heading search-box-header">
+        @*<span id="modalBoxTitle">Search</span>*@
+        <a data-toggle="collapse" href="#searchboxPanel"><span id="modalBoxTitle">Search</span></a>
+        <a data-toggle="collapse" href="#searchboxPanel"><span id="searchboxPanelArrow" class="fa arrow"></span></a>
+    </div>
+
+    <div id="searchboxPanel" class="panel-collapse collapse">
+        <div class="panel-body">
+            <div class="row">
+                <!-- SINGLE ROW -->
+                @{
+                    int ctrlCount = 0;
+                    List<SearchBox> arrEven = new List<SearchBox>();
+                    List<SearchBox> arrOdd = new List<SearchBox>();
+
+                    foreach (SearchBox obj in Model)
+                    {
+                        if (ctrlCount % 2 == 0)
+                        {
+                            arrEven.Add(obj);
+                        }
+                        else
+                        {
+                            arrOdd.Add(obj);
+                        }
+
+                        ctrlCount++;
+                    }
+
+                    <div class="col-lg-6">
+                        @{
+                            foreach (SearchBox obj in arrEven)
+                            {
+                                <div class="form-group input-group">
+                                    <span class="input-group-addon">@obj.FieldLabel</span>
+                                    <input type="text" name="@obj.DataField" class="form-control" placeholder="@obj.FieldLabel" />
+                                </div>
+                            }
+                        }
+                    </div>
+
+
+                    <div class="col-lg-6">
+                        @{
+                            foreach (SearchBox obj in arrOdd)
+                            {
+                                <div class="form-group input-group">
+                                    <span class="input-group-addon">@obj.FieldLabel</span>
+                                    <input type="text" name="@obj.DataField" class="form-control" placeholder="@obj.FieldLabel" />
+                                </div>
+                            }
+                        }
+                    </div>
+                }
+                <!-- SINGLE ROW -->
+
+            </div>
+            <!-- /.row (nested) -->
+
+            <hr style="margin: 4px 0 10px 0" />
+            <div>
+                <button type="submit" class="btn btn-default">Search</button>
+            </div>
+        </div>
+    </div>
+    <!-- /.panel-body -->
+</div>
+<!-- FORM ENDS -->
+
+<script src="https://code.jquery.com/jquery-1.10.2.js"></script>
+<script>
+    $("#searchboxPanelArrow").click(function () {
+        $('#modalBoxTitle').click();
+    });
+
+    $('a').click(function () {
+        $(this).blur();
+        $('#searchboxPanelArrow').toggleClass("active");
+    });
+</script>

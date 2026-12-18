@@ -43,3 +43,23 @@
     resize: none;
     overflow: hidden;
 }
+
+.search-box-header,
+.search-box-header a,
+.search-box-header a:active,
+.search-box-header a:visited,
+.search-box-header a:hover {
+    /*padding:*/ 4px 15px;
+    padding: 4px 8px;
+    font-weight: bold;
+    color: #948b8b !important;
+    /*text-align: center;*/
+}
+
+span#searchboxPanelArrow {
+    margin: 0 8px;
+}
+
+span.fa.arrow.active:before {
+    content: "\f107";
+}

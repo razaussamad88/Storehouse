@@ -1,0 +1,29 @@
+﻿@using DejaVu.Common;
+@model PageButtons
+
+@{
+    if (Model.Add)
+    {
+        <button id="btnAddRecord" type="button" class="btn btn-default" data-toggle="modal" data-target="#myModal" data-backdrop="false">Add</button>
+    }
+
+    if (Model.Issue)
+    {
+        <button id="btnIssueDoc" type="button" class="btn btn-default" onclick="javascript:void(0)">Issue</button>
+    }
+
+    if (Model.Return)
+    {
+        <button id="btnIssueDoc" type="button" class="btn btn-default" onclick="javascript:void(0)">Return</button>
+    }
+
+    if (Model.Cancel)
+    {
+        <button id="btnIssueDoc" type="button" class="btn btn-default" onclick="javascript:void(0)">Cancel</button>
+    }
+
+    if (Model.Close)
+    {
+        <button id="btnIssueDoc" type="button" class="btn btn-default" onclick="javascript:void(0)">Close</button>
+    }
+}

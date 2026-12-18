@@ -20,7 +20,7 @@ namespace DataLayer
             this.VendorInvoiceDetail = new HashSet<VendorInvoiceDetail>();
         }
     
-        public int PK_VendorInvoice { get; set; }
+        public int PK_VendorInvoiceID { get; set; }
         public string Code { get; set; }
         public System.DateTime ReceivedDate { get; set; }
         public int FK_ReceivedBy { get; set; }

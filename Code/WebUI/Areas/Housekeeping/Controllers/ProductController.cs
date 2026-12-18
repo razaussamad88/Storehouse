@@ -6,19 +6,16 @@ using System.Web.Mvc;
 
 namespace DejaVu.Areas.Housekeeping.Controllers
 {
-    public class ProductController : UIController<ProductManager>
+    public class ProductController : UIController<ProductManager>, IUIController
     {
-        // How to handle POST Request only methods
-        /*
-        // POST: Housekeeping/Product/Add
         [HttpPost]
-        public ActionResult Add(FormCollection collection)
+        public ActionResult Save(FormCollection collection)
         {
             try
             {
-                // TODO: Add insert logic here
+                BusinessManager.SaveRecord(collection);
 
-                return RedirectToAction("Index");
+                return RedirectToAction("List");
             }
             catch
             {
@@ -26,54 +23,25 @@ namespace DejaVu.Areas.Housekeeping.Controllers
             }
         }
 
-        // GET: Housekeeping/Product/Edit/5
-        public ActionResult Edit(int id)
+        [AcceptVerbs(HttpVerbs.Post)]
+        public ActionResult Get()
         {
-            return View();
-        }
+            if (!Request.IsAjaxRequest() || Request.Form.Count <= 0)
+                throw new Exception("Ajax and Form fields required");
 
-        // POST: Housekeeping/Product/Edit/5
-        [HttpPost]
-        public ActionResult Edit(int id, FormCollection collection)
-        {
-            try
-            {
-                // TODO: Add update logic here
-
-                return RedirectToAction("Index");
-            }
-            catch
-            {
-                return View();
-            }
-        }
-        */
-        ///
-
-
-        public ActionResult Add(object obj)
-        {
-            BusinessManager.SaveRecord(obj);
-
-            InitView(EViewType.Add);
-
-            return View();
-        }
-
-        public ActionResult Edit(object obj)
-        {
-            bool isUpdate = BusinessManager.EditRecord(obj);
+            string jsonStr = Request.Form[0].ToString();
+            object obj = BusinessManager.GetRecord(jsonStr);
 
             InitView(EViewType.Edit);
 
-            return View();
+            return Json(new { success = true, responseText = Newtonsoft.Json.JsonConvert.SerializeObject(obj) }, JsonRequestBehavior.AllowGet);
         }
 
         public ActionResult List()
         {
             IEnumerable<object> list = BusinessManager.ListRecords();
 
-            InitView(EViewType.List);
+            InitView(EViewType.List, "Products");
 
             return View(list);
         }
