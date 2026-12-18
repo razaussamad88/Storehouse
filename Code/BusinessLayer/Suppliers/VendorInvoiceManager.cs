@@ -1,4 +1,5 @@
-﻿using DataLayer;
+﻿using Common;
+using DataLayer;
 using System;
 using System.Collections.Generic;
 using System.Web.Mvc;
@@ -69,6 +70,11 @@ namespace BusinessLayer.Suppliers
                 obj.PK_VendorInvoiceID = Convert.ToInt32(formData["PK_VendorInvoiceID"]);
                 obj.Code = formData["Code"];
             }
+        }
+
+        public void SaveRecord(object jsonFormData)
+        {
+            throw new NotImplementedException();
         }
     }
 }

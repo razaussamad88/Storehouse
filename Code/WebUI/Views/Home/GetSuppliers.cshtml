@@ -1,0 +1,35 @@
+﻿@using ThisController = DejaVu.Controllers.HomeController
+@using System.Collections
+@model IEnumerable<DejaVu.Controllers.mySupplier>
+
+<div id="gridContainer">
+    @Html.Partial("_GridCtrl", Model)
+</div>
+
+
+
+@section scripts
+{
+    @*@Scripts.Render("~/bundles/gridDemo.js")*@
+    @*@Scripts.Render("~/Scripts/gridmvc-ext.js")
+        @Scripts.Render("~/Scripts/gridmvc.js")
+        @Scripts.Render("~/Scripts/ladda-bootstrap/ladda.min.js")
+        @Scripts.Render("~/Scripts/ladda-bootstrap/spin.min.js")*@
+
+    <script type="text/javascript">
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("GetSuppliers")',
+            //data: { regionId: regId, facilityId: facId },
+            data: {},
+            success: function (returndata) {
+                if (!returndata.ok) {
+                    window.alert(' error : ' + returndata.message);
+                } else {
+                    //$('#tabs').tabs({ disabled: [] });
+                    $('#gridContainer').html(returndata);
+                }
+            }
+        });
+    </script>
+}

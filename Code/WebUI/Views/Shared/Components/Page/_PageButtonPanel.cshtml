@@ -2,6 +2,11 @@
 @model PageButtons
 
 @{
+    if (Model.Create)
+    {
+        <button id="btnAddRecord" type="button" class="btn btn-default" onclick="location.href='@Model.URL'">Create</button>
+    }
+
     if (Model.Add)
     {
         <button id="btnAddRecord" type="button" class="btn btn-default" data-toggle="modal" data-target="#myModal" data-backdrop="false">Add</button>
@@ -27,3 +32,5 @@
         <button id="btnIssueDoc" type="button" class="btn btn-default" onclick="javascript:void(0)">Close</button>
     }
 }
+
+<br /><br />

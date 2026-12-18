@@ -1,0 +1,122 @@
+﻿
+using Common;
+using GridMvc.Columns;
+using System;
+using System.Collections.Generic;
+using System.Linq.Expressions;
+using System.Text;
+using System.Web.Mvc;
+
+namespace DejaVu.Common
+{
+    public abstract class WebAppHelper
+    {
+        public static string GetLinkColumn(string code, string jsMethod)
+        {
+            string tmp = MvcHtmlString.Create(String.Format("<a href='javascript:{0}'>{1}</a>", jsMethod, code)).ToHtmlString();
+            return tmp;
+        }
+
+        /// <summary>
+        /// Render Column for Mvc.Grid
+        /// </summary>
+        /// <param name="code"></param>
+        /// <param name="pageUrl"></param>
+        /// <returns></returns>
+        public static string GetChildLink(string code, string pageUrl)
+        {
+            string tmp = MvcHtmlString.Create(String.Format("<a href='{0}'>{1}</a>", pageUrl, code)).ToHtmlString();
+            return tmp;
+        }
+
+        /// <summary>
+        /// Render combo column for Form Editor Panel, with source type
+        /// </summary>
+        /// <param name="column"></param>
+        /// <param name="obj"></param>
+        /// <returns></returns>
+        public static MvcHtmlString GetGridColumn(GridColumn column, Type obj)
+        {
+            MvcHtmlString htmlCtrl = null;
+
+            switch (column.FieldType)
+            {
+                case MvcGridColumnType.ComboField:
+                    dynamic items = BusinessLayer.DirectAccess.GetComboList(obj);
+
+                    StringBuilder sb = new StringBuilder();
+                    sb.AppendFormat("<select name='{0}' class='form-control'>", column.FieldName);
+                    sb.Append("<option disabled selected>- Select -</option>");
+
+                    foreach (var item in items)
+                    {
+                        sb.AppendFormat("<option value='{0}'>{1}</option>", item.Id, item.Code);
+                    }
+
+                    sb.Append("</select>");
+
+                    htmlCtrl = MvcHtmlString.Create(sb.ToString());
+                    break;
+            }
+
+            return htmlCtrl;
+        }
+
+        /// <summary>
+        /// Render any column for Form Editor Panel
+        /// </summary>
+        /// <param name="column"></param>
+        /// <returns></returns>
+        public static MvcHtmlString GetGridColumn(GridColumn column)
+        {
+            MvcHtmlString htmlCtrl = null;
+
+            switch (column.FieldType)
+            {
+                case MvcGridColumnType.TextField:
+                    htmlCtrl = MvcHtmlString.Create(String.Format("<input type='text' class='form-control' name='{0}' />", column.FieldName));
+                    break;
+
+                case MvcGridColumnType.CheckField:
+                    htmlCtrl = MvcHtmlString.Create(String.Format("<input type='check' class='form-control' name='{0}' />", column.FieldName));
+                    break;
+
+                case MvcGridColumnType.KeyField:
+                    htmlCtrl = MvcHtmlString.Create(String.Format("<input type='hidden' name='{0}' style='display:none' />", column.FieldName));
+                    break;
+            }
+
+            return htmlCtrl;
+        }
+
+        public static IEnumerable<SelectListItem> GetCombo(Type columnDataEntityType)
+        {
+            dynamic items = BusinessLayer.DirectAccess.GetComboList(columnDataEntityType);
+            List<SelectListItem> list = new List<SelectListItem>();
+
+            list.Add(new SelectListItem() { Value = "-1", Text = "- Select -", Disabled = true, Selected = true });
+
+            foreach (var item in items)
+            {
+                list.Add(new SelectListItem() { Value = Convert.ToString(item.Id), Text = Convert.ToString(item.Code) });
+            }
+
+            return list;
+        }
+
+        public static IEnumerable<SelectListItem> GetEnumCombo(EnumerationList enumId)
+        {
+            dynamic items = BusinessLayer.DirectAccess.GetEnumCombo((int)enumId);
+            List<SelectListItem> list = new List<SelectListItem>();
+
+            list.Add(new SelectListItem() { Value = "-1", Text = "- Creating -", Disabled = true, Selected = true });
+
+            foreach (var item in items)
+            {
+                list.Add(new SelectListItem() { Value = Convert.ToString(item.Id), Text = Convert.ToString(item.Code) });
+            }
+
+            return list;
+        }
+    }
+}

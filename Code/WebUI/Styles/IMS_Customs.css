@@ -35,6 +35,10 @@
     font-weight: bold;
 }
 
+    .modern-engraved-style5.form span {
+        font-size: 14px !important;
+    }
+
 .form-group label {
     color: #5d8d89 !important;
 }
@@ -49,12 +53,12 @@
 .search-box-header a:active,
 .search-box-header a:visited,
 .search-box-header a:hover {
-    /*padding:*/ 4px 15px;
     padding: 4px 8px;
     font-weight: bold;
     color: #948b8b !important;
-    /*text-align: center;*/
+    font-size: 14px !important;
 }
+
 
 span#searchboxPanelArrow {
     margin: 0 8px;
@@ -62,4 +66,168 @@ span#searchboxPanelArrow {
 
 span.fa.arrow.active:before {
     content: "\f107";
+}
+
+.navbar-default.sidebar {
+    width: 230px !important;
+    margin-top: 10px;
+}
+
+#page-wrapper {
+    margin-left: 230px !important;
+}
+
+.page-header {
+    margin-top: 30px !important;
+}
+
+.navbar-top-links li a {
+    font-size: 14px !important;
+}
+
+body,
+.btn,
+.input-group-addon,
+.custom-search-form .form-control,
+.form-control {
+    font-size: 12px !important;
+}
+
+.btn {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+}
+
+.container-fluid {
+    padding-left: 8px !important;
+}
+
+.custom-search-form .form-control {
+    height: 29px !important;
+}
+
+
+.header-reports {
+    display: inline-block;
+    width: 65%;
+    /*border: red 1px solid;*/
+}
+
+    .header-reports > .navbar-header.reports {
+        float: right;
+        position: relative;
+        clear: both;
+    }
+
+        .header-reports > .navbar-header.reports a {
+            color: #212727 !important;
+            /*background-color: #5D8D89 !important;*/
+            /*text-shadow: 0px 1px 0px rgba(255,255,255,.3), 0px -1px 0px rgba(0,0,0,.7) !important;*/
+            font-weight: bold;
+        }
+
+a.navbar-brand {
+    font-size: 16px !important;
+}
+
+
+.form .panel-heading {
+    padding: 8px 15px !important;
+    font-size: 14px !important;
+}
+
+
+
+.form .grid-mvc .grid-row .grid-cell {
+    padding: 4px 10px !important;
+}
+
+.form .grid-mvc,
+.form .form-control,
+.form .input-group-addon {
+    font-size: 11px !important;
+}
+
+.form .form-control {
+    height: 30px;
+}
+
+.form .grid-wrap {
+    /*height: 269px;*/
+}
+
+.form .pagination {
+    margin: 6px 0;
+}
+
+    .form .pagination > li > a,
+    .form .pagination > li > span {
+        padding: 2px 8px;
+    }
+
+.form .grid-mvc .content-wrapper {
+    min-height: 225px;
+}
+
+body.noscroll {
+    overflow: hidden;
+}
+
+.btn:focus {
+    outline: none;
+}
+
+.btn:hover {
+    outline: 0 !important;
+}
+
+#ui-datepicker-div {
+    font-size: 11px;
+}
+
+.grid-col-icon-del, .grid-col-icon-edit {
+    display: inline-block;
+    height: 16px;
+    width: 16px;
+}
+
+.grid-col-icon-edit {
+    background: url(/Content/edit.png) no-repeat bottom left;
+}
+
+.grid-col-icon-del {
+    background: url(/Content/delete.png) no-repeat bottom left;
+}
+
+.grid-header.ops {
+    width: 36px;
+}
+
+
+.editor-grid.buttons {
+    float: right;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    clear: both;
+    display: inline-block;
+}
+
+    .editor-grid.buttons > li {
+        display: inline-block;
+    }
+
+        .editor-grid.buttons > li > button {
+            width: 70px;
+        }
+
+table.table.editor-grid tr,
+table.table.editor-grid th,
+table.table.editor-grid td {
+    border: none !important;
+}
+
+
+.custom-datetime {
+    display: inherit;
 }

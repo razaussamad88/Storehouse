@@ -1,0 +1,36 @@
+﻿@using DejaVu.Common
+@using System.Web.UI.WebControls;
+@using GridMvc.Html
+@using GridMvc.Sorting
+@*@model Grid.Mvc.Ajax.GridExtensions.AjaxGrid<DataLayer.VendorInvoice>*@
+@model IEnumerable<DataLayer.VendorInvoice>
+
+@*@Html.Grid(Model).Columns(columns =>
+    {
+        columns.Add(c => c.Code);
+    })
+    .Sortable(true).WithPaging(10)*@
+
+<div class="grid-mvc"></div>
+
+@* ------ Grid.MVC -------------------------------------------------- *@
+
+@*@Html.Grid(Model, "_Grid").Named("filteredGrid").Columns(columns =>
+    {
+        columns.Add(car => car.CarMake).Titled("Make").SetWidth(100).Encoded(false).Sanitized(false).Sortable(true).SortInitialDirection(GridSortDirection.Ascending);
+        columns.Add(car => car.CarModel).Titled("Model").SetWidth(100).Encoded(false).Sanitized(false).Sortable(true);
+        columns.Add(car => car.Year).Titled("Year").SetWidth(100).Encoded(false).Sanitized(false).Sortable(true);
+        columns.Add(car => car.Condition).Titled("Condition").SetWidth(100).Encoded(false).Sanitized(false).Sortable(true);
+    }).WithPaging(3).Filterable().WithMultipleFilters()*@
+
+
+@Html.Grid(Model).Columns(columns =>
+{
+    columns.Add(inv => inv.Code).Titled("Code");
+    //columns.Add(car => car.CarModel).Titled("Model").SetWidth(100).Encoded(false).Sanitized(false).Sortable(true);
+    //columns.Add(car => car.Year).Titled("Year").SetWidth(100).Encoded(false).Sanitized(false).Sortable(true);
+    //columns.Add(car => car.Condition).Titled("Condition").SetWidth(100).Encoded(false).Sanitized(false).Sortable(true);
+})
+.WithPaging(3)
+.Filterable()
+.WithMultipleFilters()

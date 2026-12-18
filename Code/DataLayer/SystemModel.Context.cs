@@ -50,6 +50,8 @@ namespace DataLayer
         public virtual DbSet<VendorInvoiceDetail> VendorInvoiceDetail { get; set; }
         public virtual DbSet<VendorOrder> VendorOrder { get; set; }
         public virtual DbSet<VendorOrderDetail> VendorOrderDetail { get; set; }
+        public virtual DbSet<vwEnumeration> vwEnumeration { get; set; }
+        public virtual DbSet<vwVendorOrderDetail> vwVendorOrderDetail { get; set; }
     
         public virtual ObjectResult<Nullable<decimal>> usp_GET_NextSequence(string rName)
         {

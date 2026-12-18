@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="0544c334138948e59223c17eab499bf5" Name="Diagram1">
+      <Diagram DiagramId="459fc174e93f4a308a369d9c743f0495" Name="Diagram1">
         <EntityTypeShape EntityType="SystemContextModel.AccountPayable" Width="1.5" PointX="10.75" PointY="9.25" IsExpanded="true" />
         <EntityTypeShape EntityType="SystemContextModel.AccountReceivable" Width="1.5" PointX="10.75" PointY="13.25" IsExpanded="true" />
         <EntityTypeShape EntityType="SystemContextModel.BuyingLot" Width="1.5" PointX="0.75" PointY="20.875" IsExpanded="true" />
@@ -28,6 +28,7 @@
         <EntityTypeShape EntityType="SystemContextModel.VendorInvoiceDetail" Width="1.5" PointX="8.25" PointY="13.125" IsExpanded="true" />
         <EntityTypeShape EntityType="SystemContextModel.VendorOrder" Width="1.5" PointX="3" PointY="4" IsExpanded="true" />
         <EntityTypeShape EntityType="SystemContextModel.VendorOrderDetail" Width="1.5" PointX="5.25" PointY="5.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="SystemContextModel.vwEnumeration" Width="1.5" PointX="12.75" PointY="9.25" IsExpanded="true" />
         <AssociationConnector Association="SystemContextModel.FK_GoodsReceiptNote_BuyingLot" ManuallyRouted="false" />
         <AssociationConnector Association="SystemContextModel.FK_Inventory_BuyingLot" ManuallyRouted="false" />
         <AssociationConnector Association="SystemContextModel.FK_ProductPricing_BuyingLot" ManuallyRouted="false" />
@@ -60,6 +61,7 @@
         <AssociationConnector Association="SystemContextModel.FK_VendorInvoice_VendorOrder" ManuallyRouted="false" />
         <AssociationConnector Association="SystemContextModel.FK_VendorInvoiceDetail_VendorInvoice" ManuallyRouted="false" />
         <AssociationConnector Association="SystemContextModel.FK_VendorOrderDetail_VendorOrderDetail" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="SystemContextModel.vwVendorOrderDetail" Width="1.5" PointX="5.375" PointY="0.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

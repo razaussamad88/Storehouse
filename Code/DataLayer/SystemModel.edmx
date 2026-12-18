@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="SystemContextModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+    <Schema Namespace="SystemContextModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="AccountPayable">
           <Key>
             <PropertyRef Name="PK_AccountPayableID" />
@@ -248,6 +248,41 @@
           <Property Name="FK_VendorOrderID" Type="int" Nullable="false" />
           <Property Name="FK_ProductID" Type="int" Nullable="false" />
           <Property Name="Quantity" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'Storehouse.dbo.vwEnumeration' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwEnumeration">
+          <Key>
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="PK_EnumerationValueID" />
+            <PropertyRef Name="FK_EnumerationID" />
+          </Key>
+          <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="varchar" MaxLength="200" />
+          <Property Name="PK_EnumerationValueID" Type="int" Nullable="false" />
+          <Property Name="Value" Type="varchar" MaxLength="50" />
+          <Property Name="FK_EnumerationID" Type="int" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'Storehouse.dbo.vwVendorOrderDetail' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwVendorOrderDetail">
+          <Key>
+            <PropertyRef Name="PK_VendorOrderID" />
+            <PropertyRef Name="Code" />
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="Quantity" />
+            <PropertyRef Name="IssueDate" />
+            <PropertyRef Name="EnmDocStatus" />
+            <PropertyRef Name="FK_ProductID" />
+          </Key>
+          <Property Name="PK_VendorOrderID" Type="int" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Quantity" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="IssueDate" Type="datetime" Nullable="false" />
+          <Property Name="MessageText" Type="varchar(max)" />
+          <Property Name="EnmDocStatus" Type="int" Nullable="false" />
+          <Property Name="FK_ProductID" Type="int" Nullable="false" />
         </EntityType>
         <Association Name="FK_EnumerationValue_Enumeration">
           <End Role="Enumeration" Type="Self.Enumeration" Multiplicity="1" />
@@ -661,6 +696,27 @@
           <EntitySet Name="VendorInvoiceDetail" EntityType="Self.VendorInvoiceDetail" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="VendorOrder" EntityType="Self.VendorOrder" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="VendorOrderDetail" EntityType="Self.VendorOrderDetail" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="vwEnumeration" EntityType="Self.vwEnumeration" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwEnumeration].[Name] AS [Name], 
+    [vwEnumeration].[Description] AS [Description], 
+    [vwEnumeration].[PK_EnumerationValueID] AS [PK_EnumerationValueID], 
+    [vwEnumeration].[Value] AS [Value], 
+    [vwEnumeration].[FK_EnumerationID] AS [FK_EnumerationID]
+    FROM [dbo].[vwEnumeration] AS [vwEnumeration]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vwVendorOrderDetail" EntityType="Self.vwVendorOrderDetail" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwVendorOrderDetail].[PK_VendorOrderID] AS [PK_VendorOrderID], 
+    [vwVendorOrderDetail].[Code] AS [Code], 
+    [vwVendorOrderDetail].[Name] AS [Name], 
+    [vwVendorOrderDetail].[Quantity] AS [Quantity], 
+    [vwVendorOrderDetail].[IssueDate] AS [IssueDate], 
+    [vwVendorOrderDetail].[MessageText] AS [MessageText], 
+    [vwVendorOrderDetail].[EnmDocStatus] AS [EnmDocStatus], 
+    [vwVendorOrderDetail].[FK_ProductID] AS [FK_ProductID]
+    FROM [dbo].[vwVendorOrderDetail] AS [vwVendorOrderDetail]</DefiningQuery>
+          </EntitySet>
           <AssociationSet Name="FK_EnumerationValue_Enumeration" Association="Self.FK_EnumerationValue_Enumeration">
             <End Role="Enumeration" EntitySet="Enumeration" />
             <End Role="EnumerationValue" EntitySet="EnumerationValue" />
@@ -790,8 +846,7 @@
             <End Role="VendorOrderDetail" EntitySet="VendorOrderDetail" />
           </AssociationSet>
         </EntityContainer>
-      </Schema>
-    </edmx:StorageModels>
+      </Schema></edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="SystemContextModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -1102,6 +1157,18 @@
           <Property Name="Quantity" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
           <NavigationProperty Name="Product" Relationship="Self.FK_VendorOrderDetail_Product" FromRole="VendorOrderDetail" ToRole="Product" />
           <NavigationProperty Name="VendorOrder" Relationship="Self.FK_VendorOrderDetail_VendorOrderDetail" FromRole="VendorOrderDetail" ToRole="VendorOrder" />
+        </EntityType>
+        <EntityType Name="vwEnumeration">
+          <Key>
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="PK_EnumerationValueID" />
+            <PropertyRef Name="FK_EnumerationID" />
+          </Key>
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="PK_EnumerationValueID" Type="Int32" Nullable="false" />
+          <Property Name="Value" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FK_EnumerationID" Type="Int32" Nullable="false" />
         </EntityType>
         <Association Name="FK_GoodsReceiptNote_BuyingLot">
           <End Role="BuyingLot" Type="Self.BuyingLot" Multiplicity="1" />
@@ -1487,7 +1554,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="SystemContext" annotation:LazyLoadingEnabled="true">
+        <EntityContainer Name="Entities" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="AccountPayable" EntityType="Self.AccountPayable" />
           <EntitySet Name="AccountReceivable" EntityType="Self.AccountReceivable" />
           <EntitySet Name="BuyingLot" EntityType="Self.BuyingLot" />
@@ -1511,6 +1578,7 @@
           <EntitySet Name="VendorInvoiceDetail" EntityType="Self.VendorInvoiceDetail" />
           <EntitySet Name="VendorOrder" EntityType="Self.VendorOrder" />
           <EntitySet Name="VendorOrderDetail" EntityType="Self.VendorOrderDetail" />
+          <EntitySet Name="vwEnumeration" EntityType="Self.vwEnumeration" />
           <AssociationSet Name="FK_GoodsReceiptNote_BuyingLot" Association="Self.FK_GoodsReceiptNote_BuyingLot">
             <End Role="BuyingLot" EntitySet="BuyingLot" />
             <End Role="GoodsReceiptNote" EntitySet="GoodsReceiptNote" />
@@ -1640,15 +1708,35 @@
             <End Role="VendorOrderDetail" EntitySet="VendorOrderDetail" />
           </AssociationSet>
           <FunctionImport Name="usp_GET_NextSequence" ReturnType="Collection(Decimal)">
-            <Parameter Name="rName" Mode="In" Type="String" />
+          <Parameter Name="rName" Mode="In" Type="String" />
           </FunctionImport>
+          <EntitySet Name="vwVendorOrderDetail" EntityType="SystemContextModel.vwVendorOrderDetail" />
         </EntityContainer>
+        <EntityType Name="vwVendorOrderDetail">
+          <Key>
+            <PropertyRef Name="PK_VendorOrderID" />
+            <PropertyRef Name="Code" />
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="Quantity" />
+            <PropertyRef Name="IssueDate" />
+            <PropertyRef Name="EnmDocStatus" />
+            <PropertyRef Name="FK_ProductID" />
+          </Key>
+          <Property Name="PK_VendorOrderID" Type="Int32" Nullable="false" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Quantity" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="IssueDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="MessageText" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="EnmDocStatus" Type="Int32" Nullable="false" />
+          <Property Name="FK_ProductID" Type="Int32" Nullable="false" />
+        </EntityType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="SystemContextModelStoreContainer" CdmEntityContainer="SystemContext">
+        <EntityContainerMapping StorageEntityContainer="SystemContextModelStoreContainer" CdmEntityContainer="Entities">
           <EntitySetMapping Name="AccountPayable">
             <EntityTypeMapping TypeName="SystemContextModel.AccountPayable">
               <MappingFragment StoreEntitySet="AccountPayable">
@@ -1912,7 +2000,32 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="vwEnumeration">
+            <EntityTypeMapping TypeName="SystemContextModel.vwEnumeration">
+              <MappingFragment StoreEntitySet="vwEnumeration">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="PK_EnumerationValueID" ColumnName="PK_EnumerationValueID" />
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="FK_EnumerationID" ColumnName="FK_EnumerationID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <FunctionImportMapping FunctionImportName="usp_GET_NextSequence" FunctionName="SystemContextModel.Store.usp_GET_NextSequence" />
+          <EntitySetMapping Name="vwVendorOrderDetail">
+            <EntityTypeMapping TypeName="SystemContextModel.vwVendorOrderDetail">
+              <MappingFragment StoreEntitySet="vwVendorOrderDetail">
+                <ScalarProperty Name="FK_ProductID" ColumnName="FK_ProductID" />
+                <ScalarProperty Name="EnmDocStatus" ColumnName="EnmDocStatus" />
+                <ScalarProperty Name="MessageText" ColumnName="MessageText" />
+                <ScalarProperty Name="IssueDate" ColumnName="IssueDate" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="PK_VendorOrderID" ColumnName="PK_VendorOrderID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

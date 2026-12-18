@@ -1,4 +1,5 @@
-﻿using DataLayer;
+﻿using Common;
+using DataLayer;
 using System;
 using System.Collections.Generic;
 using System.Web.Mvc;
@@ -15,11 +16,33 @@ namespace BusinessLayer.Suppliers
             RepositoryManager<VendorOrder>.SaveRecord(rec, rec.PK_VendorOrderID != 0);
         }
 
+        public void SaveRecord(object jsonFormData)
+        {
+            var derObj123 = Newtonsoft.Json.JsonConvert.DeserializeObject(jsonFormData.ToString(), typeof(VendorOrder));
+            //Temp.SampleJSON();
+
+            VendorOrder obj = Create(derObj123);
+            VendorOrder rec = Helper.GetEntity<VendorOrder>(obj);
+
+            if (rec.PK_VendorOrderID == 0)
+                RepositoryManager<VendorOrder>.InsertTables(rec, rec.PK_VendorOrderID != 0);
+            else
+                DataLayer.Repository.SupplierRepository.UpdateTables(rec, rec.PK_VendorOrderID != 0);
+        }
+
         public object GetRecord(string recordKeyJson)
         {
             VendorOrder record = Newtonsoft.Json.JsonConvert.DeserializeObject<VendorOrder>(recordKeyJson);
 
             return RepositoryManager<VendorOrder>.GetRecord(record.PK_VendorOrderID);
+        }
+
+        public object GetRecord(int recordKey)
+        {
+            VendorOrder vo = RepositoryManager<VendorOrder>.GetRecord(recordKey);
+            vo.vwVendorOrderDetail = DataLayer.Repository.SupplierRepository.GetRecord(recordKey);
+
+            return vo;
         }
 
         public IEnumerable<object> ListRecords()
@@ -44,6 +67,7 @@ namespace BusinessLayer.Suppliers
             throw new NotImplementedException();
         }
 
+        /*
         protected override VendorOrder Create(object form)
         {
             VendorOrder obj = new VendorOrder();
@@ -56,6 +80,24 @@ namespace BusinessLayer.Suppliers
             //obj.IsActive = formData["IsActive"] == null ? false : true;
 
             return obj;
+        }
+        */
+
+        protected override VendorOrder Create(object obj)
+        {
+            VendorOrder newObj = obj as VendorOrder;
+
+            SetKeys(newObj);
+
+            return newObj;
+        }
+
+        private static void SetKeys(VendorOrder obj)
+        {
+            if (obj.PK_VendorOrderID == 0)
+            {
+                obj.Code = CodeGenerator.GetCode(ECodeType.VendorOrder);
+            }
         }
 
         private static void SetKeys(VendorOrder obj, FormCollection formData)

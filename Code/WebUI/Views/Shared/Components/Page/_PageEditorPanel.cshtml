@@ -1,0 +1,46 @@
+﻿@using Common;
+@using DejaVu.Common;
+@model IEnumerable<GridColumn>
+
+@{
+    <table class="table editor-grid" style="margin-bottom: 4px;">
+        <tr class="grid-row">
+            @foreach (GridColumn col in Model)
+            {
+                <th class="grid-cell">
+                    @col.HeaderText
+                </th>
+            }
+        </tr>
+
+        <tr class="grid-row">
+
+            @foreach (GridColumn col in Model)
+            {
+                <td class="grid-cell">
+                    @{
+                        if (col.FieldType == MvcGridColumnType.ComboField)
+                        {
+                            @Html.Raw(WebAppHelper.GetGridColumn(col, col.ComboFieldSource));
+                        }
+                        else
+                        {
+                            @Html.Raw(WebAppHelper.GetGridColumn(col));
+                        }
+                    }
+                </td>
+                        }
+        </tr>
+    </table>
+    <ul class="editor-grid buttons">
+        <li><button id="btnNewRecord" type="button" class="btn btn-default" onclick="resetEditorGrid();" style="margin-right: 8px;" disabled="true">New</button></li>
+        <li><button id="btnAddRecord" type="button" width="70px" class="btn btn-default" onclick="addToGrid()" style="margin-right: 8px;">Insert</button></li>
+    </ul>
+}
+
+<br /><br />
+
+
+<script type="text/javascript">
+
+</script>

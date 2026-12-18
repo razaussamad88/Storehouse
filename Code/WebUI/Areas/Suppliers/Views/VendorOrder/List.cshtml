@@ -13,28 +13,30 @@
         new SearchBox() { DataField="Name", FieldLabel="Name" }
     });
 
-    Html.RenderPartial("_PageButtonPanel", new PageButtons() { Add = true });
+    //Html.RenderPartial("_PageButtonPanel", new PageButtons() { Add = true });
+    Html.RenderPartial("_PageButtonPanel", new PageButtons() { Create = true, URL = @Url.Action("Form") });
 }
 
-@using (Html.BeginForm("Save", "VendorOrder", FormMethod.Post, new { id = "myForm" }))
+@*@using (Html.BeginForm("Save", "VendorOrder", FormMethod.Post, new { id = "myForm" }))
 {
     Html.AntiForgeryToken();
 
     Html.Partial("FormModalBox", new DataLayer.VendorOrder());
     Html.RenderPartial("FormModalBox", new DataLayer.VendorOrder());
-}
+}*@
 
 @Html.Grid(Model).Columns(columns =>
 {
     columns.Add(c => c.PK_VendorOrderID, true);
     columns.Add(c => c.Code).Titled("Code")
             .Sanitized(false).Encoded(false)
-            .RenderValueAs(c =>
-                Html.Raw("<a href='javascript:sendSubmissionForm("
-                    + Json.Encode(new DataLayer.VendorOrder() { PK_VendorOrderID = c.PK_VendorOrderID })
-                    + ")'>" + c.Code + "</a>").ToHtmlString()
-                    );
-
+            //.RenderValueAs(c =>
+            //    Html.Raw("<a href='javascript:sendSubmissionForm("
+            //        + Json.Encode(new DataLayer.VendorOrder() { PK_VendorOrderID = c.PK_VendorOrderID })
+            //        + ")'>" + c.Code + "</a>").ToHtmlString()
+            //        );
+            //.RenderValueAs(c => WebAppHelper.GetLinkColumn(c.Code, "sendSubmissionForm()"));
+            .RenderValueAs(c => WebAppHelper.GetChildLink(c.Code, Url.Action("Form") + "?key=" + c.PK_VendorOrderID));
 
     columns.Add(c => c.IssueDate).Titled("Issue Date");
     columns.Add(c => c.FK_SupplierID).Titled("Supplier");
@@ -42,7 +44,7 @@
     columns.Add(c => c.EnmDocStatus).Titled("Doc Status");
 
 }).WithPaging(3);
-        
+
 
 
 @section Scripts {

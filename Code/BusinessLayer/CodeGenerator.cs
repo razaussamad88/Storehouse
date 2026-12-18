@@ -1,13 +1,9 @@
-﻿using DataLayer;
+﻿using Common;
+using DataLayer;
 using System;
 
 namespace BusinessLayer
 {
-    public enum ECodeType
-    {
-        Product = 0, Supplier, VendorOrder, VendorInvoice, GRN, PurchaseReturn, VendorPaymentSlip, PurchaseReturnPaymentSlip
-    };
-
     public static class CodeGenerator
     {
         public static string[] ECodeTypeStr = { "P", "S", "VO", "VI", "GRN", "PR", "VPS", "PRPS" };

@@ -2,11 +2,13 @@
 using DejaVu.Common;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Web.Mvc;
 
 namespace DejaVu.Areas.Suppliers.Controllers
 {
-    public class VendorInvoiceController : UIController<VendorInvoiceManager>, IUIController
+    //public class VendorInvoiceController : UIController<VendorInvoiceManager>, IUIController
+    public class VendorInvoiceController : UIController<VendorInvoiceManager>//, IUIController
     {
         [HttpPost]
         public ActionResult Save(FormCollection collection)
@@ -44,6 +46,13 @@ namespace DejaVu.Areas.Suppliers.Controllers
             InitView(EViewType.List, "Vendor Invoices");
 
             return View(list);
+        }
+
+        public ActionResult Form()
+        {
+            InitView(EViewType.Add, "Create Vendor Invoice");
+
+            return View();
         }
 
         public ActionResult Search(object obj)

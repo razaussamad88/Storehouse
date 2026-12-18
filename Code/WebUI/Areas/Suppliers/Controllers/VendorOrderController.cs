@@ -8,22 +8,23 @@ namespace DejaVu.Areas.Suppliers.Controllers
 {
     public class VendorOrderController : UIController<VendorOrderManager>, IUIController
     {
-        [HttpPost]
         public ActionResult Save(FormCollection collection)
         {
             try
             {
-                BusinessManager.SaveRecord(collection);
+                //BusinessManager.SaveRecord(collection);
 
-                return RedirectToAction("List");
+                //return RedirectToAction("List");
+                BusinessManager.SaveRecord(Request.Form[0]);
+
+                return Json(new { success = true, responseText = "" }, JsonRequestBehavior.AllowGet);
             }
-            catch
+            catch (Exception ex)
             {
                 return View();
             }
         }
 
-        [AcceptVerbs(HttpVerbs.Post)]
         public ActionResult Get()
         {
             if (!Request.IsAjaxRequest() || Request.Form.Count <= 0)
@@ -44,6 +45,23 @@ namespace DejaVu.Areas.Suppliers.Controllers
             InitView(EViewType.List, "Vendor Orders");
 
             return View(list);
+        }
+
+        public ActionResult Form(string key)
+        {
+            object obj = null;
+
+            if (!String.IsNullOrEmpty(key))
+            {
+                InitView(EViewType.Add, "Vendor Order Detail");
+                obj = BusinessManager.GetRecord(Int32.Parse(key));
+            }
+            else
+            {
+                InitView(EViewType.Add, "Create Vendor Order");
+            }
+
+            return View(obj);
         }
 
         public ActionResult Search(object obj)

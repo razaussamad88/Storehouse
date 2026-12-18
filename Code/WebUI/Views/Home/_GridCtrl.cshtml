@@ -1,0 +1,77 @@
+﻿@using System.Text.RegularExpressions;
+@using ThisController = DejaVu.Controllers.HomeController
+
+@{
+    if (Model != null && Model.Count > 0)
+    {
+        int pageNumVisibleList = 3;
+        int pageSize = 10;
+
+        var grid = new WebGrid(
+            rowsPerPage: pageSize,
+            ajaxUpdateCallback: "GridUpdate",
+            ajaxUpdateContainerId: "gridContainerUp",
+            canSort: false
+            );
+
+        //WebGrid studentGrid = new WebGrid(rowsPerPage: StudentController.PageSize);
+        //studentGrid.Bind(Model.Students, autoSortAndPage: false, rowCount: Model.RowCount);
+        //studentGrid.PageIndex = Model.CurrentPage;
+
+        List<DejaVu.Controllers.mySupplier> obj = Model as List<DejaVu.Controllers.mySupplier>;
+
+        grid.Bind(Model, autoSortAndPage: false, rowCount: 50);
+        grid.PageIndex = (obj[0].PK_SupplierID / 10);
+
+        <div id="gridContainerUp" style="background-color:white; border: red 1px solid; display: block; min-height: 100px;">
+
+            @*@grid.GetHtml(
+                tableStyle: "display",
+                alternatingRowStyle: "alt",
+                fillEmptyRows: true,
+                numericLinksCount: 0,
+                mode: WebGridPagerModes.Numeric,
+                columns:
+                        grid.Columns
+                        (
+                            grid.Column("PK_SupplierID", header: "PK ID"),
+                            grid.Column("Code", header: "Code"),
+                            grid.Column("Name", header: "Supplier Name")
+                        ))*@
+
+            @{
+                string html = grid.GetHtml(
+                     tableStyle: "display",
+                     alternatingRowStyle: "alt",
+                     fillEmptyRows: true,
+                     numericLinksCount: 0,
+                     mode: WebGridPagerModes.Numeric,
+                     columns:
+                             grid.Columns
+                             (
+                                 grid.Column("PK_SupplierID", header: "PK ID"),
+                                 grid.Column("Code", header: "Code"),
+                                 grid.Column("Name", header: "Supplier Name")
+                             )).ToHtmlString();
+
+                Regex reg1 = new Regex("<script(.|\n)*?</script>", RegexOptions.IgnoreCase);
+                string _script = reg1.Match(html).Value.ToString();
+                html = html.Replace(_script, "");
+            }
+
+
+            @MvcHtmlString.Create(@html)
+
+            @grid.Pager(WebGridPagerModes.All,
+                        firstText: "<< First",
+                        previousText: "< Prev",
+                        nextText: "Next >",
+                        lastText: "Last >>",
+                        numericLinksCount: pageNumVisibleList)
+        </div>
+                }
+                else
+                {
+                    @:There is no record found.
+    }
+}

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Common;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,7 +11,10 @@ namespace BusinessLayer
     public interface IBusinessManager
     {
         // for insert PrimaryKey is always 0
+        [Obsolete]
         void SaveRecord(FormCollection formData);
+
+        void SaveRecord(object jsonFormData);
 
         object GetRecord(string recordKeyJson);
 
@@ -31,18 +35,5 @@ namespace BusinessLayer
         /// <param name="obj">Any Document / Slip object (i.e. GRN, VO, VI, PS, etc)</param>
         /// <returns></returns>
         bool SubmitDocument(object record);
-    }
-
-    public abstract class BusinessManager<T>
-    {
-        protected const int PAGE_SIZE = 10;
-
-        public BusinessManager()
-        { }
-
-        protected virtual T Create(object form)
-        {
-            return default(T);
-        }
     }
 }

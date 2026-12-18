@@ -1,0 +1,72 @@
+﻿@*@using ThisController = DejaVu.Controllers.HomeController*@
+@using System.Collections
+@model IEnumerable<DejaVu.Controllers.mySupplier>
+
+@using (Ajax.BeginForm("GetSuppliers", new AjaxOptions() { HttpMethod = "POST" }))
+{
+    <div id="gridContainer" style="background-color:white; border: red 1px solid; display: block; min-height: 100px;">
+        @Html.Partial("_GridCtrl")
+    </div>
+}
+
+@section scripts
+{
+    <script src="@Url.Content("~/Scripts/jquery.unobtrusive-ajax.js")" type="text/javascript"></script>
+    <script type="text/javascript">
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("GetSuppliers")',
+            //data: { regionId: regId, facilityId: facId },
+            //data: { regionId: 1, facilityId: 1 },
+            data: { pagenum: 1 },
+            cache: false,
+            success: function (response) {
+                //alert("Success: " + response);
+                $('#gridContainer').html(response);
+                window.stop();
+            },
+            fail: function (response) {
+                alert("Fail: " + response);
+            }
+        });
+        $.ajaxSetup({
+            cache: false
+        });
+        function ajaxLoad(e) {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("GetSuppliers")',
+                data: { pagenum: 1 },
+                cache: false,
+                success: function (response) {
+                    //window.stop();
+
+                    //Added to undelegate the old events tagged to the partial view's grid.
+                    var data = data.replace('<script type="text/javascript">', '<script type="text/javascript"> $(".table").undelegate();');
+                    $('#YourParentDivIDWherePartialIsRendered').undelegate();
+                    $('#gridContainerUp').html(response);
+                    $(document).foundation();
+
+
+                },
+                fail: function (response) {
+                    alert("Fail: " + response);
+                }
+            });
+        }
+
+        var data = data.replace('<script type="text/javascript">', '<script type="text/javascript"> $(".table").undelegate();');
+        $('#YourParentDivIDWherePartialIsRendered').undelegate();
+
+
+        function GridUpdate(data) {
+            //window.stop();
+            //Added to undelegate the old events tagged to the partial view's grid.
+            var data = data.replace('<script type="text/javascript">', '<script type="text/javascript"> $(".table").undelegate();');
+            $('#YourParentDivIDWherePartialIsRendered').undelegate();
+
+            $('#gridContainerUp').html(data);
+            $(document).foundation();
+        }
+    </script>
+}

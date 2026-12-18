@@ -1,4 +1,6 @@
 ﻿using DataLayer;
+using BusinessLayer;
+using Common;
 using System;
 using System.Collections.Generic;
 using System.Web.Mvc;
@@ -74,6 +76,11 @@ namespace BusinessLayer.HousekeepingManager
                 obj.PK_ProductID = Convert.ToInt32(formData["PK_ProductID"]);
                 obj.Code = formData["Code"];
             }
+        }
+
+        public void SaveRecord(object jsonFormData)
+        {
+            throw new NotImplementedException();
         }
     }
 }

@@ -54,6 +54,14 @@
       <HintPath>..\packages\dotless.1.5.2\lib\dotless.Core.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="Grid.Mvc.Ajax, Version=1.0.2.4, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Grid.Mvc.Ajax.1.0.31\lib\Grid.Mvc.Ajax.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="GridMvc, Version=2.0.4.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Grid.Mvc.Redux.1.0.4\lib\GridMvc.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="GridMvc, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\Grid.Mvc.3.0.0\lib\net40\GridMvc.dll</HintPath>
       <Private>True</Private>
@@ -192,7 +200,7 @@
     <Compile Include="Areas\Suppliers\Controllers\VendorOrderController.cs" />
     <Compile Include="Areas\Suppliers\SuppliersAreaRegistration.cs" />
     <Compile Include="Common\CommonEncapsulation.cs" />
-    <Compile Include="Common\Helper.cs" />
+    <Compile Include="Common\WebAppHelper.cs" />
     <Compile Include="Common\CustomRazorEngine.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Common\UIController.cs" />
@@ -200,14 +208,29 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Model\GridData.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Startup.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Areas\Suppliers\Views\VendorInvoice\List.cshtml" />
+    <Content Include="Content\font-awesome.css" />
+    <Content Include="Content\font-awesome.min.css" />
+    <Content Include="Content\Gridmvc.css" />
+    <Content Include="Content\gridmvc.datepicker.css" />
+    <Content Include="Content\gridmvc.datepicker.min.css" />
+    <Content Include="Content\ladda-bootstrap\ladda-themeless.min.css" />
+    <Content Include="Scripts\Custom\HelperFormPage.js" />
+    <Content Include="Scripts\Custom\Temp.js" />
     <Content Include="Scripts\Custom\HelperModelBox.js" />
+    <Content Include="Scripts\gridmvc-ext.js" />
+    <Content Include="Scripts\gridmvc.customwidgets.js" />
+    <Content Include="Scripts\gridmvc.lang.fr.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
+    <Content Include="Scripts\ladda-bootstrap\ladda.min.js" />
+    <Content Include="Scripts\ladda-bootstrap\spin.min.js" />
+    <Content Include="Scripts\URI.js" />
     <Content Include="Styles\Gridmvc.css" />
     <Content Include="favicon.ico" />
     <Content Include="fonts\fontawesome-webfont.svg" />
@@ -288,6 +311,9 @@
     <Content Include="Areas\Suppliers\Views\VendorInvoice\FormModalBox.cshtml" />
     <Content Include="Areas\Suppliers\Views\VendorOrder\FormModalBox.cshtml" />
     <Content Include="Areas\Suppliers\Views\web.config" />
+    <Content Include="Grid.Mvc.Ajax.readme" />
+    <Content Include="Areas\Suppliers\Views\VendorInvoice\Form.cshtml" />
+    <Content Include="Areas\Suppliers\Views\VendorOrder\Form.cshtml" />
     <None Include="Project_Readme.html" />
     <Content Include="Views\Shared\_Tasks.cshtml" />
     <Content Include="Views\Shared\_User.cshtml" />
@@ -303,11 +329,24 @@
     <Content Include="Views\Shared\Components\Page\_PageButtonPanel.cshtml" />
     <Content Include="Views\Shared\Components\Page\_PageGrid.cshtml" />
     <Content Include="Views\Shared\Components\Page\_PageSearchPanel.cshtml" />
+    <Content Include="Views\Shared\_GridPager.cshtml" />
+    <Content Include="Views\Shared\_Grid.cshtml" />
+    <Content Include="Views\Shared\_AjaxGridPager.cshtml" />
+    <Content Include="Scripts\gridmvc.min.js.map" />
+    <Content Include="Views\Shared\Components\Page\_PageGridAjax.cshtml" />
+    <Content Include="Views\Home\_GridCtrl.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Home\GetSuppliers.cshtml" />
+    <Content Include="Views\Shared\Components\Page\_PageEditorPanel.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\BusinessLayer\BusinessLayer.csproj">
       <Project>{2a54d165-5ef8-416a-9f0a-16ef2bfca893}</Project>
       <Name>BusinessLayer</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Common\Common.csproj">
+      <Project>{02316301-15b7-49ac-a6d4-726a60f6648c}</Project>
+      <Name>Common</Name>
     </ProjectReference>
     <ProjectReference Include="..\Logging\Logging.csproj">
       <Project>{1ab57b98-2e72-4909-8e2e-36b5e7052c4e}</Project>

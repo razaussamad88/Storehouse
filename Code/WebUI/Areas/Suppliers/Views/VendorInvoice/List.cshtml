@@ -13,7 +13,8 @@
         new SearchBox() { DataField="Name", FieldLabel="Name" }
     });
 
-    Html.RenderPartial("_PageButtonPanel", new PageButtons() { Add = true });
+    //Html.RenderPartial("_PageButtonPanel", new PageButtons() { Add = true });
+    Html.RenderPartial("_PageButtonPanel", new PageButtons() { Create = true, URL = @Url.Action("Form") });
 }
 
 @using (Html.BeginForm("Save", "VendorInvoice", FormMethod.Post, new { id = "myForm" }))

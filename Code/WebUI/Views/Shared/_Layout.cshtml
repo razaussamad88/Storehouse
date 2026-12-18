@@ -13,7 +13,7 @@
 
     <link href="@Url.Content("~/Styles/Gridmvc.css")" rel="stylesheet" />
     <link href="@Url.Content("~/Styles/IMS_Customs.css")" rel="stylesheet" />
-    <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"> </script>
+    @*<script src="~/Scripts/jquery.unobtrusive-ajax.min.js"> </script>*@
 
     @*
         NOT REQUIRED
@@ -22,7 +22,7 @@
     *@
 </head>
 
-<body>
+<body class="noscroll">
     <div id="wrapper">
 
         <!-- Navigation -->
@@ -39,6 +39,8 @@
                 @Html.ActionLink("Bustaan ®", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
             </div>
             <!-- /.navbar-header -->
+
+            <div class="header-reports"><div class="navbar-header reports"><a class="navbar-brand" href="/">Reports</a></div></div>
 
             <ul class="nav navbar-top-links navbar-right">
                 <li class="dropdown">
@@ -115,12 +117,12 @@
                 <div class="row">
                     <div class="col-lg-12">
                         @*<h1 class="page-header">@ViewBag.PageHeading</h1>*@
-                        <h3 class="page-header">@ViewBag.PageHeading</h3>
+                        @*<h3 class="page-header">@ViewBag.PageHeading</h3>*@
+                        <h4 class="page-header">@ViewBag.PageHeading</h4>
                     </div>
                     <!-- /.col-lg-12 -->
                 </div>
                 <!-- /.row -->
-
                 @* ------ PAGE BODY ------------------------------------------------------------ *@
                 @RenderBody()
 
@@ -138,5 +140,8 @@
     @RenderSection("scripts", required: false)
     @RenderSection("styles", required: false)
 
+    <script type="text/javascript">
+
+    </script>
 </body>
 </html>
