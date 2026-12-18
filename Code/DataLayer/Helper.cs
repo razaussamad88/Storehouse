@@ -133,7 +133,7 @@ namespace DataLayer
                     EFTrick(dbContext);
 
                     list = (from x in dbContext.vwEnumeration
-                            where x.FK_EnumerationID == enumId
+                            where x.PK_EnumerationID == enumId
                             select new ComboItem
                             {
                                 Id = x.PK_EnumerationValueID,

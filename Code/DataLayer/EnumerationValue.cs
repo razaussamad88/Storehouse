@@ -18,29 +18,30 @@ namespace DataLayer
         public EnumerationValue()
         {
             this.GoodsReceiptNote = new HashSet<GoodsReceiptNote>();
-            this.PurchaseReturn = new HashSet<PurchaseReturn>();
-            this.VendorInvoice = new HashSet<VendorInvoice>();
-            this.VendorOrder = new HashSet<VendorOrder>();
             this.GoodsReceivedPaymentSlip = new HashSet<GoodsReceivedPaymentSlip>();
+            this.PurchaseReturn = new HashSet<PurchaseReturn>();
             this.PurchaseReturnPaymentSlip = new HashSet<PurchaseReturnPaymentSlip>();
+            this.VendorInvoice = new HashSet<VendorInvoice>();
         }
     
         public int PK_EnumerationValueID { get; set; }
         public string Value { get; set; }
         public int FK_EnumerationID { get; set; }
+        public System.DateTime UpdatedOn { get; set; }
+        public int UpdatedBy { get; set; }
+        public System.DateTime CreatedOn { get; set; }
+        public int CreatedBy { get; set; }
     
         public virtual Enumeration Enumeration { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<GoodsReceiptNote> GoodsReceiptNote { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<PurchaseReturn> PurchaseReturn { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<VendorInvoice> VendorInvoice { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<VendorOrder> VendorOrder { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<GoodsReceivedPaymentSlip> GoodsReceivedPaymentSlip { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<PurchaseReturn> PurchaseReturn { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<PurchaseReturnPaymentSlip> PurchaseReturnPaymentSlip { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<VendorInvoice> VendorInvoice { get; set; }
     }
 }

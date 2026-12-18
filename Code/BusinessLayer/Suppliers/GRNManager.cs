@@ -20,7 +20,7 @@ namespace BusinessLayer.Suppliers
 				Document.Issue(record);
 				RecordIdentity(record);
 
-				RepositoryManager<GoodsReceiptNote>.SaveRecord(record, () => { return UpdateParentStatus<VendorInvoice>(record.FK_VendorInvoiceID ?? 0); });
+				RepositoryManager<GoodsReceiptNote>.SaveRecord(record, () => { return UpdateParentStatus<VendorInvoice>(record.FK_VendorInvoiceID); });
 			}
 		}
 
@@ -31,16 +31,16 @@ namespace BusinessLayer.Suppliers
 			if (record.PK_GoodsReceiptNoteID == 0)
 			{
 				if (record.EnmDocStatus == (int)Enumerations.EDocumentStatus.Saved)
-					RepositoryManager<GoodsReceiptNote>.InsertTables(record, () => { return UpdateParentStatus<VendorInvoice>(record.FK_VendorInvoiceID ?? 0, true); });
+					RepositoryManager<GoodsReceiptNote>.InsertTables(record, () => { return UpdateParentStatus<VendorInvoice>(record.FK_VendorInvoiceID, true); });
 				else
-					RepositoryManager<GoodsReceiptNote>.InsertTables(record, () => { return UpdateParentStatus<VendorInvoice>(record.FK_VendorInvoiceID ?? 0); });
+					RepositoryManager<GoodsReceiptNote>.InsertTables(record, () => { return UpdateParentStatus<VendorInvoice>(record.FK_VendorInvoiceID); });
 			}
 			else
 			{
 				if (record.EnmDocStatus == (int)Enumerations.EDocumentStatus.Saved)
-					SupplierRepository.UpdateTables(record, true, () => { return UpdateParentStatus<VendorInvoice>(record.FK_VendorInvoiceID ?? 0, true); });
+					SupplierRepository.UpdateTables(record, true, () => { return UpdateParentStatus<VendorInvoice>(record.FK_VendorInvoiceID, true); });
 				else
-					SupplierRepository.UpdateTables(record, true, () => { return UpdateParentStatus<VendorInvoice>(record.FK_VendorInvoiceID ?? 0); });
+					SupplierRepository.UpdateTables(record, true, () => { return UpdateParentStatus<VendorInvoice>(record.FK_VendorInvoiceID); });
 			}
 		}
 

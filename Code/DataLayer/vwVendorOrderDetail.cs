@@ -15,9 +15,14 @@ namespace DataLayer
     public partial class vwVendorOrderDetail
     {
         public decimal Quantity { get; set; }
+        public bool IsProcessed { get; set; }
+        public System.DateTime UpdatedOn { get; set; }
+        public int UpdatedBy { get; set; }
+        public System.DateTime CreatedOn { get; set; }
+        public int CreatedBy { get; set; }
         public int FK_VendorOrderID { get; set; }
         public int FK_ProductID { get; set; }
-        public string ProductFullName { get; set; }
+        public string ProductName { get; set; }
         public string ProductCode { get; set; }
         public int RESERVED_1 { get; set; }
     }

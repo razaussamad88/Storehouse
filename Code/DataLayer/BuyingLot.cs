@@ -26,6 +26,10 @@ namespace DataLayer
         public string LotNumber { get; set; }
         public int FK_VendorOrderID { get; set; }
         public int FK_RefTradeDocCode { get; set; }
+        public System.DateTime UpdatedOn { get; set; }
+        public int UpdatedBy { get; set; }
+        public System.DateTime CreatedOn { get; set; }
+        public int CreatedBy { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<GoodsReceiptNote> GoodsReceiptNote { get; set; }

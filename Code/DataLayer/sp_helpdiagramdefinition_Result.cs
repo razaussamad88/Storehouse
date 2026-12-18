@@ -10,17 +10,10 @@
 namespace DataLayer
 {
     using System;
-    using System.Collections.Generic;
     
-    public partial class RevisedPrice
+    public partial class sp_helpdiagramdefinition_Result
     {
-        public int PK_RevisedPriceID { get; set; }
-        public int FK_ProductID { get; set; }
-        public decimal AvgCashSellPrice { get; set; }
-        public decimal AvgCreditSellPrice { get; set; }
-        public System.DateTime RevisedDate { get; set; }
-        public bool IsActive { get; set; }
-    
-        public virtual Product Product { get; set; }
+        public Nullable<int> version { get; set; }
+        public byte[] definition { get; set; }
     }
 }

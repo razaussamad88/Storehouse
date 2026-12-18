@@ -17,26 +17,31 @@ namespace DataLayer
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public VendorInvoice()
         {
-            this.VendorInvoiceDetail = new HashSet<VendorInvoiceDetail>();
             this.GoodsReceiptNote = new HashSet<GoodsReceiptNote>();
+            this.VendorInvoiceDetail = new HashSet<VendorInvoiceDetail>();
         }
     
         public int PK_VendorInvoiceID { get; set; }
         public string Code { get; set; }
-        public System.DateTime ReceivedDate { get; set; }
-        public int FK_ReceivedBy { get; set; }
+        public Nullable<System.DateTime> ReceivedDate { get; set; }
+        public Nullable<int> FK_ReceivedBy { get; set; }
         public int FK_SupplierID { get; set; }
         public int FK_VendorOrderID { get; set; }
         public decimal Amount { get; set; }
         public int EnmDocStatus { get; set; }
+        public System.DateTime UpdatedOn { get; set; }
+        public int UpdatedBy { get; set; }
+        public System.DateTime CreatedOn { get; set; }
+        public int CreatedBy { get; set; }
+        public bool InProcess { get; set; }
     
         public virtual EnumerationValue EnumerationValue { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<GoodsReceiptNote> GoodsReceiptNote { get; set; }
         public virtual Supplier Supplier { get; set; }
         public virtual SysUser SysUser { get; set; }
         public virtual VendorOrder VendorOrder { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<VendorInvoiceDetail> VendorInvoiceDetail { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<GoodsReceiptNote> GoodsReceiptNote { get; set; }
     }
 }

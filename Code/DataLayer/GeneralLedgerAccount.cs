@@ -21,5 +21,9 @@ namespace DataLayer
         public decimal Credit { get; set; }
         public decimal Balance { get; set; }
         public int FK_RefTradeDocCode { get; set; }
+        public System.DateTime UpdatedOn { get; set; }
+        public int UpdatedBy { get; set; }
+        public System.DateTime CreatedOn { get; set; }
+        public int CreatedBy { get; set; }
     }
 }

@@ -36,7 +36,7 @@ namespace BusinessLayer
                     VendorOrder vo = document as VendorOrder;
                     vo.EnmDocStatus = (int)Enumerations.EDocumentStatus.Issued;
                     vo.IssueDate = DateTime.Now;
-                    vo.FK_IssueBy = 1;
+                    vo.FK_IssuedBy = 1;
                     break;
 
                 case ECodeType.PurchaseReturn:

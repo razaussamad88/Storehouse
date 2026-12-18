@@ -15,6 +15,10 @@ namespace DataLayer
     public partial class vwGoodsReceiptNoteDetail
     {
         public decimal Price { get; set; }
+        public System.DateTime UpdatedOn { get; set; }
+        public int UpdatedBy { get; set; }
+        public System.DateTime CreatedOn { get; set; }
+        public int CreatedBy { get; set; }
         public int FK_GoodsReceiptNoteID { get; set; }
         public int FK_ProductID { get; set; }
         public string ProductName { get; set; }

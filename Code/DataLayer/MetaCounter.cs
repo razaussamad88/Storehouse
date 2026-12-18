@@ -18,5 +18,9 @@ namespace DataLayer
         public string Name { get; set; }
         public string CurrentValue { get; set; }
         public string NextValue { get; set; }
+        public System.DateTime UpdatedOn { get; set; }
+        public int UpdatedBy { get; set; }
+        public System.DateTime CreatedOn { get; set; }
+        public int CreatedBy { get; set; }
     }
 }

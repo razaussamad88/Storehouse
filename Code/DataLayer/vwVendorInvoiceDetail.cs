@@ -15,9 +15,13 @@ namespace DataLayer
     public partial class vwVendorInvoiceDetail
     {
         public decimal Price { get; set; }
+        public System.DateTime UpdatedOn { get; set; }
+        public int UpdatedBy { get; set; }
+        public System.DateTime CreatedOn { get; set; }
+        public int CreatedBy { get; set; }
         public int FK_VendorInvoiceID { get; set; }
         public int FK_ProductID { get; set; }
-        public string ProductFullName { get; set; }
+        public string ProductName { get; set; }
         public string ProductCode { get; set; }
         public string VICode { get; set; }
     }

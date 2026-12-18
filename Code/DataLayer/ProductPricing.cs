@@ -18,7 +18,10 @@ namespace DataLayer
         public int FK_BuyingLotID { get; set; }
         public decimal CashSellPrice { get; set; }
         public decimal CreditSellPrice { get; set; }
-        public bool IsRevised { get; set; }
+        public System.DateTime UpdatedOn { get; set; }
+        public int UpdatedBy { get; set; }
+        public System.DateTime CreatedOn { get; set; }
+        public int CreatedBy { get; set; }
     
         public virtual BuyingLot BuyingLot { get; set; }
     }

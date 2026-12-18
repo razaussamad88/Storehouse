@@ -18,7 +18,6 @@ namespace DataLayer
         public Supplier()
         {
             this.VendorInvoice = new HashSet<VendorInvoice>();
-            this.VendorOrder = new HashSet<VendorOrder>();
         }
     
         public int PK_SupplierID { get; set; }
@@ -30,10 +29,12 @@ namespace DataLayer
         public string Email { get; set; }
         public string Weblink { get; set; }
         public bool IsActive { get; set; }
+        public System.DateTime UpdatedOn { get; set; }
+        public int UpdatedBy { get; set; }
+        public System.DateTime CreatedOn { get; set; }
+        public int CreatedBy { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<VendorInvoice> VendorInvoice { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<VendorOrder> VendorOrder { get; set; }
     }
 }

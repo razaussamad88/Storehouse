@@ -34,7 +34,7 @@ namespace DataLayer
                     lock (locker)
                     {
                         var nextValue = new ObjectParameter("rNextVal", typeof(int));
-                        var result = dbContext.usp_GET_NextSequence(CounterName);
+                        var result = dbContext.usp_GET_NextSequence(CounterName, nextValue);
 
                         if (Convert.ToInt32(result) == 0)
                             throw new Exception("SP usp_GET_NextSequence, parameters not found in  Meta Counter");
@@ -89,6 +89,7 @@ namespace DataLayer
                             list = selectedValue == null ?
                                         (from x in dbContext.GoodsReceiptNote
                                          where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                         && x.InProcess == false
                                          select new ComboItem
                                          {
                                              Code = x.Code,
@@ -97,7 +98,7 @@ namespace DataLayer
                                          :
                                         (from x in dbContext.GoodsReceiptNote
                                          where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
-                                         && x.PK_GoodsReceiptNoteID == (int)selectedValue
+                                         && x.InProcess == false && x.PK_GoodsReceiptNoteID == (int)selectedValue
                                          select new ComboItem
                                          {
                                              Code = x.Code,
@@ -158,6 +159,7 @@ namespace DataLayer
                             list = selectedValue == null ?
                                         (from x in dbContext.VendorInvoice
                                          where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                         && x.InProcess == false
                                          select new ComboItem
                                          {
                                              Code = x.Code,
@@ -166,7 +168,7 @@ namespace DataLayer
                                          :
                                         (from x in dbContext.VendorInvoice
                                          where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
-                                         && x.PK_VendorInvoiceID == (int)selectedValue
+                                         && x.InProcess == false && x.PK_VendorInvoiceID == (int)selectedValue
                                          select new ComboItem
                                          {
                                              Code = x.Code,
@@ -178,6 +180,7 @@ namespace DataLayer
                             list = selectedValue == null ?
                                         (from x in dbContext.VendorOrder
                                          where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                         && x.InProcess == false
                                          select new ComboItem
                                          {
                                              Code = x.Code,
@@ -186,7 +189,7 @@ namespace DataLayer
                                          :
                                         (from x in dbContext.VendorOrder
                                          where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
-                                         && x.PK_VendorOrderID == (int)selectedValue
+                                         && x.InProcess == false && x.PK_VendorOrderID == (int)selectedValue
                                          select new ComboItem
                                          {
                                              Code = x.Code,

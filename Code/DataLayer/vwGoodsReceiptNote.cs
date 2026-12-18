@@ -17,19 +17,26 @@ namespace DataLayer
         public int PK_GoodsReceiptNoteID { get; set; }
         public string Code { get; set; }
         public decimal Amount { get; set; }
-        public System.DateTime IssuedDate { get; set; }
+        public Nullable<System.DateTime> IssuedDate { get; set; }
         public string MessageText { get; set; }
-        public int PK_EnumerationValueID { get; set; }
+        public System.DateTime UpdatedOn { get; set; }
+        public int UpdatedBy { get; set; }
+        public System.DateTime CreatedOn { get; set; }
+        public int CreatedBy { get; set; }
+        public bool InProcess { get; set; }
+        public int FK_VendorInvoiceID { get; set; }
         public int FK_BuyingLotID { get; set; }
-        public int FK_IssuedBy { get; set; }
+        public Nullable<int> FK_IssuedBy { get; set; }
         public int FK_VendorOrderID { get; set; }
         public int EnmDocStatus { get; set; }
-        public string IssuerName { get; set; }
+        public string Issuer { get; set; }
         public string DocStatus { get; set; }
         public string SupplierName { get; set; }
         public string SupplierCode { get; set; }
-        public string VendorOrderCode { get; set; }
-        public System.DateTime VendorOrderIssueDate { get; set; }
+        public string VOCode { get; set; }
+        public Nullable<System.DateTime> VOIssueDate { get; set; }
+        public string VICode { get; set; }
+        public Nullable<System.DateTime> VIReceivedDate { get; set; }
         public string LotNumber { get; set; }
     }
 }

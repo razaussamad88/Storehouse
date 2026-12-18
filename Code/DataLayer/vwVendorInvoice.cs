@@ -16,17 +16,22 @@ namespace DataLayer
     {
         public int PK_VendorInvoiceID { get; set; }
         public string Code { get; set; }
-        public System.DateTime ReceivedDate { get; set; }
+        public Nullable<System.DateTime> ReceivedDate { get; set; }
         public decimal Amount { get; set; }
-        public int FK_ReceivedBy { get; set; }
+        public System.DateTime UpdatedOn { get; set; }
+        public int UpdatedBy { get; set; }
+        public System.DateTime CreatedOn { get; set; }
+        public int CreatedBy { get; set; }
+        public bool InProcess { get; set; }
+        public Nullable<int> FK_ReceivedBy { get; set; }
         public int FK_SupplierID { get; set; }
         public int FK_VendorOrderID { get; set; }
-        public int DocStatusID { get; set; }
-        public string ReceiverName { get; set; }
-        public string DocStatusValue { get; set; }
-        public string SupplierFullName { get; set; }
+        public int EnmDocStatus { get; set; }
+        public string Receiver { get; set; }
+        public string DocStatus { get; set; }
+        public string SupplierName { get; set; }
         public string SupplierCode { get; set; }
         public string VOCode { get; set; }
-        public System.DateTime VOIssueDate { get; set; }
+        public Nullable<System.DateTime> VOIssueDate { get; set; }
     }
 }

@@ -14,10 +14,10 @@ namespace DataLayer
     
     public partial class vwEnumeration
     {
-        public string Name { get; set; }
         public string Description { get; set; }
         public int PK_EnumerationValueID { get; set; }
         public string Value { get; set; }
-        public int FK_EnumerationID { get; set; }
+        public int PK_EnumerationID { get; set; }
+        public string Name { get; set; }
     }
 }

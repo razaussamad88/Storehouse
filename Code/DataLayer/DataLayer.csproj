@@ -123,13 +123,19 @@
     <Compile Include="Repository\Supplier\VendorInvoice.cs" />
     <Compile Include="RepositoryManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="RevisedPrice.cs">
-      <DependentUpon>SystemModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="SellingLot.cs">
       <DependentUpon>SystemModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="sp_helpdiagramdefinition_Result.cs">
+      <DependentUpon>SystemModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_helpdiagrams_Result.cs">
+      <DependentUpon>SystemModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Supplier.cs">
+      <DependentUpon>SystemModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sysdiagrams.cs">
       <DependentUpon>SystemModel.tt</DependentUpon>
     </Compile>
     <Compile Include="SystemModel.Context.cs">

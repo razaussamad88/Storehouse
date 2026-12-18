@@ -20,7 +20,6 @@ namespace DataLayer
             this.GoodsReceiptNoteDetail = new HashSet<GoodsReceiptNoteDetail>();
             this.Inventory = new HashSet<Inventory>();
             this.PurchaseReturnDetail = new HashSet<PurchaseReturnDetail>();
-            this.RevisedPrice = new HashSet<RevisedPrice>();
             this.VendorInvoiceDetail = new HashSet<VendorInvoiceDetail>();
             this.VendorOrderDetail = new HashSet<VendorOrderDetail>();
         }
@@ -31,6 +30,10 @@ namespace DataLayer
         public decimal CreditSellMargin { get; set; }
         public decimal CashSellMargin { get; set; }
         public bool IsActive { get; set; }
+        public System.DateTime UpdatedOn { get; set; }
+        public int UpdatedBy { get; set; }
+        public System.DateTime CreatedOn { get; set; }
+        public int CreatedBy { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<GoodsReceiptNoteDetail> GoodsReceiptNoteDetail { get; set; }
@@ -38,8 +41,6 @@ namespace DataLayer
         public virtual ICollection<Inventory> Inventory { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<PurchaseReturnDetail> PurchaseReturnDetail { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<RevisedPrice> RevisedPrice { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<VendorInvoiceDetail> VendorInvoiceDetail { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

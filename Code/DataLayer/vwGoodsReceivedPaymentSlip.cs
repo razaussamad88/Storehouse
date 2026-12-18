@@ -32,8 +32,8 @@ namespace DataLayer
         public string SupplierName { get; set; }
         public string SupplierCode { get; set; }
         public string VOCode { get; set; }
-        public System.DateTime VOIssueDate { get; set; }
+        public Nullable<System.DateTime> VOIssueDate { get; set; }
         public string GRNCode { get; set; }
-        public System.DateTime GRNIssuedDate { get; set; }
+        public Nullable<System.DateTime> GRNIssuedDate { get; set; }
     }
 }

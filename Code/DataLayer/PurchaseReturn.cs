@@ -26,11 +26,15 @@ namespace DataLayer
         public int FK_GoodsReceiptNoteID { get; set; }
         public int FK_VendorOrderID { get; set; }
         public decimal Amount { get; set; }
-        public System.DateTime IssuedDate { get; set; }
-        public int FK_IssuedBy { get; set; }
+        public Nullable<System.DateTime> IssuedDate { get; set; }
+        public Nullable<int> FK_IssuedBy { get; set; }
         public int EnmDocStatus { get; set; }
         public string MessageText { get; set; }
         public Nullable<int> FK_MessageTemplateID { get; set; }
+        public System.DateTime UpdatedOn { get; set; }
+        public int UpdatedBy { get; set; }
+        public System.DateTime CreatedOn { get; set; }
+        public int CreatedBy { get; set; }
     
         public virtual EnumerationValue EnumerationValue { get; set; }
         public virtual GoodsReceiptNote GoodsReceiptNote { get; set; }

@@ -19,18 +19,19 @@ namespace DataLayer
         {
             this.GoodsReceiptNote = new HashSet<GoodsReceiptNote>();
             this.PurchaseReturn = new HashSet<PurchaseReturn>();
-            this.VendorOrder = new HashSet<VendorOrder>();
         }
     
         public int PK_MessageTemplateID { get; set; }
         public string Code { get; set; }
         public string MessageText { get; set; }
+        public System.DateTime UpdatedOn { get; set; }
+        public int UpdatedBy { get; set; }
+        public System.DateTime CreatedOn { get; set; }
+        public int CreatedBy { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<GoodsReceiptNote> GoodsReceiptNote { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<PurchaseReturn> PurchaseReturn { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<VendorOrder> VendorOrder { get; set; }
     }
 }

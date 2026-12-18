@@ -35,6 +35,7 @@ namespace DataLayer
         public virtual DbSet<GeneralLedgerAccount> GeneralLedgerAccount { get; set; }
         public virtual DbSet<GoodsReceiptNote> GoodsReceiptNote { get; set; }
         public virtual DbSet<GoodsReceiptNoteDetail> GoodsReceiptNoteDetail { get; set; }
+        public virtual DbSet<GoodsReceivedPaymentSlip> GoodsReceivedPaymentSlip { get; set; }
         public virtual DbSet<Inventory> Inventory { get; set; }
         public virtual DbSet<MessageTemplate> MessageTemplate { get; set; }
         public virtual DbSet<MetaCounter> MetaCounter { get; set; }
@@ -42,9 +43,10 @@ namespace DataLayer
         public virtual DbSet<ProductPricing> ProductPricing { get; set; }
         public virtual DbSet<PurchaseReturn> PurchaseReturn { get; set; }
         public virtual DbSet<PurchaseReturnDetail> PurchaseReturnDetail { get; set; }
-        public virtual DbSet<RevisedPrice> RevisedPrice { get; set; }
+        public virtual DbSet<PurchaseReturnPaymentSlip> PurchaseReturnPaymentSlip { get; set; }
         public virtual DbSet<SellingLot> SellingLot { get; set; }
         public virtual DbSet<Supplier> Supplier { get; set; }
+        public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<SysUser> SysUser { get; set; }
         public virtual DbSet<VendorInvoice> VendorInvoice { get; set; }
         public virtual DbSet<VendorInvoiceDetail> VendorInvoiceDetail { get; set; }
@@ -52,23 +54,124 @@ namespace DataLayer
         public virtual DbSet<VendorOrderDetail> VendorOrderDetail { get; set; }
         public virtual DbSet<vwEnumeration> vwEnumeration { get; set; }
         public virtual DbSet<vwGoodsReceiptNote> vwGoodsReceiptNote { get; set; }
+        public virtual DbSet<vwGoodsReceiptNoteDetail> vwGoodsReceiptNoteDetail { get; set; }
+        public virtual DbSet<vwGoodsReceivedPaymentSlip> vwGoodsReceivedPaymentSlip { get; set; }
+        public virtual DbSet<vwGoodsReceivedPaymentSlipDetail> vwGoodsReceivedPaymentSlipDetail { get; set; }
         public virtual DbSet<vwVendorInvoice> vwVendorInvoice { get; set; }
         public virtual DbSet<vwVendorInvoiceDetail> vwVendorInvoiceDetail { get; set; }
         public virtual DbSet<vwVendorOrder> vwVendorOrder { get; set; }
         public virtual DbSet<vwVendorOrderDetail> vwVendorOrderDetail { get; set; }
-        public virtual DbSet<GoodsReceivedPaymentSlip> GoodsReceivedPaymentSlip { get; set; }
-        public virtual DbSet<PurchaseReturnPaymentSlip> PurchaseReturnPaymentSlip { get; set; }
-        public virtual DbSet<vwGoodsReceiptNoteDetail> vwGoodsReceiptNoteDetail { get; set; }
-        public virtual DbSet<vwGoodsReceivedPaymentSlip> vwGoodsReceivedPaymentSlip { get; set; }
-        public virtual DbSet<vwGoodsReceivedPaymentSlipDetail> vwGoodsReceivedPaymentSlipDetail { get; set; }
     
-        public virtual ObjectResult<Nullable<decimal>> usp_GET_NextSequence(string rName)
+        public virtual int sp_alterdiagram(string diagramname, Nullable<int> owner_id, Nullable<int> version, byte[] definition)
+        {
+            var diagramnameParameter = diagramname != null ?
+                new ObjectParameter("diagramname", diagramname) :
+                new ObjectParameter("diagramname", typeof(string));
+    
+            var owner_idParameter = owner_id.HasValue ?
+                new ObjectParameter("owner_id", owner_id) :
+                new ObjectParameter("owner_id", typeof(int));
+    
+            var versionParameter = version.HasValue ?
+                new ObjectParameter("version", version) :
+                new ObjectParameter("version", typeof(int));
+    
+            var definitionParameter = definition != null ?
+                new ObjectParameter("definition", definition) :
+                new ObjectParameter("definition", typeof(byte[]));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_alterdiagram", diagramnameParameter, owner_idParameter, versionParameter, definitionParameter);
+        }
+    
+        public virtual int sp_creatediagram(string diagramname, Nullable<int> owner_id, Nullable<int> version, byte[] definition)
+        {
+            var diagramnameParameter = diagramname != null ?
+                new ObjectParameter("diagramname", diagramname) :
+                new ObjectParameter("diagramname", typeof(string));
+    
+            var owner_idParameter = owner_id.HasValue ?
+                new ObjectParameter("owner_id", owner_id) :
+                new ObjectParameter("owner_id", typeof(int));
+    
+            var versionParameter = version.HasValue ?
+                new ObjectParameter("version", version) :
+                new ObjectParameter("version", typeof(int));
+    
+            var definitionParameter = definition != null ?
+                new ObjectParameter("definition", definition) :
+                new ObjectParameter("definition", typeof(byte[]));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_creatediagram", diagramnameParameter, owner_idParameter, versionParameter, definitionParameter);
+        }
+    
+        public virtual int sp_dropdiagram(string diagramname, Nullable<int> owner_id)
+        {
+            var diagramnameParameter = diagramname != null ?
+                new ObjectParameter("diagramname", diagramname) :
+                new ObjectParameter("diagramname", typeof(string));
+    
+            var owner_idParameter = owner_id.HasValue ?
+                new ObjectParameter("owner_id", owner_id) :
+                new ObjectParameter("owner_id", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_dropdiagram", diagramnameParameter, owner_idParameter);
+        }
+    
+        public virtual ObjectResult<sp_helpdiagramdefinition_Result> sp_helpdiagramdefinition(string diagramname, Nullable<int> owner_id)
+        {
+            var diagramnameParameter = diagramname != null ?
+                new ObjectParameter("diagramname", diagramname) :
+                new ObjectParameter("diagramname", typeof(string));
+    
+            var owner_idParameter = owner_id.HasValue ?
+                new ObjectParameter("owner_id", owner_id) :
+                new ObjectParameter("owner_id", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<sp_helpdiagramdefinition_Result>("sp_helpdiagramdefinition", diagramnameParameter, owner_idParameter);
+        }
+    
+        public virtual ObjectResult<sp_helpdiagrams_Result> sp_helpdiagrams(string diagramname, Nullable<int> owner_id)
+        {
+            var diagramnameParameter = diagramname != null ?
+                new ObjectParameter("diagramname", diagramname) :
+                new ObjectParameter("diagramname", typeof(string));
+    
+            var owner_idParameter = owner_id.HasValue ?
+                new ObjectParameter("owner_id", owner_id) :
+                new ObjectParameter("owner_id", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<sp_helpdiagrams_Result>("sp_helpdiagrams", diagramnameParameter, owner_idParameter);
+        }
+    
+        public virtual int sp_renamediagram(string diagramname, Nullable<int> owner_id, string new_diagramname)
+        {
+            var diagramnameParameter = diagramname != null ?
+                new ObjectParameter("diagramname", diagramname) :
+                new ObjectParameter("diagramname", typeof(string));
+    
+            var owner_idParameter = owner_id.HasValue ?
+                new ObjectParameter("owner_id", owner_id) :
+                new ObjectParameter("owner_id", typeof(int));
+    
+            var new_diagramnameParameter = new_diagramname != null ?
+                new ObjectParameter("new_diagramname", new_diagramname) :
+                new ObjectParameter("new_diagramname", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_renamediagram", diagramnameParameter, owner_idParameter, new_diagramnameParameter);
+        }
+    
+        public virtual int sp_upgraddiagrams()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_upgraddiagrams");
+        }
+    
+        public virtual int usp_GET_NextSequence(string rName, ObjectParameter rNextVal)
         {
             var rNameParameter = rName != null ?
                 new ObjectParameter("rName", rName) :
                 new ObjectParameter("rName", typeof(string));
     
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Nullable<decimal>>("usp_GET_NextSequence", rNameParameter);
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_GET_NextSequence", rNameParameter, rNextVal);
         }
     }
 }

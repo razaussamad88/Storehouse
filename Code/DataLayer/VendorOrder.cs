@@ -25,21 +25,22 @@ namespace DataLayer
     
         public int PK_VendorOrderID { get; set; }
         public string Code { get; set; }
-        public System.DateTime IssueDate { get; set; }
-        public int FK_IssueBy { get; set; }
+        public Nullable<System.DateTime> IssueDate { get; set; }
+        public Nullable<int> FK_IssuedBy { get; set; }
         public Nullable<int> FK_MessageTemplateID { get; set; }
         public string MessageText { get; set; }
         public int FK_SupplierID { get; set; }
         public int EnmDocStatus { get; set; }
+        public System.DateTime UpdatedOn { get; set; }
+        public int UpdatedBy { get; set; }
+        public System.DateTime CreatedOn { get; set; }
+        public int CreatedBy { get; set; }
+        public bool InProcess { get; set; }
     
-        public virtual EnumerationValue EnumerationValue { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<GoodsReceiptNote> GoodsReceiptNote { get; set; }
-        public virtual MessageTemplate MessageTemplate { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<PurchaseReturn> PurchaseReturn { get; set; }
-        public virtual Supplier Supplier { get; set; }
-        public virtual SysUser SysUser { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<VendorInvoice> VendorInvoice { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
