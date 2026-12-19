@@ -37,7 +37,7 @@ namespace BusinessLayer.Suppliers
             }
             else
             {
-                obj.EnmDocStatus = (int)Enumerations.EDocumentStatus.Saved;
+                obj.EnmDocStatus = (int)EDocumentStatus.Saved;
             }
 
             return obj;

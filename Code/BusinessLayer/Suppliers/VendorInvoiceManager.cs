@@ -20,7 +20,7 @@ namespace BusinessLayer.Suppliers
                 Document.Receive(record);
                 RecordIdentity(record);
 
-                RepositoryManager<VendorInvoice>.SaveRecord(record, () => { return UpdateParentStatus<VendorOrder>(record.FK_VendorOrderID); });
+                RepositoryManager<VendorInvoice>.SaveRecord(record, UpdateParentStatus<VendorOrder>(record.FK_VendorOrderID));
             }
         }
 
@@ -37,7 +37,7 @@ namespace BusinessLayer.Suppliers
             }
             else
             {
-                obj.EnmDocStatus = (int)Enumerations.EDocumentStatus.Saved;
+                obj.EnmDocStatus = (int)EDocumentStatus.Saved;
             }
 
             return obj;
@@ -49,17 +49,17 @@ namespace BusinessLayer.Suppliers
 
             if (record.PK_VendorInvoiceID == 0)
             {
-                if (record.EnmDocStatus == (int)Enumerations.EDocumentStatus.Saved)
-                    RepositoryManager<VendorInvoice>.InsertTables(record, () => { return UpdateParentStatus<VendorOrder>(record.FK_VendorOrderID, true); });
+                if (record.EnmDocStatus == (int)EDocumentStatus.Saved)
+                    RepositoryManager<VendorInvoice>.InsertTables(record, UpdateParentStatus<VendorOrder>(record.FK_VendorOrderID, true));
                 else
-                    RepositoryManager<VendorInvoice>.InsertTables(record, () => { return UpdateParentStatus<VendorOrder>(record.FK_VendorOrderID); });
+                    RepositoryManager<VendorInvoice>.InsertTables(record, UpdateParentStatus<VendorOrder>(record.FK_VendorOrderID));
             }
             else
             {
-                if (record.EnmDocStatus == (int)Enumerations.EDocumentStatus.Saved)
-                    SupplierRepository.UpdateTables(record, true, () => { return UpdateParentStatus<VendorOrder>(record.FK_VendorOrderID, true); });
+                if (record.EnmDocStatus == (int)EDocumentStatus.Saved)
+                    SupplierRepository.UpdateTables(record, true, UpdateParentStatus<VendorOrder>(record.FK_VendorOrderID, true));
                 else
-                    SupplierRepository.UpdateTables(record, true, () => { return UpdateParentStatus<VendorOrder>(record.FK_VendorOrderID); });
+                    SupplierRepository.UpdateTables(record, true, UpdateParentStatus<VendorOrder>(record.FK_VendorOrderID));
             }
         }
 

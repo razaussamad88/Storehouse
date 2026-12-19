@@ -11,12 +11,12 @@ namespace BusinessLayer
 {
     public abstract class DirectAccess
     {
-        public static IEnumerable<object> GetDataCombo(Type objType, Enumerations.EDocumentStatus docStatus = Enumerations.EDocumentStatus.None, object selectedValue = null)
+        public static IEnumerable<ComboItem> GetDataCombo(Type objType, EDocumentStatus docStatus = EDocumentStatus.None, object selectedValue = null)
         {
             return RepositoryManager.GetDataCombo(objType.Name, docStatus, selectedValue);
         }
 
-        public static IEnumerable<object> GetEnumCombo(int enumId)
+        public static IEnumerable<ComboItem> GetEnumCombo(int enumId)
         {
             return RepositoryManager.GetEnumCombo(enumId);
         }

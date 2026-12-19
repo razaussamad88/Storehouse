@@ -65,21 +65,19 @@ namespace BusinessLayer
                         grps.Code = CodeGenerator.GetCode(ECodeType.GoodsReceivedPaymentSlip);
                     retVal = grps;
                     break;
+
+                case "BuyingLot":
+                    BuyingLot lot = refObj as BuyingLot;
+
+                    if (lot.PK_BuyingLotID == 0)
+                        lot.LotNumber = CodeGenerator.GetCode(ECodeType.Inventory);
+                    retVal = lot;
+                    break;
             }
 
             return retVal;
         }
     }
-
-    //public class UserHelper
-    //{
-    //    public static int getVal { get; }
-
-    //    public static object GetUser(string username)
-    //    {
-    //        return BusinessLayer.DirectAccess.GetUser(username);
-    //    }
-    //}
 
     public static class Temp
     {

@@ -11,7 +11,7 @@ namespace Common
     public enum ECodeType
     {
         Product = 0, Supplier, VendorOrder, VendorInvoice, GoodsReceiptNote, PurchaseReturn,
-        GoodsReceivedPaymentSlip, PurchaseReturnPaymentSlip
+        GoodsReceivedPaymentSlip, PurchaseReturnPaymentSlip, Inventory
     };
 
     public enum MvcGridColumnType { KeyField = 0, LinkField, TextField, CheckField, ComboField }
@@ -23,26 +23,23 @@ namespace Common
         public const string DEFAULT_GRID_PAGE_PARAM = "grid-page";
     }
 
-    public class Enumerations
+    /// <summary>
+    /// This enum list is according to Database Table entry of Enumeration
+    /// </summary>
+    public enum EDocumentStatus
     {
-        /// <summary>
-        /// This enum list is according to Database Table entry of Enumeration
-        /// </summary>
-        public enum EDocumentStatus
-        {
-            // must be in similar order with database
-            None = 0,
-            Saved = 1,
-            Issued,
-            Cancelled,
-            Returned,
-            Closed,
-            Completed,
-            Received
-        }
+        // must be in similar order with database
+        None = 0,
+        Saved = 1,
+        Issued,
+        Cancelled,
+        Returned,
+        Closed,
+        Completed,
+        Received
     }
 
-    public enum EnumerationComboList
+    public enum EnumComboList
     {
         DocumentStatus = 1
     }
@@ -70,7 +67,7 @@ namespace Common
         public const string Receivables = "Account Receivables";
 
         public static string GetPageTitle(string moduleName)
-        {                                                                                         
+        {
             string retValue = Util.ConstantList[moduleName.ToUpper()];
 
             return retValue;

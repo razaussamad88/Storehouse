@@ -6,7 +6,7 @@
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
     object pageValues = Model as dynamic;
-    HtmlPageControl primaryDropdown = new HtmlPageControl { FieldName = "PK_VendorInvoiceID", FieldType = HtmlControlType.ComboField, DataSource = typeof(DataLayer.VendorInvoice), IsBind = true, DocStatus = Enumerations.EDocumentStatus.Received, HeaderText = "Vendor Invoice" };
+    HtmlPageControl primaryDropdown = new HtmlPageControl { FieldName = "PK_VendorInvoiceID", FieldType = HtmlControlType.ComboField, DataSource = typeof(DataLayer.VendorInvoice), IsBind = true, DocStatus = EDocumentStatus.Received, HeaderText = "Vendor Invoice" };
 
     List<HtmlPageControl> vbControlList = new List<HtmlPageControl>();
     vbControlList.AddRange(new HtmlPageControl[] {primaryDropdown
@@ -90,7 +90,7 @@
                 &nbsp;&nbsp;&nbsp;
 
                 @{
-                    //if (Model == null || Model != null && Model.EnmDocStatus == (int)Enumerations.EDocumentStatus.Saved)
+                    //if (Model == null || Model != null && Model.EnmDocStatus == (int)EDocumentStatus.Saved)
                     {
                         <button type="submit" class="btn btn-default" onclick="submitHandler(this, false); return false;">Save</button>
                         <button type="submit" class="btn btn-default" onclick="submitHandler(this, true); return false;">Issue</button>

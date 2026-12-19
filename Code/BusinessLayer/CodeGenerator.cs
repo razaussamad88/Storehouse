@@ -6,10 +6,11 @@ namespace BusinessLayer
 {
     public static class CodeGenerator
     {
-        public static string[] ECodeTypeStr = { "P", "S", "VO", "VI", "GRN", "PR", "GRPS", "PRPS" };
+        public static string[] ECodeTypeStr = { "P", "S", "VO", "VI", "GRN", "PR", "GRP", "PRP", "IL" };
         public static string[] SequenceName = {
             "PRODUCT_CODE", "SUPPLIER_CODE", "VENDOR_ORDER", "VENDOR_INVOICE",
-            "GRN", "PURCHASE_RETURN", "GOODS_RECEIVED_PAYMENT_SLIP", "PURCHASE_RETURN_PAYMENT_SLIP"
+            "GRN", "PURCHASE_RETURN", "GOODS_RECEIVED_PAYMENT_SLIP", "PURCHASE_RETURN_PAYMENT_SLIP",
+            "INVENTORY_LOT"
         };
 
         public static string GetCode(ECodeType codeType)

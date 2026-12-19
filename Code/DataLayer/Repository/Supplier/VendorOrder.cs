@@ -10,7 +10,7 @@ namespace DataLayer.Repository
 {
     public abstract partial class SupplierRepository : RepositoryManager
     {
-        #region Vendor Order
+        // Vendor Order
         public static IEnumerable<vwVendorOrder> GetVORecord(int key, int pageIndex, out int totalRecord)
         {
             IEnumerable<vwVendorOrder> list = null;
@@ -42,7 +42,7 @@ namespace DataLayer.Repository
                     else
                     {
                         list = (from x in _context
-                                orderby x.IssueDate descending
+                                orderby x.UpdatedOn descending, x.IssueDate descending
                                 select x)
                                 .AsNoTracking()
                                 //.OrderBy(x => x.PK_VendorOrderID)
@@ -164,6 +164,5 @@ namespace DataLayer.Repository
 
             return recordCount > -1;
         }
-        #endregion
     }
 }

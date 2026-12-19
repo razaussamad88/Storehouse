@@ -338,7 +338,9 @@
     <Content Include="Areas\Accounts\Views\Payables\List.cshtml" />
     <Content Include="Areas\Accounts\Views\GeneralLedger\List.cshtml" />
     <Content Include="Areas\Accounts\Views\Receivables\List.cshtml" />
+    <Content Include="Areas\Accounts\Views\web.config" />
     <Content Include="Areas\Inventory\Views\LotInfo\List.cshtml" />
+    <Content Include="Areas\Inventory\Views\web.config" />
     <Content Include="Areas\Suppliers\Views\GRN\EditForm.cshtml" />
     <Content Include="Areas\Suppliers\Views\GRN\Save.cshtml" />
     <Content Include="Areas\Suppliers\Views\GRN\AddForm.cshtml" />

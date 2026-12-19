@@ -6,29 +6,29 @@ using System.Collections.Generic;
 
 namespace BusinessLayer
 {
-    public abstract class BusinessManager<T>
+    //public delegate string ChangedStatusEventHandler(Type sender, int parentKey, bool inProcess = false, EDocumentStatus docStatus = EDocumentStatus.Completed);
+
+    public class ChangedStatus
     {
-        private static DocumentManager _mDocumentManager;
-        private static object locker = new object();
-        protected const int PAGE_SIZE = Global.DEFAULT_PAGE_SIZE;
-        protected event SubMethodHandler CallbackHandler = null;
+        public int parentKey;
+        public Type parentType;
+        public bool inProcess = false;
+        public EDocumentStatus docStatus = EDocumentStatus.Completed;
+    }
 
-        protected DocumentManager Document
+    public abstract class BusinessManager
+    {
+        private static void _RecordIdentity(dynamic record)
         {
-            get
+            if (Convert.ToDateTime(record.CreatedOn) == DateTime.MinValue)
             {
-                lock (locker)
-                {
-                    if (_mDocumentManager == null)
-                        _mDocumentManager = new DocumentManager();
-                }
-
-                return _mDocumentManager;
+                record.CreatedOn = DateTime.Now;
+                record.CreatedBy = 1;
             }
-        }
 
-        public BusinessManager()
-        { }
+            record.UpdatedOn = DateTime.Now;
+            record.UpdatedBy = 1;
+        }
 
         protected static dynamic RecordIdentity<TEntity>(TEntity record)
         {
@@ -49,18 +49,30 @@ namespace BusinessLayer
 
             return rec;
         }
+    }
 
-        private static void _RecordIdentity(dynamic record)
+    public abstract class BusinessManager<T> : BusinessManager
+    {
+        private static DocumentManager _mDocumentManager;
+        private static object locker = new object();
+        protected const int PAGE_SIZE = Global.DEFAULT_PAGE_SIZE;
+
+        protected DocumentManager Document
         {
-            if (Convert.ToDateTime(record.CreatedOn) == DateTime.MinValue)
+            get
             {
-                record.CreatedOn = DateTime.Now;
-                record.CreatedBy = 1;
-            }
+                lock (locker)
+                {
+                    if (_mDocumentManager == null)
+                        _mDocumentManager = new DocumentManager();
+                }
 
-            record.UpdatedOn = DateTime.Now;
-            record.UpdatedBy = 1;
+                return _mDocumentManager;
+            }
         }
+
+        public BusinessManager()
+        { }
 
         protected T GetEntity(object jsonObject)
         {
@@ -72,7 +84,7 @@ namespace BusinessLayer
             return JsonConvert.DeserializeObject<TEntity>(jsonObject.ToString());
         }
 
-        protected string UpdateParentStatus<TParent>(int parentKey, bool inProcess = false, Enumerations.EDocumentStatus docStatus = Enumerations.EDocumentStatus.Completed)
+        protected string UpdateParentStatus<TParent>(int parentKey, bool inProcess = false, EDocumentStatus docStatus = EDocumentStatus.Completed)
         {
             string relVal = String.Empty;
 

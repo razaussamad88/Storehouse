@@ -25,7 +25,7 @@ namespace BusinessLayer
                     // validate GRN issue pre-reqs
                     // issue GRN
                     GoodsReceiptNote grn = document as GoodsReceiptNote;
-                    grn.EnmDocStatus = (int)Enumerations.EDocumentStatus.Issued;
+                    grn.EnmDocStatus = (int)EDocumentStatus.Issued;
                     grn.IssuedDate = DateTime.Now;
                     grn.FK_IssuedBy = 1;
                     break;
@@ -34,7 +34,7 @@ namespace BusinessLayer
                     // validate VendorOrder issue pre-reqs
                     // issue VendorOrder
                     VendorOrder vo = document as VendorOrder;
-                    vo.EnmDocStatus = (int)Enumerations.EDocumentStatus.Issued;
+                    vo.EnmDocStatus = (int)EDocumentStatus.Issued;
                     vo.IssueDate = DateTime.Now;
                     vo.FK_IssuedBy = 1;
                     break;
@@ -43,7 +43,7 @@ namespace BusinessLayer
                     // validate PurchaseReturn issue pre-reqs
                     // issue PurchaseReturn
                     PurchaseReturn pr = document as PurchaseReturn;
-                    pr.EnmDocStatus = (int)Enumerations.EDocumentStatus.Issued;
+                    pr.EnmDocStatus = (int)EDocumentStatus.Issued;
                     pr.IssuedDate = DateTime.Now;
                     pr.FK_IssuedBy = 1;
                     break;
@@ -54,7 +54,7 @@ namespace BusinessLayer
 
                 case ECodeType.GoodsReceivedPaymentSlip:
                     GoodsReceivedPaymentSlip grps = document as GoodsReceivedPaymentSlip;
-                    grps.EnmDocStatus = (int)Enumerations.EDocumentStatus.Issued;
+                    grps.EnmDocStatus = (int)EDocumentStatus.Issued;
                     grps.IssuedDate = DateTime.Now;
                     grps.FK_IssuedBy = 1;
                     break;
@@ -74,7 +74,7 @@ namespace BusinessLayer
             {
                 case ECodeType.VendorInvoice:
                     VendorInvoice obj = document as VendorInvoice;
-                    obj.EnmDocStatus = (int)Enumerations.EDocumentStatus.Received;
+                    obj.EnmDocStatus = (int)EDocumentStatus.Received;
                     obj.ReceivedDate = DateTime.Now;
                     obj.FK_ReceivedBy = 1;
                     break;

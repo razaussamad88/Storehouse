@@ -1,14 +1,18 @@
+using Common;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace DataLayer
 {
-    public abstract class BaseExtended<T>
+    public abstract class BaseExtended
     {
-        public BaseExtended()
-        {
-            this.ObjectType = this.GetType();
-        }
+
+    }
+
+    public abstract class BaseExtended<T> : BaseExtended
+    {
+        public Type ObjectType = typeof(T);
 
         private Dictionary<string, dynamic> _mHiddenField = new Dictionary<string, dynamic>();
 
@@ -28,7 +32,5 @@ namespace DataLayer
 
             }
         }
-
-        public Type ObjectType = null;
     }
 }

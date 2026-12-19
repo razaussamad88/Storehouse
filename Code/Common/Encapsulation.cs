@@ -1,8 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Common
 {
+    public interface IDemoData
+    {
+        IQueryable<object> GetData();
+    }
+
     public class ComboItem
     {
         public int Id { get; set; }
@@ -70,6 +76,6 @@ namespace Common
         public object Value;
         public Type DataSource;
         public bool IsBind = false;
-        public Enumerations.EDocumentStatus DocStatus;
+        public EDocumentStatus DocStatus;
     }
 }

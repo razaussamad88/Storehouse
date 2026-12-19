@@ -71,6 +71,8 @@
     <Compile Include="EnumerationValue.cs">
       <DependentUpon>SystemModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="ExtendedBusinessObject\AccountPayable.cs" />
+    <Compile Include="ExtendedBusinessObject\AppDBContext.cs" />
     <Compile Include="ExtendedBusinessObject\BaseExtended.cs" />
     <Compile Include="ExtendedBusinessObject\GoodsReceiptNote.cs" />
     <Compile Include="ExtendedBusinessObject\GoodsReceivedPaymentSlip.cs" />

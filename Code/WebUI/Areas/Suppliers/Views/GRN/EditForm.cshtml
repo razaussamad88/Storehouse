@@ -94,7 +94,7 @@
                 &nbsp;&nbsp;&nbsp;
 
                 @{
-                    if (Model == null || Model != null && Model.EnmDocStatus == (int)Enumerations.EDocumentStatus.Saved)
+                    if (Model == null || Model != null && Model.EnmDocStatus == (int)EDocumentStatus.Saved)
                     {
                         <button type="submit" class="btn btn-default" onclick="submitHandler(this, false); return false;">Save</button>
                         <button type="submit" class="btn btn-default" onclick="submitHandler(this, true); return false;">Issue</button>

@@ -9,15 +9,9 @@ using System.Threading.Tasks;
 
 namespace DataLayer
 {
-    public class ComboItem
-    {
-        public int Id { get; set; }
-        public string Code { get; set; }
-    }
-
     public abstract class ComboHelper : RepositoryManager
     {
-        public static IEnumerable<ComboItem> GetComboList(string objType, Enumerations.EDocumentStatus docStatus = Enumerations.EDocumentStatus.None)
+        public static IEnumerable<ComboItem> GetComboList(string objType, EDocumentStatus docStatus = EDocumentStatus.None)
         {
             IEnumerable<ComboItem> list = null;
 
@@ -41,7 +35,7 @@ namespace DataLayer
 
                         case "GoodsReceiptNote":
                             list = (from x in dbContext.GoodsReceiptNote
-                                    where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                    where (docStatus == EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
                                     select new ComboItem
                                     {
                                         Code = x.Code,
@@ -69,7 +63,7 @@ namespace DataLayer
 
                         case "PurchaseReturn":
                             list = (from x in dbContext.PurchaseReturn
-                                    where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                    where (docStatus == EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
                                     select new ComboItem
                                     {
                                         Code = x.Code,
@@ -79,7 +73,7 @@ namespace DataLayer
 
                         case "VendorInvoice":
                             list = (from x in dbContext.VendorInvoice
-                                    where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                    where (docStatus == EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
                                     select new ComboItem
                                     {
                                         Code = x.Code,
@@ -89,7 +83,7 @@ namespace DataLayer
 
                         case "VendorOrder":
                             list = (from x in dbContext.VendorOrder
-                                    where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                    where (docStatus == EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
                                     select new ComboItem
                                     {
                                         Code = x.Code,

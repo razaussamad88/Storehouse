@@ -71,6 +71,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Accounts\PayablesManager.cs" />
     <Compile Include="DirectAccess.cs" />
     <Compile Include="ApplicationMemory.cs" />
     <Compile Include="CodeGenerator.cs" />
@@ -83,11 +84,13 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Suppliers\GRNManager.cs" />
     <Compile Include="Suppliers\GRPaymentSlipManager.cs" />
+    <Compile Include="Suppliers\Handler\Account.cs" />
+    <Compile Include="Suppliers\Handler\Lot.cs" />
+    <Compile Include="Suppliers\PayableManager.cs" />
     <Compile Include="Suppliers\VendorInvoiceManager.cs" />
     <Compile Include="Suppliers\VendorOrderManager.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Accounts\" />
     <Folder Include="Inventory\" />
   </ItemGroup>
   <ItemGroup>

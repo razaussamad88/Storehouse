@@ -4,12 +4,65 @@ using System.Collections.Generic;
 using System.Data.Entity;
 using System.Data.Entity.Core.Objects;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace DataLayer
 {
-    public delegate string SubMethodHandler();
+    public class UnitOfWork : IUnitOfWork
+    {
+        public SystemContext Ctx { get; private set; }
+
+        public DbContextTransaction Txn
+        {
+            get
+            {
+                DbContextTransaction tran = Ctx.Database.CurrentTransaction == null ?
+                    Ctx.Database.BeginTransaction() : Ctx.Database.CurrentTransaction;
+
+                return tran;
+            }
+        }
+
+        public static IUnitOfWork Start()
+        {
+            return new UnitOfWork((new SystemContext()));
+        }
+
+        public UnitOfWork(SystemContext context)
+        {
+            //_tran = context.Database.BeginTransaction();
+            context.Database.BeginTransaction();
+            Ctx = context;
+        }
+
+        public void Commit()
+        {
+            try
+            {
+                if (Ctx.Database.CurrentTransaction != null)
+                    Ctx.Database.CurrentTransaction.Commit();
+            }
+            catch (Exception ex)
+            {
+                Ctx.Database.CurrentTransaction.Rollback();
+                throw ex;
+            }
+            finally
+            {
+                Ctx.Dispose();
+            }
+        }
+    }
+
+    public interface IUnitOfWork
+    {
+        SystemContext Ctx { get; }
+        DbContextTransaction Txn { get; }
+        void Commit();
+        //void Rollback();
+    }
 
     public abstract class RepositoryManager
     {
@@ -54,7 +107,7 @@ namespace DataLayer
             }
         }
 
-        public static IEnumerable<ComboItem> GetDataCombo(string objType, Enumerations.EDocumentStatus docStatus = Enumerations.EDocumentStatus.None, object selectedValue = null)
+        public static IEnumerable<ComboItem> GetDataCombo(string objType, EDocumentStatus docStatus = EDocumentStatus.None, object selectedValue = null)
         {
             IEnumerable<ComboItem> list = null;
 
@@ -88,7 +141,7 @@ namespace DataLayer
                         case "GoodsReceiptNote":
                             list = selectedValue == null ?
                                         (from x in dbContext.GoodsReceiptNote
-                                         where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                         where (docStatus == EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
                                          && x.InProcess == false
                                          select new ComboItem
                                          {
@@ -97,7 +150,7 @@ namespace DataLayer
                                          }).ToList()
                                          :
                                         (from x in dbContext.GoodsReceiptNote
-                                         where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                         where (docStatus == EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
                                          && x.InProcess == false && x.PK_GoodsReceiptNoteID == (int)selectedValue
                                          select new ComboItem
                                          {
@@ -109,7 +162,7 @@ namespace DataLayer
                         case "GoodsReceivedPaymentSlip":
                             list = selectedValue == null ?
                                         (from x in dbContext.GoodsReceivedPaymentSlip
-                                         where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                         where (docStatus == EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
                                          && x.InProcess == false
                                          select new ComboItem
                                          {
@@ -118,7 +171,7 @@ namespace DataLayer
                                          }).ToList()
                                          :
                                         (from x in dbContext.GoodsReceivedPaymentSlip
-                                         where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                         where (docStatus == EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
                                          && x.InProcess == false && x.PK_GoodsReceivedPaymentSlipID == (int)selectedValue
                                          select new ComboItem
                                          {
@@ -147,7 +200,7 @@ namespace DataLayer
 
                         case "PurchaseReturn":
                             list = (from x in dbContext.PurchaseReturn
-                                    where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                    where (docStatus == EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
                                     select new ComboItem
                                     {
                                         Code = x.Code,
@@ -158,7 +211,7 @@ namespace DataLayer
                         case "VendorInvoice":
                             list = selectedValue == null ?
                                         (from x in dbContext.VendorInvoice
-                                         where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                         where (docStatus == EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
                                          && x.InProcess == false
                                          select new ComboItem
                                          {
@@ -167,7 +220,7 @@ namespace DataLayer
                                          }).ToList()
                                          :
                                         (from x in dbContext.VendorInvoice
-                                         where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                         where (docStatus == EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
                                          && x.InProcess == false && x.PK_VendorInvoiceID == (int)selectedValue
                                          select new ComboItem
                                          {
@@ -179,7 +232,7 @@ namespace DataLayer
                         case "VendorOrder":
                             list = selectedValue == null ?
                                         (from x in dbContext.VendorOrder
-                                         where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                         where (docStatus == EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
                                          && x.InProcess == false
                                          select new ComboItem
                                          {
@@ -188,7 +241,7 @@ namespace DataLayer
                                          }).ToList()
                                          :
                                         (from x in dbContext.VendorOrder
-                                         where (docStatus == Enumerations.EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
+                                         where (docStatus == EDocumentStatus.None) || (x.EnmDocStatus == (int)docStatus)
                                          && x.InProcess == false && x.PK_VendorOrderID == (int)selectedValue
                                          select new ComboItem
                                          {
@@ -303,7 +356,7 @@ namespace DataLayer
             }
         }
 
-        public static IEnumerable<T> GetPageRecords(int pageIndex = 0)
+        public static IEnumerable<T> GetPageRecords<TKey>(int pageIndex = 0, int pageSize = -1, Expression<Func<T, TKey>> orderExpr = null)
         {
             IEnumerable<T> list = null;
 
@@ -312,22 +365,74 @@ namespace DataLayer
                 try
                 {
                     EFTrick(dbContext);
-                    int skipRecord = pageIndex * Global.DEFAULT_PAGE_SIZE;
+                    int curPageSize = (pageSize <= 0) ? Global.DEFAULT_PAGE_SIZE : pageSize;
+                    int skipRecord = pageIndex * curPageSize;
 
-                    if (skipRecord > 0)
+                    if (orderExpr != null)
+                    {
+                        if (pageSize > 0)
+                            list =
+                                dbContext.Set<T>()
+                                .AsNoTracking()
+                                .OrderByDescending(orderExpr)
+                                .Skip(skipRecord)
+                                .Take(curPageSize)
+                                .ToList();
+                        else
+                            list =
+                                dbContext.Set<T>()
+                                .AsNoTracking()
+                                .OrderByDescending(orderExpr)
+                                .ToList();
+                    }
+                    else
+                    {
+                        list =
+                            dbContext.Set<T>()
+                            .AsNoTracking()
+                            .ToList();
+                    }
+
+                    return list;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    dbContext.Configuration.AutoDetectChangesEnabled = true;
+                    dbContext.Dispose();
+                }
+            }
+        }
+
+        public static IEnumerable<T> GetPageRecords(int pageIndex = 0, int pageSize = -1)
+        {
+            IEnumerable<T> list = null;
+
+            using (SystemContext dbContext = new SystemContext())
+            {
+                try
+                {
+                    EFTrick(dbContext);
+                    int curPageSize = (pageSize <= 0) ? Global.DEFAULT_PAGE_SIZE : pageSize;
+                    int skipRecord = pageIndex * curPageSize;
+
+                    //if (skipRecord > 0)
+                    if (pageSize > 0)
                         list =
                             dbContext.Set<T>()
                             .AsNoTracking()
                             .OrderBy(x => 1)
-                            //.Take(Global.DEFAULT_PAGE_SIZE)
-                            //.Skip(skipRecord)
+                            .Skip(skipRecord)
+                            .Take(curPageSize)
                             .ToList();
                     else
                         list =
                             dbContext.Set<T>()
                             .AsNoTracking()
                             .OrderBy(x => 1)
-                            //.Take(Global.DEFAULT_PAGE_SIZE)
                             .ToList();
 
                     return list;
@@ -356,12 +461,17 @@ namespace DataLayer
             //}
         }
 
-        public static bool SaveRecord(T record, SubMethodHandler Callback = null)
+        public static bool SaveRecord(T record)
         {
-            return SaveRecord(record, true, Callback);
+            return SaveRecord(record, false);
         }
 
-        public static bool SaveRecord(T record, bool isUpdate = false, SubMethodHandler Callback = null)
+        public static bool SaveRecord(T record, string qParentStatusUpdate = null)
+        {
+            return SaveRecord(record, true, qParentStatusUpdate);
+        }
+
+        public static bool SaveRecord(T record, bool isUpdate = false, string qParentStatusUpdate = null)
         {
             int recordCount = -1;
 
@@ -376,9 +486,9 @@ namespace DataLayer
 
                         lock (locker)
                         {
-                            if (Callback != null)
+                            if (!String.IsNullOrEmpty(qParentStatusUpdate))
                             {
-                                dbContext.Database.ExecuteSqlCommand(Callback());
+                                dbContext.Database.ExecuteSqlCommand(qParentStatusUpdate);
                             }
 
                             recordCount = dbContext.SaveChanges();
@@ -402,7 +512,7 @@ namespace DataLayer
         }
         #endregion
 
-        public static bool InsertTables(T record, SubMethodHandler Callback = null)
+        public static bool InsertTables(T record, string qParentStatusUpdate = null)
         {
             int recordCount = -1;
 
@@ -418,9 +528,9 @@ namespace DataLayer
 
                         lock (locker)
                         {
-                            if (Callback != null)
+                            if (!String.IsNullOrEmpty(qParentStatusUpdate))
                             {
-                                dbContext.Database.ExecuteSqlCommand(Callback());
+                                dbContext.Database.ExecuteSqlCommand(qParentStatusUpdate);
                             }
 
                             recordCount = dbContext.SaveChanges();

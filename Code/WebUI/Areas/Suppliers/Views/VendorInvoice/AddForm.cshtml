@@ -12,7 +12,7 @@
         FieldType = HtmlControlType.ComboField,
         DataSource = typeof(DataLayer.VendorOrder),
         IsBind = true,
-        DocStatus = Enumerations.EDocumentStatus.Issued,
+        DocStatus = EDocumentStatus.Issued,
         HeaderText = "Vendor Order"
     };
 
@@ -68,7 +68,7 @@
         <!-- ===========================================================
              ***** EDITOR PANEL ****************************************  -->
         @{
-            //if (Model == null || Model != null && Model.EnmDocStatus == (int)Enumerations.EDocumentStatus.Saved)
+            //if (Model == null || Model != null && Model.EnmDocStatus == (int)EDocumentStatus.Saved)
             {
                 @Html.Partial("_PageEditorPanel", new List<GridColumn>() {
             new GridColumn() { HeaderText = "Product", FieldName = "PK_ProductID", FieldType = Common.MvcGridColumnType.ComboField, ComboFieldSource=typeof(DataLayer.Product) },
@@ -92,7 +92,7 @@
                 @Html.Grid(__gridModel).Named("pageGrid").Columns(
                      columns =>
                      {
-                        if (Model == null || Model != null && Model.EnmDocStatus == (int)Enumerations.EDocumentStatus.Saved)
+                        if (Model == null || Model != null && Model.EnmDocStatus == (int)EDocumentStatus.Saved)
                         {
                             // Edit
                             columns.Add().Encoded(false).Sanitized(false).SetWidth(30).RenderValueAs(o => Html.Raw((String)ViewBag.EDIT_ICON));
@@ -119,7 +119,7 @@
                 &nbsp;&nbsp;&nbsp;
 
                 @{
-                    //if (Model == null || Model != null && Model.EnmDocStatus == (int)Enumerations.EDocumentStatus.Saved)
+                    //if (Model == null || Model != null && Model.EnmDocStatus == (int)EDocumentStatus.Saved)
                     {
                         <button type="submit" class="btn btn-default" onclick="submitHandler(this, false); return false;">Save</button>
                         <button type="submit" class="btn btn-default" onclick="submitHandler(this, true); return false;">Receive</button>

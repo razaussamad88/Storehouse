@@ -10,7 +10,7 @@ namespace DataLayer.Repository
 {
     public abstract partial class SupplierRepository : RepositoryManager
     {
-        #region Vendor Invoice
+        // Vendor Invoice
         public static IEnumerable<vwVendorInvoice> GetVIRecord(int key, int pageIndex, out int totalRecord)
         {
             IEnumerable<vwVendorInvoice> list = null;
@@ -39,7 +39,7 @@ namespace DataLayer.Repository
                     else
                     {
                         list = (from x in _context
-                                orderby x.ReceivedDate descending
+                                orderby x.UpdatedOn descending, x.ReceivedDate descending
                                 select x)
                                 .AsNoTracking()
                                 .ToList();
@@ -96,7 +96,7 @@ namespace DataLayer.Repository
             }
         }
 
-        public static bool UpdateTables(VendorInvoice newRecord, bool includingChilds = true, SubMethodHandler Callback = null)
+        public static bool UpdateTables(VendorInvoice newRecord, bool includingChilds = true, string qParentStatusUpdate = null)
         {
             int recordCount = -1;
 
@@ -139,9 +139,14 @@ namespace DataLayer.Repository
 
                         lock (locker)
                         {
-                            if (Callback != null)
+                            //if (Callback != null)
+                            //{
+                            //    dbContext.Database.ExecuteSqlCommand(Callback());
+                            //}
+
+                            if (!String.IsNullOrEmpty(qParentStatusUpdate))
                             {
-                                dbContext.Database.ExecuteSqlCommand(Callback());
+                                dbContext.Database.ExecuteSqlCommand(qParentStatusUpdate);
                             }
 
                             recordCount = dbContext.SaveChanges();
@@ -163,6 +168,5 @@ namespace DataLayer.Repository
 
             return recordCount > -1;
         }
-        #endregion
     }
 }

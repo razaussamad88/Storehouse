@@ -1,7 +1,9 @@
 ﻿using Common;
 using System;
 using System.Collections.Generic;
+using System.Data.Common;
 using System.Data.Entity;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -39,7 +41,7 @@ namespace DataLayer.Repository
                     else
                     {
                         list = (from x in _context
-                                orderby x.IssuedDate descending
+                                orderby x.UpdatedOn descending, x.IssuedDate descending
                                 select x)
                                 .AsNoTracking()
                                 .ToList();
@@ -96,7 +98,7 @@ namespace DataLayer.Repository
             }
         }
 
-        public static bool UpdateTables(GoodsReceiptNote newRecord, bool includingChilds = true, SubMethodHandler Callback = null)
+        public static bool UpdateTables(GoodsReceiptNote newRecord, bool includingChilds = true, string qParentStatusUpdate = null)
         {
             int recordCount = -1;
 
@@ -139,9 +141,9 @@ namespace DataLayer.Repository
 
                         lock (locker)
                         {
-                            if (Callback != null)
+                            if (!String.IsNullOrEmpty(qParentStatusUpdate))
                             {
-                                dbContext.Database.ExecuteSqlCommand(Callback());
+                                dbContext.Database.ExecuteSqlCommand(qParentStatusUpdate);
                             }
 
                             recordCount = dbContext.SaveChanges();

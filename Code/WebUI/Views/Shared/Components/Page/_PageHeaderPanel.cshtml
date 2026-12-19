@@ -1,6 +1,10 @@
 ﻿@using Common;
 @using DejaVu.Common;
+@using System;
+@using System.Collections.Generic;
+@using System.Linq;
 @using System.Reflection;
+@using System.Web;
 @model object
 
 @{
@@ -11,39 +15,39 @@
 
 @helper PageHeaderBody(HtmlPageControl ctrl)
 {
-switch (ctrl.FieldType)
-{
-    case HtmlControlType.TextField:
-        if (ctrl.IsBind)
-        {
+    switch (ctrl.FieldType)
+    {
+        case HtmlControlType.TextField:
+            if (ctrl.IsBind)
+            {
                 @Html.TextBox(ctrl.FieldName, (ctrl.Value == null) ? " " : ctrl.Value.ToString(), new { @class = "form-control" })
-        }
-        else
-        {
+            }
+            else
+            {
                 @Html.Label(ctrl.FieldName, (ctrl.Value == null || String.IsNullOrEmpty(ctrl.Value.ToString())) ? " " : ctrl.Value.ToString(), new { @class = "form-control" })
-        }
-        break;
+            }
+            break;
 
-    case HtmlControlType.ComboField:
-        if (ctrl.IsBind)
-        {
+        case HtmlControlType.ComboField:
+            if (ctrl.IsBind)
+            {
                 @Html.DropDownList(ctrl.FieldName, WebAppHelper.GetDataCombo(ctrl.DataSource, ctrl.DocStatus, selectedValue: ctrl.Value),
                          new { @class = "form-control" })
-        }
-        else
-        {
+            }
+            else
+            {
                 @Html.Label(ctrl.FieldName, WebAppHelper.GetDataComboText(ctrl.DataSource, ctrl.Value).ToString(), new { @class = "form-control" })
-        }
-        break;
+            }
+            break;
 
-    case HtmlControlType.EnumField:
+        case HtmlControlType.EnumField:
 
             @*@Html.DropDownList(ctrl.FieldName, WebAppHelper.GetEnumCombo(ctrl.DataSource, (ctrl.Value == null) ? -1 : (int)ctrl.Value),
                 new { @class = "form-control" })*@
-        // there is no binding function for this field
-        @Html.Label(ctrl.FieldName, WebAppHelper.GetEnumComboText((int)ctrl.Value), new { @class = "form-control" })
-        break;
-}
+            // there is no binding function for this field
+            @Html.Label(ctrl.FieldName, WebAppHelper.GetEnumComboText((int)ctrl.Value), new { @class = "form-control" })
+            break;
+    }
 }
 
 <div class="page-header-panel">
@@ -89,18 +93,18 @@ switch (ctrl.FieldType)
                         </div>
 
                     </div>
-                                        }
+                }
 
-                                        if (ctrlCount == orderedCtrl.Count)
-                                        {
-                                            break;
-                                        }
-                                    }
-                                }
-                                else
-                                {
-                                    @: Control List Mismatched
-                                }
+                if (ctrlCount == orderedCtrl.Count)
+                {
+                    break;
+                }
+            }
+        }
+        else
+        {
+            @: Control List Mismatched
+        }
     }
 </div>
 

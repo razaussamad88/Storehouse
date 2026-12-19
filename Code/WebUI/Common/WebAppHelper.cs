@@ -108,7 +108,7 @@ namespace DejaVu.Common
 
         public static object GetDataComboText(Type columnDataEntityType, object selectedValue)
         {
-            IEnumerable<object> tmp = BusinessLayer.DirectAccess.GetDataCombo(columnDataEntityType, Enumerations.EDocumentStatus.None, selectedValue);
+            IEnumerable<object> tmp = BusinessLayer.DirectAccess.GetDataCombo(columnDataEntityType, EDocumentStatus.None, selectedValue);
             object retVal = String.Empty;
 
             if (tmp != null)
@@ -121,7 +121,7 @@ namespace DejaVu.Common
             return retVal;
         }
 
-        public static IEnumerable<SelectListItem> GetDataCombo(Type columnDataEntityType, Enumerations.EDocumentStatus docStatus = Enumerations.EDocumentStatus.None, object selectedValue = null)
+        public static IEnumerable<SelectListItem> GetDataCombo(Type columnDataEntityType, EDocumentStatus docStatus = EDocumentStatus.None, object selectedValue = null)
         {
             dynamic items = BusinessLayer.DirectAccess.GetDataCombo(columnDataEntityType, docStatus);
             List<SelectListItem> list = new List<SelectListItem>();
@@ -151,7 +151,7 @@ namespace DejaVu.Common
             return retVal;
         }
 
-        public static IEnumerable<SelectListItem> GetEnumCombo(EnumerationComboList enumList, int enumId = -1)
+        public static IEnumerable<SelectListItem> GetEnumCombo(EnumComboList enumList, int enumId = -1)
         {
             dynamic items = BusinessLayer.DirectAccess.GetEnumCombo((int)enumList);
             List<SelectListItem> list = new List<SelectListItem>();
